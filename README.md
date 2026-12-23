@@ -1,44 +1,51 @@
-# 计算机保研与考研复试指南
+[![计算机保研与考研复试指南](docs/cover.svg)](https://shuijiushikun.github.io/CS-Postgrad-Guide/)
 
-保研结束后，我把夏令营和预推免期间积累的笔记整理成了这份指南，免费分享给准备保研和考研复试的同学。希望你能少花点时间找资料，多留点时间开口练习。
+<p align="center">
+  <a href="https://shuijiushikun.github.io/CS-Postgrad-Guide/"><b>在线阅读</b></a>　·　
+  <a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.1.0/CS-Postgrad-Guide.pdf"><b>下载 PDF</b></a>　·　
+  <a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.1.0/CS-Postgrad-Guide.html"><b>离线阅读版</b></a>　·　
+  <a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.1.0/CS-Postgrad-Guide.zip"><b>完整资料 ZIP</b></a>
+</p>
 
-**415 道面试题 · 340 道通用参考回答 · 5 个科研与工程项目**
+## 目录
 
-[项目经历与备考经验](projects/README.md)　·　[项目面试题库](projects/README.md#questions)　·　[机试备考](coding/README.md)　·　[下载离线练习册](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/latest)
-
-第一次使用时，可以按目标院校的考核范围挑一科。先试着自己讲，再展开参考回答，用下面的追问检查思路。英语口语、个人分工和具体经历等 75 道题只保留问题和追问，留给你用自己的话回答。
-
-## 专业课面试 · 301 题
-
-| 方向 | 科目 |
+| 板块 | 阅读入口 |
 | --- | --- |
-| 计算机基础 | [数据结构](interview/data-structures.md) · [计算机组成原理与 C++](interview/architecture-cpp.md) · [操作系统](interview/os.md) · [计算机网络](interview/networks.md) |
-| 数学基础 | [数学](interview/math.md) · [离散数学](interview/discrete.md) |
-| 专业拓展 | [数据库](interview/databases.md) · [机器学习与深度学习](interview/deep-learning.md) |
+| 专业课 · 368 题 | [计算机基础](https://shuijiushikun.github.io/CS-Postgrad-Guide/#data-structures) · [数学](https://shuijiushikun.github.io/CS-Postgrad-Guide/#math) · [数据库](https://shuijiushikun.github.io/CS-Postgrad-Guide/#databases) · [机器学习与深度学习](https://shuijiushikun.github.io/CS-Postgrad-Guide/#deep-learning) |
+| 英语与综合 · 60 题 | [英语口语](interview/english.md) · [综合面试](interview/open-questions.md) |
+| 科研与工程 | [项目总览与备考经验](projects/README.md) · [项目面试题库 · 54 题](projects/README.md#questions) |
+| 机试备考 | [力扣 Hot 100、AtCoder 与高校机试真题](coding/README.md) |
 
-## 英语与综合面试 · 60 题
+**按原稿查找**　[基础课原题索引](interview/source-index.md) · [英语、综合与项目原题](interview/oral-index.md)
 
-- [英语口语](interview/english.md)　29 道中英对照题，附英文追问，涵盖校园生活、研究表达与未来规划。
-- [综合面试](interview/open-questions.md)　31 道题，涵盖读研选择、自我评价、研究方法与团队合作。
+## 专业课面试
+
+| 科目 | 主问题 | 章节 |
+| --- | ---: | --- |
+| [数据结构](interview/data-structures.md) | 51 | 线性表、树与图、查找、排序 |
+| [计算机组成原理与 C++](interview/architecture-cpp.md) | 37 | 体系结构、存储、指针、面向对象、内存管理 |
+| [操作系统](interview/os.md) | 41 | 进程与调度、同步、死锁、内存、文件与 I/O |
+| [计算机网络](interview/networks.md) | 71 | 分层、交换与路由、可靠传输、应用协议、网络安全 |
+| [数学](interview/math.md) | 58 | 微积分、线性代数、概率与统计 |
+| [离散数学](interview/discrete.md) | 13 | 代数、逻辑、关系与图论 |
+| [数据库](interview/databases.md) | 24 | 关系、范式、事务、恢复、索引与并发控制 |
+| [机器学习与深度学习](interview/deep-learning.md) | 73 | 机器学习、神经网络、PyTorch、Transformer 与大模型 |
 
 ## 科研与工程项目
 
-[项目经历与备考经验](projects/README.md)　从自学和科研实验到独立开发，整理五个项目的背景、主要工作和准备经验。
-
-- 科研项目　[电池健康状态估计](projects/soh.md) · [水下垃圾检测](projects/underwater.md) · [机场鸟类检测](projects/birds.md)
+- 科研项目　[锂电池健康状态估计](projects/soh.md) · [水下垃圾检测](projects/underwater.md) · [机场鸟类检测](projects/birds.md)
 - 工程项目　[Aster 电商售后 Agent](projects/aster.md) · [TicketFlow 票务后端](projects/ticketflow.md)
+- 源码资料　[电池项目精选源码与中文注释](research/battery-soh/)
 
-配套的 [54 道项目面试题](projects/README.md#questions)单独收录。想看实现细节，可以翻阅[电池项目精选源码](research/battery-soh/)，或从工程项目介绍进入原仓库。
+## 阅读与下载
 
-## 机试备考
+- [在线阅读](https://shuijiushikun.github.io/CS-Postgrad-Guide/)支持全文搜索。按 `/` 搜索题号、原题问法、答案或追问。每科可以展开或收起全部回答。
+- [PDF 电子书](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.1.0/CS-Postgrad-Guide.pdf)可按目录和书签跳转。[离线阅读版](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.1.0/CS-Postgrad-Guide.html)下载后用浏览器打开，无需安装。外链资源需要联网。
+- [完整资料包](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.1.0/CS-Postgrad-Guide.zip)含 Markdown、离线阅读页、PDF 及精选源码。[版本记录](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases)
 
-[机试备考路线](coding/README.md)整理了我用过的算法题单、编程比赛和高校机试题库，并附有练习与复盘建议。
+共 482 道主问题，404 道附参考回答。涉及学校选择、个人经历和具体贡献的题目留给本人回答。原题索引保留不同版本的问法和自测清单，不重复计数。资料供复习使用，具体考核以院校通知为准。
 
-## 关于这份指南
-
-题目由个人笔记、旧版面试资料和补充练习整理而来，合并重复内容后保留了原有题号。统计只计主问题。资料供自学和模拟面试使用，具体考核安排以目标院校当年通知为准。
-
-发现错误或想分享经验，欢迎[提交 Issue](https://github.com/shuijiushikun/CS-Postgrad-Guide/issues) 或按[贡献说明](CONTRIBUTING.md)提交修改。请勿公开个人隐私或受限面试材料。
+[提交纠错](https://github.com/shuijiushikun/CS-Postgrad-Guide/issues) · [贡献说明](CONTRIBUTING.md)
 
 ## 使用许可
 
