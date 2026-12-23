@@ -2,6 +2,8 @@
 
 # Aster 电商售后 Agent
 
+[项目开场问题](../interview/project-aster.md#opening) · [通用面试题](../interview/project-common.md) · [技术追问](../interview/project-aster.md#part-1)
+
 Aster 把商品咨询、订单查询、退款申请和换货办理放在同一个对话界面里。用户可以在咨询过程中转入业务办理，查看资料来源和处理进度。管理员则通过工作台查看工单、补充意见并继续处理需要人工审核的事项。
 
 ## 对话与业务协作

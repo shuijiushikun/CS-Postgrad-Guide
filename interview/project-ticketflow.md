@@ -2,7 +2,19 @@
 
 # TicketFlow 高并发票务后端面试题
 
-[原理与方法](#part-1) · [结合经历作答](#part-8) · [追问复盘](#review) · [项目介绍](../projects/ticketflow.md)
+[项目介绍与分工](#opening) · [原理与方法](#part-1) · [结合经历作答](#part-8) · [追问复盘](#review) · [项目介绍](../projects/ticketflow.md)
+
+<a id="opening"></a>
+
+## 项目介绍与分工
+
+1. 请简单介绍一下 TicketFlow。它要解决什么订票问题，为什么要单独考虑集中抢票？
+2. 从用户选票、提交预约到最后拿到票，后端是怎么做的？换成很多人同时抢票，流程有什么变化？
+3. 哪些功能是你自己设计和实现的？能挑一项讲讲最初的方案和后来的改动吗？
+4. 做这个项目时遇到过什么棘手的问题？你怎么复现它，又怎么确认解决了？
+5. 现在系统做到了什么程度？你实际验证过哪些场景？如果继续做，最想改进哪里？
+
+[通用问题与追问](project-common.md)
 
 <a id="part-1"></a>
 
@@ -157,4 +169,4 @@
 
 [TicketFlow 仓库](https://github.com/shuijiushikun/TicketFlow) · [事务 Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
-[回到题目](#part-1) · [返回项目介绍](../projects/ticketflow.md) · [项目目录](../projects/README.md)
+[回到开场问题](#opening) · [返回项目介绍](../projects/ticketflow.md) · [项目目录](../projects/README.md)

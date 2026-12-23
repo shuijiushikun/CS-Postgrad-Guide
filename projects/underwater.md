@@ -2,6 +2,8 @@
 
 # 水下垃圾检测
 
+[项目开场问题](../interview/project-underwater.md#opening) · [通用面试题](../interview/project-common.md) · [技术追问](../interview/project-underwater.md#part-1)
+
 水下垃圾检测面向水下影像中的废弃物识别与定位。光照、浑浊程度和遮挡会改变物体外观，衣物、瓶子、绳索等目标的形状和大小差异也很大。这个项目使用 TrashCan 数据集和 YOLO26，围绕数据整理、检测模型训练和实验分析展开。
 
 ## 数据与模型

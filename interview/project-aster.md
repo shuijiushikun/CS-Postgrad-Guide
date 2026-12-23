@@ -1,8 +1,20 @@
 [返回项目介绍](../projects/aster.md) · [所有项目](../projects/README.md)
 
-# Aster 电商售后 Agent面试题
+# Aster 电商售后 Agent 面试题
 
-[原理与方法](#part-1) · [结合经历作答](#part-8) · [追问复盘](#review) · [项目介绍](../projects/aster.md)
+[项目介绍与分工](#opening) · [原理与方法](#part-1) · [结合经历作答](#part-8) · [追问复盘](#review) · [项目介绍](../projects/aster.md)
+
+<a id="opening"></a>
+
+## 项目介绍与分工
+
+1. 请简单介绍一下 Aster。顾客遇到哪些售后问题时可以用它？
+2. 假设顾客想换货，从发来第一句话到看到处理结果，系统是怎么做的？
+3. 这个项目里你主要负责什么？能挑一个自己实现的功能，讲讲当时是怎么设计的吗？
+4. 做这个助手时，最难处理的一次对话是什么？你怎么发现问题、修改并确认它解决了？
+5. 目前能演示哪些售后流程？哪些环节还需要人工参与，哪些只做了模拟？
+
+[通用问题与追问](project-common.md)
 
 <a id="part-1"></a>
 
@@ -157,4 +169,4 @@
 
 [Aster 仓库](https://github.com/shuijiushikun/Aster) · [LangGraph 中断与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
 
-[回到题目](#part-1) · [返回项目介绍](../projects/aster.md) · [项目目录](../projects/README.md)
+[回到开场问题](#opening) · [返回项目介绍](../projects/aster.md) · [项目目录](../projects/README.md)

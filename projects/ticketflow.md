@@ -2,6 +2,8 @@
 
 # TicketFlow 高并发票务后端
 
+[项目开场问题](../interview/project-ticketflow.md#opening) · [通用面试题](../interview/project-common.md) · [技术追问](../interview/project-ticketflow.md#part-1)
+
 TicketFlow 是一个面向活动预约和集中抢票的 Python 后端项目。它覆盖活动与票种管理、余票查询、普通预约、异步秒杀、模拟支付、取消和到期回收。项目的重点是在访问量短时间上升、客户端重复提交或后台任务中断时，保持库存和票据记录一致。
 
 ## 从活动查询到票据管理

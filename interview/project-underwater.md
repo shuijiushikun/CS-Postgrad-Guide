@@ -2,7 +2,19 @@
 
 # 水下垃圾检测面试题
 
-[原理与方法](#part-1) · [结合经历作答](#part-8) · [追问复盘](#review) · [项目介绍](../projects/underwater.md)
+[项目介绍与分工](#opening) · [原理与方法](#part-1) · [结合经历作答](#part-8) · [追问复盘](#review) · [项目介绍](../projects/underwater.md)
+
+<a id="opening"></a>
+
+## 项目介绍与分工
+
+1. 请简单介绍一下水下垃圾检测项目。你们想在什么样的画面里找出哪些东西？
+2. 从拿到水下图像到模型标出垃圾的位置，整个项目是怎么做的？
+3. 整理标注、训练模型和分析结果这几部分，你主要做了哪些工作？
+4. 做这个项目时最棘手的是什么？能结合一张识别错的图，说说你是怎么发现问题、尝试改进的吗？
+5. 最后哪些垃圾比较容易识别，哪些还经常漏掉？如果继续做，你想先改进哪一类？
+
+[通用问题与追问](project-common.md)
 
 <a id="part-1"></a>
 
@@ -155,4 +167,4 @@ COCO 常用左上角坐标 x、y 和宽高 w、h。设图像宽高为 W、H，�
 
 [YOLO 标注格式](https://docs.ultralytics.com/datasets/detect/) · [Focal Loss 原论文](https://arxiv.org/abs/1708.02002)
 
-[回到题目](#part-1) · [返回项目介绍](../projects/underwater.md) · [项目目录](../projects/README.md)
+[回到开场问题](#opening) · [返回项目介绍](../projects/underwater.md) · [项目目录](../projects/README.md)
