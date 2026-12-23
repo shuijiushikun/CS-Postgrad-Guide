@@ -1,4 +1,4 @@
-[返回指南](../README.md) · [按原稿找题](source-index.md#subject-2)
+[返回指南](../README.md) · [本科目索引](source-index.md#subject-2)
 
 # 数学
 

@@ -97,7 +97,7 @@ def main():
     print("第 1 步　一个样本有几个时间点？一个时间点有几个特征？")
     print("第一个窗口", X[0, :, 0], f"  目标 {y[0]:.2f}")
     print("批次在前", X.shape, "  时间在前", X.transpose(0, 1).shape)
-    # 原笔记用 batch_first=False，输入是 [时间步, 批大小, 特征数]。
+    # 这里采用 batch_first=False，输入是 [时间步, 批大小, 特征数]。
     # 改用 True 只换了排列方式，样本、时间步和特征的含义都没变。
     B, T, D = X.shape
     H = 16

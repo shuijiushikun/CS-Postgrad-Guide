@@ -1,4 +1,4 @@
-[返回指南](../README.md) · [按原稿找题](source-index.md#subject-6)
+[返回指南](../README.md) · [本科目索引](source-index.md#subject-6)
 
 # 计算机组成原理与 C++
 

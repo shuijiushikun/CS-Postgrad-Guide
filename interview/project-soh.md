@@ -14,7 +14,7 @@
 4. 研究过程中最难解决的问题是什么？你试过哪些办法？
 5. 最后有什么成果？关于短片段能不能用，你们得出了什么结论？如果继续做，还想验证什么？
 
-[通用问题与追问](project-common.md) · [电池 SOH原稿 25 问](oral-index.md#set-6)
+[通用问题与追问](project-common.md) · [电池 SOH 25 问](oral-index.md#set-6)
 
 <a id="part-1"></a>
 

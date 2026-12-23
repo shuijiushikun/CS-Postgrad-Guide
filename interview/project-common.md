@@ -4,7 +4,7 @@
 
 [项目介绍与分工](#part-1) · [遇到的困难与项目成果](#part-6) · [方法选择与实现](#part-11) · [实验设计与结果分析](#part-16) · [研究兴趣与个人收获](#part-21)
 
-这 22 道主问题整理自夏令营准备电池和鸟类检测项目时的 [46 条原题](oral-index.md#set-4)。前十题也适用于工程项目。
+前十题适用于科研和工程项目，涵盖项目介绍、分工、困难与成果。后续问题涉及技术选型、实验设计和研究兴趣。
 
 [电池 SOH](project-soh.md) · [水下垃圾检测](project-underwater.md) · [机场鸟类检测](project-birds.md) · [Aster](project-aster.md) · [TicketFlow](project-ticketflow.md)
 
@@ -162,6 +162,6 @@
 
 ---
 
-[按原稿顺序看全部 46 问](oral-index.md#set-4) · [鸟类检测 27 问](oral-index.md#set-5) · [电池 SOH 25 问](oral-index.md#set-6)
+[项目自测 46 问](oral-index.md#set-4) · [鸟类检测 27 问](oral-index.md#set-5) · [电池 SOH 25 问](oral-index.md#set-6)
 
 [电池 SOH](project-soh.md) · [水下垃圾检测](project-underwater.md) · [机场鸟类检测](project-birds.md) · [Aster](project-aster.md) · [TicketFlow](project-ticketflow.md)

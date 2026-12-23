@@ -4,7 +4,7 @@
 
 这里整理了三段科研项目经历和两个工程项目。前面几篇记录从学习深度学习到处理真实数据、设计实验的过程，后两篇介绍从业务需求出发搭建系统的思路。项目介绍、备考经验和面试题可以分开阅读。
 
-[项目面试通用问题](../interview/project-common.md) · [五个项目的配套面试题](#questions) · [夏令营原题](../interview/oral-index.md#set-4)
+[项目面试通用问题](../interview/project-common.md) · [五个项目的配套面试题](#questions) · [项目自测 46 问](../interview/oral-index.md#set-4)
 
 ## 科研项目
 
@@ -44,7 +44,7 @@
 
 ## 项目面试题库
 
-**[项目面试通用问题 · 22 题](../interview/project-common.md)**　从“请简单介绍一下这个项目”开始，涵盖具体做法、分工、困难、成果和后续打算。[查看原稿 46 问](../interview/oral-index.md#set-4)
+**[项目面试通用问题 · 22 题](../interview/project-common.md)**　从“请简单介绍一下这个项目”开始，涵盖具体做法、分工、困难、成果和后续打算。[项目自测 46 问](../interview/oral-index.md#set-4)
 
 **五个项目 · 54 道专项题**　每个项目先列出五个开场问题，再进入技术细节和经历追问。开场问题是通用题的具体问法，不另计数。
 

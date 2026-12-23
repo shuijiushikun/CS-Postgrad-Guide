@@ -1,4 +1,4 @@
-[返回指南](../README.md) · [更多原题](oral-index.md#set-1)
+[返回指南](../README.md) · [口述自测](oral-index.md#set-1)
 
 # 综合面试
 

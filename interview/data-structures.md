@@ -1,4 +1,4 @@
-[返回指南](../README.md) · [按原稿找题](source-index.md#subject-5)
+[返回指南](../README.md) · [本科目索引](source-index.md#subject-5)
 
 # 数据结构
 
