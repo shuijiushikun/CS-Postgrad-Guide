@@ -41,3 +41,50 @@
 **完成后的简历示例**　用模拟检测框制作阈值对照表，计算精确率和召回率，分析背景误检与细小目标漏检的取舍。
 
 [项目开场问题](../interview/project-underwater.md#opening) · [细绳为什么容易漏检](../interview/project-underwater.md#q-12-03) · [换个项目](README.md)
+
+<!-- map -->
+
+<a id="map"></a>
+
+## 知识地图
+
+| 业务步骤 | 关键原理 | 基础题 | 专项题 | 可展示材料 |
+| --- | --- | --- | --- | --- |
+| 整理标注 | 检查框的坐标系与类别编号 | [08-60](../interview/deep-learning.md#q-08-60) | [12-01](../interview/project-underwater.md#q-12-01) | 类别映射与画框复核表 |
+| 训练检测器 | 特征同时服务分类与定位 | [08-58](../interview/deep-learning.md#q-08-58) | [12-03](../interview/project-underwater.md#q-12-03) | 按短边分组的错误样例 |
+| 筛选预测 | 阈值改变保留的框 | [08-34](../interview/deep-learning.md#q-08-34) | [12-04](../interview/project-underwater.md#q-12-04) | 阈值、误报和漏报对照 |
+| 比较训练设置 | 固定其他变量和选权重规则 | [08-35](../interview/deep-learning.md#q-08-35) | [12-06](../interview/project-underwater.md#q-12-06) | 增强策略对照方案 |
+
+<a id="chain"></a>
+
+## 连续追问
+
+**30 秒概述**　先介绍照片里要找什么、输出要包含什么，再说自己核查过哪一类错误。
+
+**1 分钟展开**　沿一张图从标注转换讲到预测框匹配。用同一张图改变阈值，指出漏检和误检分别在哪里出现。
+
+以下为原创追问。先说明做到哪一步。只做过推演时，用自己的图和预期结果说明判断，保留待验证项。
+
+1. 项目给谁用，画一个框和给整图一个标签有什么差别？　[16-01](../interview/project-common.md#q-16-01)
+2. 一张水下照片从读入到返回类别和位置，依次经过哪些步骤？　[16-03](../interview/project-common.md#q-16-03)
+3. 筛选标注、训练和错误检查中，哪些步骤是你亲自做的？　[16-04](../interview/project-common.md#q-16-04)
+4. 为什么转换后要把框画回原图？只看取值范围会漏掉什么？　[12-01](../interview/project-underwater.md#q-12-01)
+5. 细绳经常漏掉，怎样区分标注问题、尺寸问题和阈值问题？　[12-03](../interview/project-underwater.md#q-12-03)
+6. 若改动数据增强，怎样排除起始权重和训练预算的影响？　[12-06](../interview/project-underwater.md#q-12-06)
+7. 最终汇报取哪份权重和哪组样本？现在能否说明换水域后也有效？　[12-07](../interview/project-underwater.md#q-12-07)
+8. 再给一轮标注预算，会优先复核哪组图像？　[16-10](../interview/project-common.md#q-16-10)
+
+<a id="branch"></a>
+
+## 易错分支
+
+**原创追问**　“阈值调低，精确率肯定下降。”按上面的模拟框试一次。阈值从 0.50 降到 0.40 时，新增的是哪一个框？把礁石得分改成 0.35 呢？
+
+<details>
+<summary>展开核对思路</summary>
+
+两件目标都已标注，假定两个正确框分别一对一匹配。阈值 0.70 时，查准率为 1，召回率为 1/2。阈值 0.50 时两者均为 1/2。降到 0.40 后新增绳索，查准率回升到 2/3，召回率为 1。若礁石只有 0.35 分，阈值 0.40 时两项都为 1。这个例子只说明单一阈值的计数会怎样变，不代表模型实测性能。
+
+</details>
+
+[回到场景练习](#practice) · [项目通用问题](../interview/project-common.md) · [简历与材料](../materials/README.md) · [换个项目](README.md)

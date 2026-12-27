@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="地址 9000 分解为虚拟页号 2 和偏移 808。页号 2 映射到页框 7，偏移不变，得到物理地址 29480。" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="476" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="26" y="25" width="58" height="36" rx="7" fill="#162e47" stroke="none" stroke-width="1"/>
+<text x="55" y="51" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="700">02</text>
+<text x="102" y="53" font-size="28" fill="#162e47" text-anchor="start" font-weight="700">虚拟地址中的哪部分保持不变</text>
+<text x="933" y="51" font-size="19" fill="#465e73" text-anchor="end" font-weight="400">字节编址 · 每页 4 KiB</text>
+<path d="M28 81L932 81" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<text x="48" y="122" font-size="21" fill="#465e73" text-anchor="start" font-weight="700">虚拟地址 9000</text>
+<rect x="48" y="138" width="222" height="63" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<rect x="275" y="138" width="165" height="63" rx="12" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="159" y="179" font-size="23" fill="#274da4" text-anchor="middle" font-weight="700">虚拟页号 2</text>
+<text x="357" y="179" font-size="22" fill="#00675c" text-anchor="middle" font-weight="700">偏移 808</text>
+<text x="520" y="122" font-size="21" fill="#465e73" text-anchor="start" font-weight="700">物理地址 29480</text>
+<rect x="520" y="138" width="222" height="63" rx="12" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<rect x="747" y="138" width="165" height="63" rx="12" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="631" y="179" font-size="23" fill="#954406" text-anchor="middle" font-weight="700">物理页框号 7</text>
+<text x="829" y="179" font-size="22" fill="#00675c" text-anchor="middle" font-weight="700">偏移 808</text>
+<path d="M451 170L506 170" fill="none" stroke="#162e47" stroke-width="3" stroke-linecap="round"/>
+<polygon points="506,170 494.5,176.1 494.5,163.9" fill="#162e47"/>
+<path d="M159 209L159 280" fill="none" stroke="#274da4" stroke-width="3" stroke-linecap="round"/>
+<polygon points="159,280 152.9,268.5 165.1,268.5" fill="#274da4"/>
+<rect x="47" y="288" width="334" height="86" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="214.0" y="322" font-size="24" fill="#274da4" text-anchor="middle" font-weight="700">先查 TLB，未命中再查表</text>
+<text x="214.0" y="353" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">映射有效，访问权限允许</text>
+<path d="M388 329L466 329" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<polygon points="466,329 454.5,335.1 454.5,322.9" fill="#954406"/>
+<rect x="474" y="288" width="318" height="86" rx="12" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="633.0" y="322" font-size="24" fill="#954406" text-anchor="middle" font-weight="700">查得第 7 号页框</text>
+<text x="633.0" y="353" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">7 × 4096 + 808 = 29480</text>
+<path d="M631 281L631 210" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<polygon points="631,210 637.1,221.5 624.9,221.5" fill="#954406"/>
+<path d="M357 209L357 245" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<path d="M357 245L829 245" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<path d="M829 245L829 209" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<polygon points="829,209 835.1,220.5 822.9,220.5" fill="#00675c"/>
+<text x="495" y="234" font-size="20" fill="#00675c" text-anchor="middle" font-weight="700">低 12 位不变</text>
+<rect x="28" y="406" width="904" height="50" rx="10" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="480" y="438" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">先算商和余数，再用页框号替换页号。TLB 未命中也可能访问成功。</text>
+</svg>

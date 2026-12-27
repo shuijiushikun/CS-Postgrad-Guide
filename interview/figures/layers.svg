@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="A 通过 R 转发给 B。以太网每一跳重写帧头。IPv4 的 TTL 从 64 减到 63，示意中端点 IP、端口对保持不变。" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="476" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="26" y="25" width="58" height="36" rx="7" fill="#162e47" stroke="none" stroke-width="1"/>
+<text x="55" y="51" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="700">03</text>
+<text x="102" y="53" font-size="28" fill="#162e47" text-anchor="start" font-weight="700">跨一台路由器，哪些信息会变</text>
+<text x="933" y="51" font-size="19" fill="#465e73" text-anchor="end" font-weight="400">HTTP/1.1 明文示意 · 无 NAT</text>
+<path d="M28 81L932 81" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<rect x="39" y="108" width="238" height="86" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="158.0" y="142" font-size="24" fill="#274da4" text-anchor="middle" font-weight="700">主机 A</text>
+<text x="158.0" y="173" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">发往 B 的请求</text>
+<rect x="361" y="108" width="238" height="86" rx="12" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="480.0" y="142" font-size="24" fill="#954406" text-anchor="middle" font-weight="700">路由器 R</text>
+<text x="480.0" y="173" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">查路由，转发 IP 包</text>
+<rect x="683" y="108" width="238" height="86" rx="12" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="802.0" y="142" font-size="24" fill="#00675c" text-anchor="middle" font-weight="700">主机 B</text>
+<text x="802.0" y="173" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">接收 TCP 字节流</text>
+<path d="M285 151L353 151" fill="none" stroke="#465e73" stroke-width="3" stroke-linecap="round"/>
+<polygon points="353,151 341.5,157.1 341.5,144.9" fill="#465e73"/>
+<path d="M607 151L675 151" fill="none" stroke="#465e73" stroke-width="3" stroke-linecap="round"/>
+<polygon points="675,151 663.5,157.1 663.5,144.9" fill="#465e73"/>
+<text x="245" y="239" font-size="20" fill="#465e73" text-anchor="middle" font-weight="700">第一跳　A → R</text>
+<rect x="34" y="260" width="114" height="97" rx="7" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="91.0" y="298" font-size="21" fill="#954406" text-anchor="middle" font-weight="700">链路头</text>
+<text x="91.0" y="334" font-size="19" fill="#954406" text-anchor="middle" font-weight="400">A → R</text>
+<rect x="153" y="260" width="100" height="97" rx="7" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="203.0" y="298" font-size="21" fill="#274da4" text-anchor="middle" font-weight="700">IPv4</text>
+<text x="203.0" y="334" font-size="19" fill="#274da4" text-anchor="middle" font-weight="400">TTL 64</text>
+<rect x="258" y="260" width="98" height="97" rx="7" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="307.0" y="298" font-size="21" fill="#00675c" text-anchor="middle" font-weight="700">TCP</text>
+<text x="307.0" y="334" font-size="19" fill="#00675c" text-anchor="middle" font-weight="400">端口对</text>
+<rect x="361" y="260" width="96" height="97" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="409.0" y="298" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">应用</text>
+<text x="409.0" y="334" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">数据</text>
+<text x="715" y="239" font-size="20" fill="#465e73" text-anchor="middle" font-weight="700">第二跳　R → B</text>
+<rect x="504" y="260" width="114" height="97" rx="7" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="561.0" y="298" font-size="21" fill="#954406" text-anchor="middle" font-weight="700">链路头</text>
+<text x="561.0" y="334" font-size="19" fill="#954406" text-anchor="middle" font-weight="400">R → B</text>
+<rect x="623" y="260" width="100" height="97" rx="7" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="673.0" y="298" font-size="21" fill="#274da4" text-anchor="middle" font-weight="700">IPv4</text>
+<text x="673.0" y="334" font-size="19" fill="#274da4" text-anchor="middle" font-weight="400">TTL 63</text>
+<rect x="728" y="260" width="98" height="97" rx="7" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="777.0" y="298" font-size="21" fill="#00675c" text-anchor="middle" font-weight="700">TCP</text>
+<text x="777.0" y="334" font-size="19" fill="#00675c" text-anchor="middle" font-weight="400">端口对</text>
+<rect x="831" y="260" width="96" height="97" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="879.0" y="298" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">应用</text>
+<text x="879.0" y="334" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">数据</text>
+<path d="M463 307L494 307" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<polygon points="494,307 482.5,313.1 482.5,300.9" fill="#954406"/>
+<rect x="28" y="406" width="904" height="50" rx="10" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="480" y="438" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">逐跳看链路地址，端到端看源与目的 IP。别忘了 IPv4 的 TTL。</text>
+</svg>

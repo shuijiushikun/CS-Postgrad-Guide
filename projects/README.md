@@ -2,7 +2,7 @@
 
 # 项目学习入口
 
-[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide-Projects.pdf) · [简历准备](#h2) · [项目面试题](#questions)
+[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Projects.pdf) · [简历准备](#h2) · [项目面试题](#questions)
 
 <a id="h4"></a>
 
@@ -54,6 +54,24 @@
 五个项目共 54 道专项题。每个项目先从介绍、做法、分工、困难与结果开始，再看技术追问。
 
 [水下垃圾检测](../interview/project-underwater.md) · [机场鸟类检测](../interview/project-birds.md) · [电池 SOH](../interview/project-soh.md) · [Aster](../interview/project-aster.md) · [TicketFlow](../interview/project-ticketflow.md)
+
+<!-- links -->
+
+<a id="routes"></a>
+
+## 从流程练到答辩
+
+先按基础选一个方向，沿图说明一条完整业务，再去题库核对关键原理。每张知识地图都把业务步骤、基础题、项目追问和能单独完成的作品放在同一行。
+
+| 基础与项目 | 选择这项练习的理由 | 入口 |
+| --- | --- | --- |
+| CNN · 水下垃圾检测 | 想用一张表讲清错误分析与阈值取舍 | [知识地图](underwater.md#map) · [连续追问](underwater.md#chain) |
+| CNN · 机场鸟类检测 | 想设计小目标实验，区分帧和事件 | [知识地图](birds.md#map) · [连续追问](birds.md#chain) |
+| LSTM · 电池 SOH | 想用时间线讲清何时能拿到标签 | [知识地图](soh.md#map) · [连续追问](soh.md#chain) |
+| Hello-Agents · Aster | 想练工具边界、确认与审批恢复 | [知识地图](aster.md#map) · [连续追问](aster.md#chain) |
+| HTTP 与事务 · TicketFlow | 想推演并发、重试与释放 | [知识地图](ticketflow.md#map) · [连续追问](ticketflow.md#chain) |
+
+[匿名简历与空白模板](../materials/README.md) · [答辩汇报](../materials/presentation.md) · [准备清单](../materials/checklist.md)
 
 <a id="h3"></a>
 

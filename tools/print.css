@@ -1,0 +1,146 @@
+@page{size:A4;margin:17mm 17mm 19mm}
+*{box-sizing:border-box}
+body{margin:0;color:#1c2c48;font:10.5pt/1.63 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+article,.cover,.contents,.daily{break-before:page}
+article:first-child,.cover:first-child,.daily:first-child{break-before:auto}
+h1,h2,h3,h4{break-inside:avoid;break-after:avoid;line-height:1.44;color:#122955;margin:0}
+h1{font-size:21pt;border-bottom:2px solid #345acb;padding-bottom:3mm;margin-bottom:5mm}
+h2{font-size:14pt;color:#2249b2;margin:6mm 0 2mm}
+h3{font-size:11.6pt;margin:3.6mm 0 1.6mm}
+h3 a{color:#19366e}
+p,ol,ul,pre{margin:1.8mm 0;orphans:2;widows:2}
+ol,ul{padding-left:6mm}
+li{margin:1mm 0}
+li::marker{color:#53698b}
+a{color:#214ac3;text-decoration:none}
+strong{font-weight:650}
+code,pre,.number,.credit,.eyebrow,.pg,.count{font-family:Consolas,"Microsoft YaHei","Noto Sans CJK SC",monospace}
+code{color:#264885;font-size:.96em}
+pre{font-size:9.8pt;line-height:1.49;white-space:pre-wrap;background:#f2f5fb;border-radius:2mm;padding:3mm 4mm;break-inside:avoid}
+hr{height:1px;border:0;background:#d8e2f0;margin:3mm 0}
+tr,li,.cue,.connections,.verify,.follow,.q-meta,figure,.compact,.one,.special-head{break-inside:avoid}
+.scroll{margin:3mm 0}
+table{border-collapse:collapse;width:100%;font-size:9.6pt;line-height:1.53}
+td,th{padding:1.6mm 2mm;border-bottom:1px solid #d8e1ee;text-align:left;vertical-align:top}
+th{background:#ecf1fc;color:#163c88;font-weight:bold}
+td:first-child{min-width:20mm}
+#source-index td:first-child{min-width:11mm;width:11mm;color:#50607f}
+#source-index td:last-child{width:28mm;line-height:1.55}
+#source-index td:last-child a{white-space:nowrap}
+#source-index td,#source-index th{padding:1.3mm 2mm}
+#source-index h2{break-before:page}
+#source-index h2:first-of-type{break-before:auto}
+#oral-index ol{columns:2;column-gap:10mm;font-size:9.9pt;padding:0;list-style-position:inside}
+#oral-index li{margin:0 0 2.5mm;line-height:1.54}
+#oral-index li::marker{color:#2d53c3;font-weight:600}
+#oral-index h2{break-before:page}
+#oral-index h2:first-of-type,#oral-index h2:last-of-type{break-before:auto}
+figure.flow{text-align:center;margin:3mm auto;break-after:avoid}
+figure.flow svg{display:block;margin:auto;width:132mm;height:auto}
+#atlas svg{width:149mm}
+#atlas h2{font-size:13pt;margin-top:4mm}
+#atlas p{font-size:9.8pt;line-height:1.54}
+#atlas .diagram{break-inside:avoid;padding-bottom:2mm}
+#projects td:first-child{min-width:33mm}
+#project-common hr{display:none}
+.question{margin-bottom:3.8mm}
+.question h3{break-after:avoid;padding-top:.9mm}
+.number{color:#284db8;margin-right:2mm;font-weight:600;white-space:nowrap}
+.badge{color:#51647d;font-size:8.8pt;margin-left:2mm;font-weight:500;white-space:nowrap}
+.cue{border-left:2.1pt solid #3761cf;background:#f0f5ff;font-size:10.2pt;color:#17346a;line-height:1.55;padding:1.5mm 2.7mm;break-after:avoid}
+.follow{color:#164c6b;margin-top:2.1mm;border-left:2px solid #69aaac;padding-left:2.7mm;break-after:avoid}
+.follow:last-child{break-after:auto}
+.verify{font-size:9.5pt;color:#4f5e7c}
+.connections{font-size:8.7pt;margin-top:1.5mm;line-height:1.55;break-before:avoid}
+.connections a{color:#3a5593}
+.connections a:last-child{white-space:nowrap}
+.prompt-notice{padding:2mm 3mm;background:#fff6e4;border-radius:2mm;color:#71430a;font-size:9.6pt}
+.cover{height:258mm;padding:8mm 0 0;position:relative}
+.eyebrow{letter-spacing:2px;font-size:12pt;color:#214bc6;font-weight:600}
+.cover h1{border:none;font-size:33pt;margin:9mm 0 3mm;line-height:1.27;padding:0;font-weight:700;letter-spacing:-.5pt}
+.cover>p{font-size:13pt;line-height:1.65;color:#44577c;margin:3mm 0 5mm}
+.cover .cover-links{display:flex;gap:6mm;font-size:11pt;margin:4mm 0}
+.cover .art{position:absolute;right:1mm;bottom:29mm;width:111mm}
+.cover .art svg{width:100%}
+.credit{position:absolute;bottom:1mm;left:0;width:100%;border-top:1px solid #b8c8e6;font-size:9.5pt;color:#536489;line-height:1.95;padding-top:3mm}
+.cover .directory{margin:13mm 0 0}
+.cover .directory h2{border-top:1px solid #dbe4f3;padding:5mm 0 1mm;margin:0;font-size:14pt}
+.cover .directory p{font-size:10pt;color:#435372;margin:1mm 0 4mm}
+.cols{column-count:2;column-gap:9mm}
+.cols.fixed{display:grid;grid-template-columns:1fr 1fr;column-count:auto;gap:10mm}
+.toc-group{break-inside:avoid;margin:0 0 5mm}
+.toc-group h2{margin:0 0 1.4mm;font-size:12pt}
+.index-link{display:block;font-size:10.4pt;line-height:1.45;padding:1.36mm 0;border-bottom:1px solid #dee6f4;break-inside:avoid;color:#1c3258}
+.index-link .pg{float:right;margin-left:1.8mm;color:#224bc1;font-size:10pt}
+.index-link .count{color:#536488;font-size:9.1pt;margin-left:2mm}
+#toc p{color:#44577b;font-size:10pt}
+.note{color:#425777;font-size:9.7pt}
+#selected ol, #selected ul{padding-left:6mm}
+.one{border-bottom:1px solid #dbe4f3;padding:2.7mm 0;line-height:1.55}
+.one h3{margin:0 0 1.6mm}
+.one p{margin:1.3mm 0;font-size:10.2pt}
+.one .topic{font-size:9pt;color:#4a6087}
+.one p strong{color:#234baf}
+.one p:last-child strong{color:#11695e}
+.one .follow{border:0;padding:0}
+.topic-head{padding:2mm 0;border-bottom:1px solid #dbe4f3}
+.topic-head .eyebrow{margin-bottom:3mm;font-size:10.5pt}
+.topic-head h1{border:0;margin:0 0 1mm;padding:0;font-size:19pt}
+.topic-head p{margin:2mm 0;color:#465d81}
+.check{display:inline-block;flex:none;vertical-align:-1.5pt;margin-right:2.4mm;width:3.4mm;height:3.4mm;border:.95pt solid #758ab1;border-radius:.55mm}
+.checks #checklist ul{padding:0;list-style:none}
+.checks #checklist li{display:flex;align-items:baseline;padding:2mm 0;margin:0;border-bottom:1px solid #e4eaf4}
+.checks #checklist h2{font-size:13pt;margin:4.5mm 0 1.4mm}
+.checks #checklist li .check{position:relative;top:1.4pt}
+.blank{height:10mm;border-bottom:1px solid #bfcde2}
+.daily table{margin-top:3mm;font-size:9.7pt}
+.daily td,.daily th{padding:1.45mm 1.6mm}
+.daily td:first-child,.daily th:first-child,.daily td:last-child,.daily th:last-child{width:12mm;min-width:0;text-align:center}
+.daily td:nth-child(2){width:16mm}
+.daily .check{margin-right:0}
+.daily .number{margin-right:0}
+.daily h2{font-size:12.4pt;margin:4mm 0 1mm}
+.daily .quicklinks{font-size:9.4pt;letter-spacing:.03em;color:#43587b}
+.daily .quicklinks a{display:inline-block;margin-right:3mm}
+.mini article{font-size:10.1pt;line-height:1.48}
+.mini article h2{margin:4mm 0 1mm;font-size:12.2pt}
+.mini article h1{margin-bottom:3mm;font-size:19pt;padding-bottom:2mm}
+.mini article p{margin:1.75mm 0}
+.mini article td,.mini article th{font-size:9.2pt;line-height:1.4;padding:1.3mm 2mm}
+.mini .scroll{margin:2mm 0}
+.mini figure.flow{margin:2mm auto}
+.mini .resume{background:#eef7f4;padding:1.5mm 2.5mm;border-left:2px solid #167466}
+.mini #ticketflow .flow svg{width:115mm}
+.mini .brief{color:#425677;font-size:9.8pt}
+.mini .quicklinks a{margin-right:2.8mm}
+
+/* Keep short sections with their context and leave room for notes. */
+article[id^=resume-] h2{font-size:12.7pt;margin:3mm 0 1.1mm}
+article[id^=resume-] p{line-height:1.48;margin:1.4mm 0}
+article[id^=resume-] td,article[id^=resume-] th{font-size:9.3pt;padding:1.25mm 1.6mm}
+article[id^=resume-] .scroll{margin:1.8mm 0;break-inside:avoid}
+article[id^=project-]:not(#project-common) .question{margin-bottom:2.6mm}
+article[id^=project-]:not(#project-common) h2{margin:4.2mm 0 1.8mm}
+article[id^=project-]:not(#project-common) p{margin:1.4mm 0;line-height:1.54}
+article[id^=project-]:not(#project-common) .cue{padding:1.05mm 2.7mm}
+article[id^=project-]:not(#project-common) h3{margin:3mm 0 1mm;padding-top:0}
+article[id^=project-]:not(#project-common) .connections{font-size:8.9pt}
+article[id^=project-]>p{break-inside:avoid}
+#english .question{margin-bottom:2.8mm}
+#english .question p{margin:1.5mm 0}
+#english .question h3{margin-top:3mm;padding-top:0}
+#oral-index h2,#source-index h2{break-before:auto}
+#oral-index ol{font-size:10.1pt;line-height:1.54}
+#oral-index li{margin:0 0 2.1mm}
+#source-index h2,#oral-index h2{margin-top:4mm}
+#source-index .scroll{margin:2mm 0}
+article h4{margin-top:2mm}
+article>p:has(+.scroll),article>p:has(+pre),article>p:has(+ul),article>p:has(+ol),.question p:has(+ul){break-after:avoid}
+
+#project-aster .question .cue{margin:1mm 0}
+#project-aster h3{font-size:11.2pt;line-height:1.35}
+#project-aster .question .solution p{margin:1.05mm 0}
+#project-aster .connections{line-height:1.35}
+#project-aster>h2{font-size:13.3pt}
+#project-aster li{margin:.6mm 0}
+#project-aster h1{margin-bottom:3mm}

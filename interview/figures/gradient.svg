@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="输入为 2，初始权重为 3，目标为 4。预测为 6，半平方损失为 2，权重梯度为 4。学习率 0.1 的一步梯度下降得到权重 2.6。" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="476" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="26" y="25" width="58" height="36" rx="7" fill="#162e47" stroke="none" stroke-width="1"/>
+<text x="55" y="51" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="700">06</text>
+<text x="102" y="53" font-size="28" fill="#162e47" text-anchor="start" font-weight="700">一次前向、反向与参数更新</text>
+<text x="933" y="51" font-size="19" fill="#465e73" text-anchor="end" font-weight="400">单个样本 · 标量线性模型</text>
+<path d="M28 81L932 81" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<rect x="40" y="110" width="238" height="86" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="159.0" y="144" font-size="24" fill="#274da4" text-anchor="middle" font-weight="700">输入与参数</text>
+<text x="159.0" y="175" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">x = 2，w = 3</text>
+<rect x="361" y="110" width="238" height="86" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="480.0" y="144" font-size="24" fill="#274da4" text-anchor="middle" font-weight="700">预测 p</text>
+<text x="480.0" y="175" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">w × x = 6</text>
+<path d="M286 151L352 151" fill="none" stroke="#274da4" stroke-width="3" stroke-linecap="round"/>
+<polygon points="352,151 340.5,157.1 340.5,144.9" fill="#274da4"/>
+<rect x="682" y="110" width="238" height="86" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="801.0" y="144" font-size="24" fill="#274da4" text-anchor="middle" font-weight="700">损失 L</text>
+<text x="801.0" y="175" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">(p − 4)² / 2 = 2</text>
+<path d="M607 151L673 151" fill="none" stroke="#274da4" stroke-width="3" stroke-linecap="round"/>
+<polygon points="673,151 661.5,157.1 661.5,144.9" fill="#274da4"/>
+<path d="M802 205L802 272" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<polygon points="802,272 795.9,260.5 808.1,260.5" fill="#954406"/>
+<text x="666" y="245" font-size="20" fill="#954406" text-anchor="middle" font-weight="700">从损失往回求导</text>
+<rect x="40" y="282" width="238" height="86" rx="12" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="159.0" y="316" font-size="24" fill="#00675c" text-anchor="middle" font-weight="700">更新权重</text>
+<text x="159.0" y="347" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">3 − 0.1 × 4 = 2.6</text>
+<rect x="361" y="282" width="238" height="86" rx="12" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="480.0" y="316" font-size="24" fill="#954406" text-anchor="middle" font-weight="700">对 w 的梯度</text>
+<text x="480.0" y="347" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">2 × x = 4</text>
+<path d="M352 324L286 324" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<polygon points="286,324 297.5,317.9 297.5,330.1" fill="#00675c"/>
+<rect x="682" y="282" width="238" height="86" rx="12" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="801.0" y="316" font-size="24" fill="#954406" text-anchor="middle" font-weight="700">对 p 的梯度</text>
+<text x="801.0" y="347" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">p − 4 = 2</text>
+<path d="M673 324L607 324" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<polygon points="607,324 618.5,317.9 618.5,330.1" fill="#954406"/>
+<rect x="28" y="406" width="904" height="50" rx="10" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="480" y="438" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">把学习率换成 1，重新计算下一次的损失。它还会下降吗？</text>
+</svg>

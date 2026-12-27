@@ -1,0 +1,132 @@
+"""Read-only checks of the published sources, static HTML and optional download set."""
+import argparse
+import json
+import posixpath
+import re
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+from zipfile import ZipFile
+
+from bs4 import BeautifulSoup
+from build import MATERIALS, START, TEMPLATES, guide, local_md, menu, readme
+from catalog import ASSETS, DOWNLOAD, NAME, ROOT, SITE, read
+from content import Book, MD
+from reader import render
+
+
+def check_navigation(book, sizes):
+    assert set(sizes) == set(ASSETS) and all(type(n) == int and n > 0 for n in sizes.values())
+    assert read('interview/selected.md') == book.selected_md
+    assert read('README.md') == readme(book, sizes)
+    assert read('DOWNLOADS.md') == menu(book, sizes)
+    site = render(book, sizes)
+    assert read('docs/index.html') == site
+    ids = re.findall(r' id="([^"]+)"', site.split('<script')[0])
+    assert len(ids) == len(set(ids)), Counter(ids).most_common(3)
+    anchors = set(ids) | {'mock','cards','sprint','record','downloads','search','hits','open-questions--q-10-13'}
+    assert not set(re.findall(r'href="#([^"]+)"', site.split('<script')[0])) - anchors
+    assert not re.search(r'<(?:script|iframe|object|img|embed)\b[^>]*\bsrc=',site,re.I)
+    return anchors
+
+
+def markdown(anchors):
+    paths = {p for p in MATERIALS if p.endswith('.md')}
+    docs = {p:BeautifulSoup(MD.render(read(p)),'html.parser') for p in paths}
+    local_ids = {p:{t['id'] for t in doc.select('[id]')} for p,doc in docs.items()}
+    seen = 0
+    for path, doc in docs.items():
+        for tag in doc.select('a[href], img[src]'):
+            href = tag.get('href',tag.get('src'))
+            src = urlsplit(href)
+            if src.scheme:
+                assert src.scheme=='https', (path,href)
+                if href.startswith(DOWNLOAD):
+                    assert href[len(DOWNLOAD):] in ASSETS.values(),href
+                if href.startswith(SITE+'#'):
+                    assert src.fragment in anchors,href
+                continue
+            target = posixpath.join(posixpath.dirname(path), unquote(src.path)) if src.path else path
+            target = posixpath.normpath(target)
+            assert not target.startswith('..') and (ROOT/target).exists(), (path,href)
+            if src.fragment:
+                assert src.fragment in local_ids[target], (path,href)
+            seen+=1
+    print('Verified',len(paths),'Markdown files and',seen,'relative links')
+
+
+def check_pdf(name, file, anchors, book):
+    import pymupdf as pdf
+    with pdf.open(file) as doc:
+        assert doc.metadata.get('title') and doc.get_toc() and not doc.needs_pass and not doc.embfile_count()
+        expected={'projects':6, 'sprint':7, 'checklist':1, 'engineering':1, 'research':1, 'preview':10}
+        if name in expected:
+            assert len(doc)==expected[name]
+        assert all(1<=n<=len(doc) for _,_,n in doc.get_toc())
+        qids=set()
+        for p in doc:
+            assert p.get_text().strip(),(name,p.number)
+            for link in p.get_links():
+                if link['kind']==pdf.LINK_URI:
+                    u=link['uri']
+                    assert u.startswith('https://'), (name,u)
+                    if u.startswith(SITE+'#'):
+                        dest=unquote(u.split('#',1)[1])
+                        assert dest in anchors,(name,dest)
+                        if '--q-' in dest:qids.add(dest.split('--q-')[-1])
+                    if u.startswith(DOWNLOAD):
+                        assert u[len(DOWNLOAD):] in ASSETS.values()
+                else:
+                    assert link['kind'] in (pdf.LINK_NAMED,pdf.LINK_GOTO) and 0<=link.get('page',-1)<len(doc), (name,p.number,link)
+        if name=='full':
+            assert set(book.q)<=qids
+        if name in ['selected','sprint']:
+            assert {k for k,q in book.q.items() if q['day']}==qids
+        if name in ('engineering','research'):
+            assert not doc[0].get_images() and not doc[0].get_links()
+            assert '匿名示例' in doc[0].get_text()
+        print(name,len(doc),'pages')
+
+
+def check_downloads(out,book,sizes,anchors):
+    for k,f in ASSETS.items():
+        assert (out/f).stat().st_size == sizes[k],f
+        if f.endswith('.pdf'):
+            check_pdf(k,out/f,anchors,book)
+        if k in TEMPLATES:
+            assert (out/f).read_bytes()==(ROOT/'materials/templates'/f).read_bytes()
+    assert (out/ASSETS['offline']).read_text(encoding='utf8')==render(book,sizes,offline=True)
+    with ZipFile(out/ASSETS['bundle']) as z:
+        assert z.testzip() is None
+        prefix=NAME+'/'
+        members=set(MATERIALS + [START] + [f for k,f in ASSETS.items() if k!='bundle'])
+        assert len(z.namelist())==len(members) and set(z.namelist())=={prefix+n for n in members}
+        for path in members:
+            if path==START:target=guide(sizes).encode('utf8')
+            elif path.endswith('.md'):target=local_md(path,read(path)).encode('utf8')
+            elif path in MATERIALS:target=(ROOT/path).read_bytes()
+            else:target=(out/path).read_bytes()
+            assert z.read(prefix+path)==target,path
+            if not (path.endswith('.md') or path==START):continue
+            body=target.decode('utf8')
+            doc=BeautifulSoup(MD.render(body) if path.endswith('.md') else body,'html.parser')
+            for a in doc.select('a[href],img[src]'):
+                u=urlsplit(a.get('href',a.get('src')))
+                if u.scheme or not u.path:continue
+                dst=posixpath.normpath(posixpath.join(posixpath.dirname(path),unquote(u.path)))
+                assert dst in members or any(k.startswith(dst+'/') for k in members),(path,dst)
+        print('Verified',len(members),'archive entries')
+
+
+if __name__ == '__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--out',type=Path)
+    args=p.parse_args()
+    if not __debug__:
+        p.error('Run without -O to enable all checks')
+    book=Book()
+    sizes=json.loads(read('tools/sizes.json'))
+    anchors=check_navigation(book,sizes)
+    markdown(anchors)
+    if args.out:check_downloads(args.out,book,sizes,anchors)
+    print('Questions',book.stats['total'],'including',book.stats['general'],'general questions. Checks passed.')

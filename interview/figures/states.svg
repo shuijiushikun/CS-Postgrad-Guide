@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="就绪进程被选中后运行，抢占使它回到就绪。需要等待输入时进入阻塞，输入完成后回到就绪。" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="476" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="26" y="25" width="58" height="36" rx="7" fill="#162e47" stroke="none" stroke-width="1"/>
+<text x="55" y="51" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="700">01</text>
+<text x="102" y="53" font-size="28" fill="#162e47" text-anchor="start" font-weight="700">进程何时重新获得 CPU</text>
+<text x="933" y="51" font-size="19" fill="#465e73" text-anchor="end" font-weight="400">进程状态 · 三个基本状态</text>
+<path d="M28 81L932 81" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<rect x="48" y="133" width="235" height="86" rx="12" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="165.5" y="167" font-size="24" fill="#00675c" text-anchor="middle" font-weight="700">就绪</text>
+<text x="165.5" y="198" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">只等调度</text>
+<rect x="675" y="133" width="235" height="86" rx="12" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="792.5" y="167" font-size="24" fill="#274da4" text-anchor="middle" font-weight="700">运行</text>
+<text x="792.5" y="198" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">正在执行</text>
+<rect x="360" y="293" width="240" height="86" rx="12" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="480.0" y="327" font-size="24" fill="#954406" text-anchor="middle" font-weight="700">阻塞</text>
+<text x="480.0" y="358" font-size="19" fill="#162e47" text-anchor="middle" font-weight="400">等待事件</text>
+<path d="M289 150L667 150" fill="none" stroke="#274da4" stroke-width="3" stroke-linecap="round"/>
+<polygon points="667,150 655.5,156.1 655.5,143.9" fill="#274da4"/>
+<text x="475" y="134" font-size="20" fill="#274da4" text-anchor="middle" font-weight="700">调度选中</text>
+<path d="M668 204L290 204" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<polygon points="290,204 301.5,197.9 301.5,210.1" fill="#00675c"/>
+<text x="477" y="234" font-size="20" fill="#00675c" text-anchor="middle" font-weight="700">时间片用完或被抢占</text>
+<path d="M792 227L792 335" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<path d="M792 335L608 335" fill="none" stroke="#954406" stroke-width="3" stroke-linecap="round"/>
+<polygon points="608,335 619.5,328.9 619.5,341.1" fill="#954406"/>
+<text x="696" y="319" font-size="20" fill="#954406" text-anchor="middle" font-weight="700">请求 I/O 等待</text>
+<path d="M352 335L166 335" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<path d="M166 335L166 227" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<polygon points="166,227 172.1,238.5 159.9,238.5" fill="#00675c"/>
+<text x="258" y="319" font-size="20" fill="#00675c" text-anchor="middle" font-weight="700">I/O 完成</text>
+<rect x="28" y="406" width="904" height="50" rx="10" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="480" y="438" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">检查点　事件已经到达，为什么还要等调度？</text>
+</svg>

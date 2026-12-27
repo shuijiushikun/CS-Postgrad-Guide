@@ -1,0 +1,48 @@
+# 内容更新与构建
+
+在 [GitHub 仓库](https://github.com/shuijiushikun/CS-Postgrad-Guide) 根目录运行命令。完整下载包以阅读和练习为主，修改网站时请使用仓库中的 `tools/` 与 `docs/`。构建只读公开资料，不需要账号或私人附件。
+
+## 改哪一份
+
+| 内容 | 文件 | 核对重点 |
+| --- | --- | --- |
+| 主问题 | `interview/*.md` | 保留主问题编号和 `q-` 锚点。通用回答放在折叠区内，个人题只给组织思路与追问。 |
+| 分级和精选 | [review.tsv](../interview/review.tsv) | 一行一个主问题。`level` 取必会、进阶、拓展。`day` 为 1 到 7 表示进入对应天，0 表示不入选。`cue` 为口述要点或个人题的组织思路。`original` 为补充的原创追问，无补充时填写短横线。 |
+| 项目 | `projects/` 与 `interview/project-*.md` | 保留开场、地图、场景与连续追问的编号。对照表是网站可切换练习的输入。 |
+| 专项练习 | `practice/` 与 `coding/README.md` | 使用独立的小节锚点，给出练习情境、条件、追问与公开依据。 |
+| 简历与汇报 | `materials/` | 只使用匿名示意和空白模板。更新演示文稿时同步导出 PDF 预览，检查文档属性、外链、批注、备注和媒体。 |
+| 阅读器 | `tools/web/` 与 `tools/reader.py` | 编辑 CSS、脚本或模板，避免手改生成的 HTML。脚本和字体不依赖网络。 |
+| 文件名与出场顺序 | `tools/catalog.py` | 题目和资料页保持稳定的链接，分册、网站、下载中心与整包共用一份清单。 |
+
+[精选题单](../interview/selected.md)与网页由资料生成。`tools/content.py` 检查题号、追问、分组和索引完整性。纠错时只改必要的内容。变更题量时需同步核对相关计数、编号兼容和七天安排，不能简单跳过校验。
+
+## 本地阅读和检查
+
+建议使用 Python 3.11 或以上的独立环境。在仓库根目录运行以下命令。
+
+```sh
+python -m pip install -r tools/requirements.txt
+python tools/build.py site
+python tools/check.py
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+用浏览器访问本机的 8000 端口。只生成网站时复用已发布资料的 `tools/sizes.json`，无需启动浏览器或打印 PDF。检查题号、别名、追问搜索、移动端、图解、资料下载、计时与复盘，尤其检查原有直达链接。测试导入和清空请用单独的浏览器环境，避免影响自己的复习记录。
+
+## 重新生成全部可下载文件
+
+请安装中文字体，如微软雅黑、苹方或 Noto Sans CJK SC。浏览器和字形变化可能影响分页，需复核渲染效果。使用仓库外的独立输出目录，保证目录中没有其他同名文件。
+
+```sh
+python -m playwright install chromium
+python tools/build.py all --out ../guide-downloads
+python tools/check.py --out ../guide-downloads
+```
+
+已安装 Chrome 时可跳过安装浏览器，在 `build.py all` 命令末尾加 `--channel chrome`。单独运行 `books` 生成 PDF 和单页匿名样例。`package` 使用同一批刚生成的 PDF，复制公开模板、生成离线页面与 ZIP，并更新网站、下载表和 README 的下载段。不要混用不同批次文件。
+
+打印材料需核对目录页码、页边、书签、图表、中文字体与站内外链接。解压 ZIP 后，在断网环境打开「从这里开始.html」，试一次选题、追问、复盘和备份。脚本不会上传文件或发布版本。
+
+## 内容安全
+
+不把真实个人材料、浏览器备份、受限数据或任何凭据放入仓库。检查简历和模板的正文、可复制文本、文档属性、书签、嵌入媒体、批注与隐藏内容。发布资料只从明确列出的文件生成，新增附件时先确认使用权限和脱敏情况。提交前检查变更与生成文件，保留原有文档及代码的许可与署名。

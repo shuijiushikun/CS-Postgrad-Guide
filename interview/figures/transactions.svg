@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="事务 A 先把同一行的库存由 1 减到 0，事务 B 等待。A 提交后 B 在新行版本重查条件，更新零行。" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="476" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="26" y="25" width="58" height="36" rx="7" fill="#162e47" stroke="none" stroke-width="1"/>
+<text x="55" y="51" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="700">04</text>
+<text x="102" y="53" font-size="28" fill="#162e47" text-anchor="start" font-weight="700">两笔请求争最后一份库存</text>
+<text x="933" y="51" font-size="19" fill="#465e73" text-anchor="end" font-weight="400">PostgreSQL 17 · 读已提交</text>
+<path d="M28 81L932 81" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<text x="45" y="123" font-size="21" fill="#465e73" text-anchor="start" font-weight="700">同一行，初值 1</text>
+<text x="356" y="123" font-size="20" fill="#162e47" text-anchor="start" font-weight="700">UPDATE stock SET n = n - 1 WHERE id = 7 AND n &gt; 0</text>
+<text x="257" y="177" font-size="20" fill="#465e73" text-anchor="middle" font-weight="700">① 先更新</text>
+<path d="M257 196L257 364" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<text x="449" y="177" font-size="20" fill="#465e73" text-anchor="middle" font-weight="700">② 竞争</text>
+<path d="M449 196L449 364" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<text x="641" y="177" font-size="20" fill="#465e73" text-anchor="middle" font-weight="700">③ 提交</text>
+<path d="M641 196L641 364" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<text x="833" y="177" font-size="20" fill="#465e73" text-anchor="middle" font-weight="700">④ 重查条件</text>
+<path d="M833 196L833 364" fill="none" stroke="#dae4ee" stroke-width="2" stroke-linecap="round"/>
+<text x="85" y="250" font-size="22" fill="#274da4" text-anchor="middle" font-weight="700">事务 A</text>
+<path d="M154 242L944 242" fill="none" stroke="#465e73" stroke-width="2" stroke-linecap="round"/>
+<polygon points="944,242 932.5,248.1 932.5,235.9" fill="#465e73"/>
+<text x="85" y="340" font-size="22" fill="#00675c" text-anchor="middle" font-weight="700">事务 B</text>
+<path d="M154 332L944 332" fill="none" stroke="#465e73" stroke-width="2" stroke-linecap="round"/>
+<polygon points="944,332 932.5,338.1 932.5,325.9" fill="#465e73"/>
+<rect x="170" y="212" width="174" height="60" rx="9" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="257" y="249" font-size="21" fill="#274da4" text-anchor="middle" font-weight="700">1 → 0，持锁</text>
+<rect x="554" y="212" width="174" height="60" rx="9" fill="#e6edff" stroke="none" stroke-width="1"/>
+<text x="641" y="249" font-size="21" fill="#274da4" text-anchor="middle" font-weight="700">提交，释放锁</text>
+<rect x="362" y="302" width="174" height="60" rx="9" fill="#ffeed4" stroke="none" stroke-width="1"/>
+<text x="449" y="339" font-size="21" fill="#954406" text-anchor="middle" font-weight="700">等同一行的锁</text>
+<rect x="746" y="302" width="174" height="60" rx="9" fill="#d9f3eb" stroke="none" stroke-width="1"/>
+<text x="833" y="339" font-size="21" fill="#00675c" text-anchor="middle" font-weight="700">0 行更新</text>
+<path d="M641 277L641 311" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<path d="M641 311L736 311" fill="none" stroke="#00675c" stroke-width="3" stroke-linecap="round"/>
+<polygon points="736,311 724.5,317.1 724.5,304.9" fill="#00675c"/>
+<rect x="28" y="406" width="904" height="50" rx="10" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="480" y="438" font-size="21" fill="#162e47" text-anchor="middle" font-weight="700">条件放进更新语句，办理结果看受影响行数与事务是否提交。</text>
+</svg>

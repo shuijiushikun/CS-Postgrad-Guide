@@ -1,0 +1,4 @@
+markdown-it-py>=3,<5
+beautifulsoup4>=4.12,<5
+playwright>=1.50,<2
+PyMuPDF>=1.25,<3

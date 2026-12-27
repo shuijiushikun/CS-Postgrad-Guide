@@ -16,7 +16,7 @@
 
 为什么选择这个专业或培养项目？
 
-**追问**　What did you find interesting about that work?
+**追问**　If you mentioned a particular study, what did you find interesting about that work?
 
 <a id="q-01-02"></a>
 
@@ -24,7 +24,7 @@
 
 读研期间想完成什么？
 
-**追问**　What would you do if you couldn't reproduce the results?
+**追问**　If you plan to replicate a study, what would you do if you couldn’t reproduce the results?
 
 <a id="q-01-03"></a>
 
@@ -68,7 +68,7 @@
 
 你最喜欢哪门课？
 
-**追问**　How did you fix it?
+**追问**　Think of a mistake you made in that course. How did you fix it?
 
 <a id="q-01-08"></a>
 
@@ -92,7 +92,7 @@
 
 本科时最自豪的事是什么？
 
-**追问**　What was the most confusing step?
+**追问**　What was the most confusing step along the way?
 
 <a id="part-11"></a>
 
@@ -126,7 +126,7 @@
 
 ### 01-14　Could you walk us through one of your projects?
 
-能用英语介绍一项研究吗？
+能用英语介绍一个你做过的项目吗？
 
 **追问**　What did you do yourself, and what did your teammates do?
 
@@ -136,7 +136,7 @@
 
 请用半分钟做自我介绍。
 
-**追问**　What kinds of objects were easy to miss?
+**追问**　If your example involved object detection, what kinds of objects were easy to miss?
 
 <a id="part-16"></a>
 
@@ -172,7 +172,7 @@
 
 你能为团队带来什么？
 
-**追问**　How would you know your guide was clear enough?
+**追问**　If you wrote a guide for new teammates, how would you know your guide was clear enough?
 
 <a id="q-01-20"></a>
 
@@ -192,7 +192,7 @@
 
 怎样学习一个陌生的技术方向？
 
-**追问**　Why do you read the paper a second time?
+**追问**　If you read a paper twice, why do you go back to it? What do you look for the second time?
 
 <a id="q-01-22"></a>
 
@@ -224,7 +224,7 @@
 
 怎样向非本专业的朋友解释自己的研究？
 
-**追问**　What clues would you look for?
+**追问**　What clues would you look for to tell whether your friend understood?
 
 <a id="part-26"></a>
 

@@ -3,6 +3,10 @@
 .env.*
 *.doc
 *.docx
+*.pptx
+!materials/templates/CS-Postgrad-Guide-Resume-Engineering.docx
+!materials/templates/CS-Postgrad-Guide-Resume-Research.docx
+!materials/templates/CS-Postgrad-Guide-Presentation.pptx
 *.zip
 *.7z
 *.rar
@@ -17,6 +21,7 @@
 *.csv
 *.log
 *.pdf
+!materials/templates/CS-Postgrad-Guide-Presentation.pdf
 *.mp4
 *.jpg
 *.png

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="按科目阅读计算机面试题和追问，按基础选择科研或工程项目。免费提供机试练习、简历模板、模拟面试与离线下载。">
+<meta name="referrer" content="no-referrer">
+<title>@TITLE@</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23365ad8'/%3E%3Cpath d='M7 10L19 14L33 10V27L19 31L7 27Z' fill='white'/%3E%3Cpath d='M20 14V31' stroke='%23365ad8' stroke-width='2'/%3E%3C/svg%3E">
+<style>@STYLE@</style>
+</head>
+<body>
+<a class="skip" href="#active">跳到正文</a>
+@ICONS@
+<header class="top">
+ <button class="icon menu" aria-label="打开目录" aria-expanded="false" aria-controls="side" data-act="menu">@i-menu@</button>
+ <a href="#home" class="brand" aria-label="@TITLE@ 首页">
+  <span class="logo">@i-book@</span>CS 复试指南 <span class="version">@VERSION@</span>
+ </a>
+ <a href="#search" class="find" aria-label="搜索题号、考点、追问">@i-search@<span>搜索题号、考点、追问</span><kbd>/</kbd></a>
+ <div class="tools">
+  <a href="#record" aria-label="复习记录">@i-clock@<span>复习记录</span></a>
+  <a href="@REPO@" class="gh" rel="noopener noreferrer" target="_blank" aria-label="GitHub 仓库">@i-code@<span>GitHub</span></a>
+  <button type="button" class="icon" aria-label="显示设置" title="字号与深浅色" data-act="appearance">@i-sun@</button>
+ </div>
+</header>
+<div id="shade" hidden data-act="close-menu"></div>
+<div class="frame">
+ <nav id="side" aria-label="全站目录">@NAV@</nav>
+ <div class="workspace">
+  <div id="no-store" role="status" hidden>浏览器没有保存本次改动。当前页面仍可使用，关闭前请<a href="#record">导出记录</a>。</div>
+  <main id="active" tabindex="-1">
+   <noscript>互动阅读需要启用 JavaScript。也可直接阅读 <a href="@REPO@">Markdown 文档</a>，或<a href="@FULL@">下载 PDF</a>。</noscript>
+  </main>
+  <footer><a href="@REPO@" target="_blank" rel="noopener noreferrer">GitHub · shuijiushikun</a>　<a href="#contribute">纠错与贡献</a>　<a href="#references">技术依据</a>　<a href="#downloads">下载中心</a><br>文档与模板 CC BY-NC-SA 4.0　·　电池示例代码 MIT　·　@VERSION@</footer>
+ </div>
+</div>
+<dialog id="dialog" aria-labelledby="dlg-title"><header><h2 id="dlg-title"></h2><button data-act="close" class="icon" aria-label="关闭">@i-cross@</button></header><div id="panel"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<button class="icon" id="back-up" data-act="top" aria-label="返回顶部" hidden>@i-up@</button>
+<template id="front">
+ <div id="home">
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="kicker">CS POSTGRAD GUIDE</div>
+   <h1>计算机保研与考研复试指南</h1>
+   <p><b>@TOTAL@</b> 道主问题 <span>·</span> <b>5</b> 个项目 <span>·</span> <b>@EX@</b> 项原创专项练习</p>
+  </div>
+  <div class="book">@BOOK@</div>
+  <div class="start-grid">
+   <a class="btn primary" href="#selected">@i-start@开始复习</a>
+   <a class="btn" href="#mock">@i-clock@模拟面试</a>
+   <a class="btn" href="#materials">@i-paper@简历与材料</a>
+   <a class="btn" href="#downloads">@i-download@下载</a>
+  </div>
+ </section>
+ <div id="welcome-back"></div>
+ <section id="learn">
+  <div class="section-title"><h2><a href="#projects">项目学习入口</a></h2><a href="#projects">按基础选项目 @i-right@</a></div>
+  <div class="routes">
+   <div class="route"><span class="route-icon">@i-image@</span><div><small>计算机视觉</small><a href="https://www.bilibili.com/video/BV1c5yrBcEEX/" rel="noopener noreferrer" target="_blank">黑马深度学习 · CNN @i-out@</a></div>@i-arrow@
+    <div><a href="#underwater">水下垃圾检测</a><a href="#birds">机场鸟类检测</a></div></div>
+   <div class="route"><span class="route-icon">@i-chart@</span><div><small>时间序列</small><a href="#deep-learning--q-08-20">RNN 与 LSTM</a></div>@i-arrow@
+    <div><a href="#soh">电池健康状态估计</a></div></div>
+   <div class="route"><span class="route-icon">@i-box@</span><div><small>智能体</small><a href="https://hello-agents.datawhale.cc/#/" rel="noopener noreferrer" target="_blank">Hello-Agents @i-out@</a></div>@i-arrow@
+    <div><a href="#aster">Aster 售后 Agent</a></div></div>
+   <div class="route"><span class="route-icon">@i-server@</span><div><small>后端开发</small><a href="#projects--h4">HTTP、事务与并发</a></div>@i-arrow@
+    <div><a href="#ticketflow">TicketFlow 票务后端</a></div></div>
+  </div>
+ </section>
+ <section id="subjects">
+  <div class="section-title"><h2>专业课</h2><a href="#search">按科目和优先级筛选 @i-right@</a></div>
+  <div class="directory">@COURSES@</div>
+ </section>
+ <section>
+  <div class="section-title"><h2>复习与表达</h2><a href="#sprint">七天冲刺 @i-right@</a></div>
+  <div class="directory">@GUIDES@</div>
+ </section>
+ <section>
+  <div class="section-title"><h2>题库索引</h2><a href="#selected--h0">分级规则 @i-right@</a></div>
+  <div class="directory">@INDEX@</div>
+  <p class="muted">精选 100 题来自主库。@GENERAL@ 道通用题有参考回答，另 @PERSONAL@ 道结合个人经历作答。专项练习和 @EXTRA@ 条原创追问单独编排，索引中的不同问法不重复计数。</p>
+ </section>
+ </div>
+</template>
+<template id="library">@PAGES@</template>
+<script type="application/json" id="data">@DATA@</script>
+<script>
+'use strict';
+(() => {
+@SCRIPT@
+})();
+</script>
+</body></html>
