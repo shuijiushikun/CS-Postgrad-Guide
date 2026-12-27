@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="712" viewBox="0 0 1080 712" role="img" aria-label="退款确认与换货审批由谁决定" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="712" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">退款确认与换货审批由谁决定</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">Aster   /   双路径状态图   03</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="648" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="672" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,664 55,674 46,680 51,670" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="678.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">退款确认单绑定当时的会话和订单。换货恢复信号只唤醒图，审批结论要回到数据库读取。</text>
+<rect x="26" y="96" width="495" height="530" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="96" width="495" height="44" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="120" width="495" height="20" rx="0" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<text x="41" y="124.65" font-size="19" font-weight="700" fill="#076953" text-anchor="start">退款  /  顾客做最终确认</text>
+<rect x="548" y="96" width="506" height="530" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="548" y="96" width="506" height="44" rx="14" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<rect x="548" y="120" width="506" height="20" rx="0" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<text x="563" y="124.65" font-size="19" font-weight="700" fill="#215998" text-anchor="start">换货  /  客户补充，管理员审批</text>
+<rect x="96" y="156" width="354" height="76" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="273" y="189" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">生成待确认单 · pending</text>
+<text x="273" y="211.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">绑定消息版本、订单快照和有效期</text>
+<polyline points="273,232 273,257" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="273,257 277.4,247.5 268.6,247.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="96" y="257" width="354" height="72" rx="11" fill="#FFFFFF" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="273" y="288" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">收到客户确认</text>
+<text x="273" y="310.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">锁会话、订单、确认单后重新检查</text>
+<polyline points="273,329 273,351 144,351 144,376" fill="none" stroke="#AC3944" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="144,376 148.4,366.5 139.6,366.5" fill="#AC3944" stroke="#AC3944" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="273,351 381,351 381,376" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="381,376 385.4,366.5 376.6,366.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="44" y="376" width="200" height="80" rx="11" fill="#FDEEEE" stroke="#E8AFB4" stroke-width="1.65"/>
+<text x="144" y="410.3" font-size="18" font-weight="700" fill="#AC3944" text-anchor="middle">过期或信息变化</text>
+<text x="144" y="433.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">expired / stale</text>
+<rect x="262.5" y="376" width="237" height="80" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="381" y="410.3" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">通过后复核资格</text>
+<text x="381" y="433.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">按确认单标识执行</text>
+<polyline points="144,456 144,486" fill="none" stroke="#AC3944" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="144,486 148.4,476.5 139.6,476.5" fill="#AC3944" stroke="#AC3944" stroke-width="1" stroke-linejoin="round"/>
+<rect x="44" y="486" width="200" height="84" rx="11" fill="#FFFFFF" stroke="#E8AFB4" stroke-width="1.65"/>
+<text x="144" y="522.3" font-size="18" font-weight="700" fill="#AC3944" text-anchor="middle">停止执行</text>
+<text x="144" y="545.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">重新核对申请</text>
+<polyline points="381,456 381,486" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="381,486 385.4,476.5 376.6,476.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="262.5" y="486" width="237" height="84" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="381" y="522.3" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">按业务规则处理</text>
+<text x="381" y="545.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">模拟入账或转人工</text>
+<text x="273" y="603.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">顾客主动取消时，确认单记为 cancelled。</text>
+<rect x="650" y="155" width="300" height="66" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="800" y="183" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">validate · 重读工单</text>
+<text x="800" y="205.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">按最新状态选择下一步</text>
+<polyline points="800,221 800,242 684,242 684,265" fill="none" stroke="#96500F" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="684,265 688.4,255.5 679.6,255.5" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="800,242 919,242 919,265" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="919,265 923.4,255.5 914.6,255.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<rect x="574" y="265" width="220" height="90" rx="11" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.65"/>
+<text x="684" y="292.3" font-size="18" font-weight="700" fill="#96500F" text-anchor="middle">WAITING_INFO</text>
+<text x="684" y="315.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">缺材料 · 中断等待</text>
+<text x="684" y="339.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">客户补充后落库</text>
+<rect x="809" y="265" width="220" height="90" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="919" y="292.3" font-size="18" font-weight="700" fill="#215998" text-anchor="middle">PENDING_REVIEW</text>
+<text x="919" y="315.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">待审批 · 中断等待</text>
+<text x="919" y="339.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">管理员写入结论</text>
+<polyline points="684,355 684,381 800,381 800,404" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="800,404 804.4,394.5 795.6,394.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="919,355 919,381 800,381" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="800" cy="381" r="3" fill="#215998" stroke="none" stroke-width="1.5"/>
+<rect x="603.5" y="404" width="393" height="72" rx="11" fill="#FFFFFF" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="800" y="435.5" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">恢复后再次 validate</text>
+<text x="800" y="457.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">Checkpoint 记录位置，重新读取工单事实</text>
+<polyline points="800,476 800,493 684,493 684,512" fill="none" stroke="#AC3944" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="684,512 688.4,502.5 679.6,502.5" fill="#AC3944" stroke="#AC3944" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="800,493 919,493 919,512" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="919,512 923.4,502.5 914.6,502.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="574" y="512" width="220" height="78" rx="11" fill="#FDEEEE" stroke="#E8AFB4" stroke-width="1.65"/>
+<text x="684" y="545.3" font-size="18" font-weight="700" fill="#AC3944" text-anchor="middle">REJECTED</text>
+<text x="684" y="568.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">拒绝即结束</text>
+<rect x="809" y="512" width="220" height="78" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="919" y="546.3" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">APPROVED</text>
+<text x="919" y="567.25" font-size="15" font-weight="400" fill="#39545D" text-anchor="middle">受理成功 → COMPLETED</text>
+<text x="800" y="612.6" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">仍需补充或审批就继续等待，受理成功只生成凭证。</text>
+</svg>

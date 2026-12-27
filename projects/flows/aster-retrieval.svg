@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="694" viewBox="0 0 1080 694" role="img" aria-label="检索到的段落怎样变成有依据的回答" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="694" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">检索到的段落怎样变成有依据的回答</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">Aster   /   检索与生成   02</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="630" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="654" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,646 55,656 46,662 51,652" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="660.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">把“找到了文档”和“文档支持这句话”分开检查。原文与数字校验通过后，仍需核对语义。</text>
+<rect x="26" y="95" width="1028" height="131" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="95" width="1028" height="44" rx="14" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="119" width="1028" height="20" rx="0" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<text x="41" y="123.65" font-size="19" font-weight="700" fill="#215998" text-anchor="start">离线建库  /  先写新一代，核对后再发布</text>
+<rect x="44" y="145" width="222" height="68" rx="11" fill="#FFFFFF" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="155" y="174.5" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">Markdown 文档</text>
+<text x="155" y="196.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">按小节切分 · 元数据</text>
+<rect x="303" y="145" width="220" height="68" rx="11" fill="#FFFFFF" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="413" y="174.5" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">生成两类表示</text>
+<text x="413" y="196.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">稠密向量 · BM25</text>
+<rect x="562" y="145" width="222" height="68" rx="11" fill="#FFFFFF" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="673" y="174.5" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">新 collection</text>
+<text x="673" y="196.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">写入 Qdrant · 核对数量</text>
+<rect x="831" y="145" width="206" height="68" rx="11" fill="#FFFFFF" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="934" y="174.5" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">切换发布清单</text>
+<text x="934" y="196.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">旧代供在途请求读取</text>
+<polyline points="266,179 303,179" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="303,179 293.5,174.6 293.5,183.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="523,179 562,179" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="562,179 552.5,174.6 552.5,183.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="784,179 831,179" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="831,179 821.5,174.6 821.5,183.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<text x="28" y="258" font-size="20" font-weight="700" fill="#076953" text-anchor="start">在线检索  /  具体问题 · 混合模式</text>
+<polyline points="934,226 934,257 571,257 571,269" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="571,269 575.4,259.5 566.6,259.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<rect x="659" y="244" width="196" height="26" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="757" y="262.6" font-size="16" font-weight="700" fill="#215998" text-anchor="middle">一次查询固定同一快照</text>
+<rect x="27" y="304" width="240" height="122" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="147" y="348" font-size="20" font-weight="700" fill="#465D69" text-anchor="middle">限定检索范围</text>
+<text x="147" y="370.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">型号 · 品类 · 有效版本</text>
+<text x="147" y="394.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">示例「该款能机洗吗？」</text>
+<rect x="311" y="279" width="214" height="70" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="418" y="309" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">Dense 语义召回</text>
+<text x="418" y="331.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">相近含义 · 表达变化</text>
+<rect x="311" y="379" width="214" height="70" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="418" y="409" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">BM25 词项召回</text>
+<text x="418" y="431.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">型号 · 专用词</text>
+<polyline points="267,365 288,365 288,314 311,314" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="311,314 301.5,309.6 301.5,318.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288,365 288,414 311,414" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="311,414 301.5,409.6 301.5,418.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="571" y="305" width="226" height="118" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="684" y="347" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">门槛与融合</text>
+<text x="684" y="369.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">两路各自判断是否达标</text>
+<text x="684" y="393.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">RRF 按名次融合候选</text>
+<polyline points="525,314 548,314 548,337 571,337" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="571,337 561.5,332.6 561.5,341.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="525,414 548,414 548,389 571,389" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="571,389 561.5,384.6 561.5,393.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="834" y="304" width="220" height="120" rx="11" fill="#F4EEFD" stroke="#C7B3E6" stroke-width="1.65"/>
+<text x="944" y="347" font-size="20" font-weight="700" fill="#6B4898" text-anchor="middle">可选 Rerank</text>
+<text x="944" y="369.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">成功则用重排结果</text>
+<text x="944" y="393.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">失败保留融合顺序</text>
+<polyline points="797,364 834,364" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="834,364 824.5,359.6 824.5,368.4" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="571,269 147,269 147,304" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="147,304 151.4,294.5 142.6,294.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="684,423 684,443 536,443 536,459" fill="none" stroke="#96500F" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="536,459 540.4,449.5 531.6,449.5" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<rect x="394" y="458" width="284" height="30" rx="15.0" fill="#FFF3D9" stroke="none" stroke-width="1.6"/>
+<text x="536" y="478.6" font-size="16" font-weight="700" fill="#96500F" text-anchor="middle">两路均未达标 → 提示依据不足</text>
+<polyline points="944,424 944,506" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="944,506 948.4,496.5 939.6,496.5" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<rect x="762" y="506" width="292" height="92" rx="11" fill="#F4EEFD" stroke="#C7B3E6" stroke-width="1.65"/>
+<text x="908" y="535" font-size="20" font-weight="700" fill="#6B4898" text-anchor="middle">finalize · 生成答案</text>
+<text x="908" y="557.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">claims 携带原文引用</text>
+<text x="908" y="581.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">missing 列出证据缺口</text>
+<rect x="394" y="506" width="308" height="92" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="548" y="535" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">逐条校验</text>
+<text x="548" y="557.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">片段标识 · 原文 · 数字</text>
+<text x="548" y="581.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">校验失败最多修正一次</text>
+<rect x="27" y="506" width="302" height="92" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="178" y="535" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">输出结果</text>
+<text x="178" y="557.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">有依据的回答及来源</text>
+<text x="178" y="581.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">明确哪些部分无法确认</text>
+<polyline points="762,552 702,552" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="702,552 711.5,556.4 711.5,547.6" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="394,552 329,552" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="329,552 338.5,556.4 338.5,547.6" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+</svg>

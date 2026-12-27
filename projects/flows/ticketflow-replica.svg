@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="704" viewBox="0 0 1080 704" role="img" aria-label="一条迟到的消息会让余票变多吗" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="704" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">一条迟到的消息会让余票变多吗</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">TicketFlow   /   副本与补偿   04</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="640" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="664" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,656 55,666 46,672 51,662" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="670.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">版本控制能拦住迟到的旧值，无法消除传播延迟。缓存显示有票时，提交预订仍可能售罄。</text>
+<rect x="26" y="94" width="1028" height="146" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="94" width="1028" height="44" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="118" width="1028" height="20" rx="0" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<text x="41" y="122.65" font-size="19" font-weight="700" fill="#076953" text-anchor="start">写路径  /  库存变化与同步待办同事务提交</text>
+<rect x="45" y="146" width="280" height="78" rx="11" fill="#FFFFFF" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="185" y="180" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">PostgreSQL</text>
+<text x="185" y="202.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">推进版本 · 保存 Outbox</text>
+<rect x="388" y="146" width="300" height="78" rx="11" fill="#FFFFFF" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="538" y="180" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">提交后尝试同步</text>
+<text x="538" y="202.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">失败留待维护 Worker 重试</text>
+<rect x="753" y="146" width="282" height="78" rx="11" fill="#FFFFFF" stroke="#E5BF81" stroke-width="1.65"/>
+<text x="894" y="180" font-size="20" font-weight="700" fill="#96500F" text-anchor="middle">Redis Lua</text>
+<text x="894" y="202.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">按票种比较版本再写入</text>
+<polyline points="325,185 388,185" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="388,185 378.5,180.6 378.5,189.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="688,185 753,185" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="753,185 743.5,180.6 743.5,189.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<text x="28" y="276.65" font-size="19" font-weight="700" fill="#215998" text-anchor="start">乱序示例  /  同一票种共 10 张，数据库连续提交两次预订</text>
+<rect x="28" y="299" width="268" height="82" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="162" y="335" font-size="20" font-weight="700" fill="#465D69" text-anchor="middle">版本 41 · 剩 1 张</text>
+<text x="162" y="357.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">旧快照在途中延迟</text>
+<rect x="28" y="418" width="268" height="82" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="162" y="454" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">版本 42 · 剩 0 张</text>
+<text x="162" y="476.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">新快照先到</text>
+<polyline points="296,459 360,459 360,340 508,340" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="508,340 498.5,335.6 498.5,344.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="296,340 324,340 324,398 467,398 467,459 508,459" fill="none" stroke="#96500F" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="508,459 498.5,454.6 498.5,463.4" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<text x="431" y="323.95" font-size="17" font-weight="700" fill="#215998" text-anchor="middle">先到</text>
+<text x="416" y="427.95" font-size="17" font-weight="700" fill="#96500F" text-anchor="middle">后到</text>
+<rect x="508" y="299" width="242" height="82" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="629" y="335" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">接受版本 42</text>
+<text x="629" y="357.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">当前副本更新为 0</text>
+<rect x="508" y="418" width="242" height="82" rx="11" fill="#FDEEEE" stroke="#E8AFB4" stroke-width="1.65"/>
+<text x="629" y="454" font-size="20" font-weight="700" fill="#AC3944" text-anchor="middle">拒绝版本 41</text>
+<text x="629" y="476.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">41 &lt; 42，保持为 0</text>
+<polyline points="629,381 629,418" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="629,418 633.4,408.5 624.6,408.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="811" y="300" width="242" height="200" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="932" y="358.65" font-size="19" font-weight="700" fill="#465D69" text-anchor="middle">读取余票副本</text>
+<text x="932" y="381.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">命中直接返回</text>
+<text x="932" y="405.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">缺失、损坏或故障</text>
+<text x="932" y="429.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">有界回源并尝试修复</text>
+<text x="932" y="453.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">删除时保留版本墓碑</text>
+<polyline points="750,340 811,340" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="811,340 801.5,335.6 801.5,344.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="750,459 811,459" fill="none" stroke="#AC3944" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="811,459 801.5,454.6 801.5,463.4" fill="#AC3944" stroke="#AC3944" stroke-width="1" stroke-linejoin="round"/>
+<rect x="28" y="523" width="1025" height="43" rx="7" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<rect x="28" y="523" width="5" height="43" rx="2" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="42" y="550.8" font-size="18" font-weight="700" fill="#076953" text-anchor="start">版本比较使用定宽十进制字符串，避免将大整数转成浮点数后丢失精度。</text>
+<rect x="28" y="577" width="1025" height="43" rx="7" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<rect x="28" y="577" width="5" height="43" rx="2" fill="#215998" stroke="none" stroke-width="1.6"/>
+<text x="42" y="604.8" font-size="18" font-weight="700" fill="#215998" text-anchor="start">另一路活动详情缓存用版本和锁令牌校验回填，随机过期时间用于分散重建压力。</text>
+</svg>

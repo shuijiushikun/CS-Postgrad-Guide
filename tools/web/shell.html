@@ -8,7 +8,7 @@
 <meta name="description" content="按科目阅读计算机面试题和追问，按基础选择科研或工程项目。免费提供机试练习、简历模板、模拟面试与离线下载。">
 <meta name="referrer" content="no-referrer">
 <title>@TITLE@</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23365ad8'/%3E%3Cpath d='M7 10L19 14L33 10V27L19 31L7 27Z' fill='white'/%3E%3Cpath d='M20 14V31' stroke='%23365ad8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23136b5b'/%3E%3Cpath d='M7 10L19 14L33 10V27L19 31L7 27Z' fill='white'/%3E%3Cpath d='M20 14V31' stroke='%23365ad8' stroke-width='2'/%3E%3C/svg%3E">
 <style>@STYLE@</style>
 </head>
 <body>
@@ -17,12 +17,12 @@
 <header class="top">
  <button class="icon menu" aria-label="打开目录" aria-expanded="false" aria-controls="side" data-act="menu">@i-menu@</button>
  <a href="#home" class="brand" aria-label="@TITLE@ 首页">
-  <span class="logo">@i-book@</span>CS 复试指南 <span class="version">@VERSION@</span>
+  <span class="logo">@i-book@</span><span class="brand-name">CS 复试指南</span> <span class="version">@VERSION@</span>
  </a>
  <a href="#search" class="find" aria-label="搜索题号、考点、追问">@i-search@<span>搜索题号、考点、追问</span><kbd>/</kbd></a>
  <div class="tools">
-  <a href="#record" aria-label="复习记录">@i-clock@<span>复习记录</span></a>
-  <a href="@REPO@" class="gh" rel="noopener noreferrer" target="_blank" aria-label="GitHub 仓库">@i-code@<span>GitHub</span></a>
+  <a href="#record" aria-label="复习记录">@i-history@<span>复习记录</span></a>
+  <a href="@REPO@" class="gh" rel="noopener noreferrer" target="_blank" aria-label="GitHub 仓库">@i-git@<span>GitHub</span></a>
   <button type="button" class="icon" aria-label="显示设置" title="字号与深浅色" data-act="appearance">@i-sun@</button>
  </div>
 </header>
@@ -40,34 +40,122 @@
 <dialog id="dialog" aria-labelledby="dlg-title"><header><h2 id="dlg-title"></h2><button data-act="close" class="icon" aria-label="关闭">@i-cross@</button></header><div id="panel"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <button class="icon" id="back-up" data-act="top" aria-label="返回顶部" hidden>@i-up@</button>
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+ <g id="desk-mark" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="138" cy="153" rx="113" ry="11" opacity=".11" fill="currentColor" stroke="none"/>
+  <path d="M69 129C37 95 56 44 90 30Q135 5 168 36C194 54 191 74 220 85C255 99 240 137 207 142Z" fill="var(--mint)" stroke="none"/>
+  <g transform="rotate(9 181 83)">
+   <rect x="108" y="26" width="105" height="120" rx="7" fill="#6cac94"/>
+   <rect x="102" y="22" width="105" height="120" rx="7" fill="#fffdf6"/>
+   <path d="M121 37H190M121 48H183M121 59H191M121 71H190M121 83H191M121 95H191M121 107H180" stroke="#bed3c8"/>
+   <path d="M196 122H173L180 115M195 122L189 128"/>
+   <path d="m171 86 5 5 11-11m-12-20 4 4 10-9" stroke="#3e8c6f" stroke-width="3"/>
+   <path d="M119 18V28M136 18V28M153 18V28M171 18V28M188 18V28" stroke-width="4"/>
+  </g>
+  <g transform="rotate(-12 90 102)">
+   <path d="M85 44H96V61H85Z" fill="#48876e"/>
+   <rect x="79" y="39" height="10" width="23" rx="3" fill="#f9bc69"/>
+   <path d="M121 65 131 53 140 62 130 73Z" fill="#f9bc69"/>
+   <circle cx="94" cy="104" r="51" fill="#3b886f"/>
+   <circle cx="88" cy="101" r="51" fill="#8bcbab"/>
+   <circle cx="88" cy="101" r="43" fill="#fffdf6"/>
+   <path d="M88 101V59A42 42 0 0 1 124 122Z" fill="#ffd898" stroke="none"/>
+   <circle cx="88" cy="101" r="36" pathLength="120" stroke-dasharray="1 9" stroke-width="4"/>
+   <path d="M88 74V101L109 89" stroke-width="3"/>
+   <circle cx="88" cy="101" r="4" fill="#ec9749"/>
+  </g>
+  <g transform="rotate(32 218 97)">
+   <rect x="212" y="44" width="12" height="99" fill="#ffbd66"/>
+   <rect x="212" y="37" width="12" height="15" rx="3" fill="#da7356"/>
+   <path d="M212 143 218 159 224 143Z" fill="#fffdf6"/><path d="M216 152H220M219 54V142"/>
+  </g>
+  <path d="M31 39h15m-7-8v16m185-16h12m-6-6v12M12 93h10m-5-5v10" stroke="#ba813a" stroke-width="2.3"/>
+ </g>
+</svg>
 <template id="front">
  <div id="home">
  <section class="hero">
+  <div class="campus">@CAMPUS@</div>
   <div class="hero-copy">
    <div class="kicker">CS POSTGRAD GUIDE</div>
    <h1>计算机保研与考研复试指南</h1>
-   <p><b>@TOTAL@</b> 道主问题 <span>·</span> <b>5</b> 个项目 <span>·</span> <b>@EX@</b> 项原创专项练习</p>
+   <p><span><b>@TOTAL@</b> 道面试题</span><span><b>5</b> 个项目</span><span><b>@EX@</b> 项专项练习</span></p>
   </div>
-  <div class="book">@BOOK@</div>
   <div class="start-grid">
-   <a class="btn primary" href="#selected">@i-start@开始复习</a>
-   <a class="btn" href="#mock">@i-clock@模拟面试</a>
+   <a class="btn primary" href="#selected">开始复习 @i-arrow@</a>
+   <a class="btn" href="#mock">@i-mic@模拟面试</a>
    <a class="btn" href="#materials">@i-paper@简历与材料</a>
-   <a class="btn" href="#downloads">@i-download@下载</a>
+   <a class="btn" href="#downloads">@i-download@<span>下载<em>中心</em></span></a>
   </div>
  </section>
  <div id="welcome-back"></div>
  <section id="learn">
-  <div class="section-title"><h2><a href="#projects">项目学习入口</a></h2><a href="#projects">按基础选项目 @i-right@</a></div>
+  <div class="section-title"><h2><a href="#projects">项目学习入口</a></h2><span class="project-tools"><a href="#projects--diagrams">@i-stack@ 技术图解<span> · @DIAGRAMS@ 张</span></a><a href="#projects">按基础选项目 @i-right@</a></span></div>
   <div class="routes">
-   <div class="route"><span class="route-icon">@i-image@</span><div><small>计算机视觉</small><a href="https://www.bilibili.com/video/BV1c5yrBcEEX/" rel="noopener noreferrer" target="_blank">黑马深度学习 · CNN @i-out@</a></div>@i-arrow@
-    <div><a href="#underwater">水下垃圾检测</a><a href="#birds">机场鸟类检测</a></div></div>
-   <div class="route"><span class="route-icon">@i-chart@</span><div><small>时间序列</small><a href="#deep-learning--q-08-20">RNN 与 LSTM</a></div>@i-arrow@
-    <div><a href="#soh">电池健康状态估计</a></div></div>
-   <div class="route"><span class="route-icon">@i-box@</span><div><small>智能体</small><a href="https://hello-agents.datawhale.cc/#/" rel="noopener noreferrer" target="_blank">Hello-Agents @i-out@</a></div>@i-arrow@
-    <div><a href="#aster">Aster 售后 Agent</a></div></div>
-   <div class="route"><span class="route-icon">@i-server@</span><div><small>后端开发</small><a href="#projects--h4">HTTP、事务与并发</a></div>@i-arrow@
-    <div><a href="#ticketflow">TicketFlow 票务后端</a></div></div>
+   <div class="route">
+    <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="translate(1 0) rotate(-10 45 37)">
+<path d="M8 20 22 16H77L88 23V56L75 62H13Z" fill="var(--tint)"/>
+<path d="M8 21H76V62H12Q8 62 8 58Z" fill="var(--base-paint)"/>
+<path d="M76 21 88 23V56L76 62Z" fill="var(--fill-ink)"/>
+<path d="M8 31H76V53H8Z" fill="var(--tint)"/>
+<path d="M12 31h10v22H12zM32 21l5-10h22l6 10Z" fill="var(--fill-ink)"/>
+<path d="M38 21l4-7h12l4 7Z" fill="var(--tint)"/>
+<path d="M15 20v-5h10v5M16 25h8M65 26h6"/>
+<circle cx="48" cy="43" r="22" fill="var(--base-paint)"/><circle cx="45" cy="43" r="20" fill="var(--tint)"/>
+<circle cx="45" cy="43" r="15" fill="var(--fill-ink)"/><circle cx="45" cy="43" r="11" fill="var(--deep)"/>
+<path d="M38 42a8 8 0 0 1 9-6M50 48l2-3" stroke="var(--base-paint)" stroke-width="2.8"/>
+<circle cx="17" cy="47" r="1.4" fill="currentColor"/>
+</g></svg>
+    <h3>计算机视觉</h3>
+    <a class="source" href="https://www.bilibili.com/video/BV1c5yrBcEEX/" rel="noopener noreferrer" target="_blank">黑马深度学习 · CNN @i-out@</a>
+    <div class="project-links"><a href="#underwater">水下垃圾检测 @i-arrow@</a><a href="#birds">机场鸟类检测 @i-arrow@</a></div>
+   </div>
+   <div class="route">
+    <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="rotate(4 46 40)">
+<path d="M9 18 20 11H79Q84 11 84 17V50L75 59H12Z" fill="var(--tint)"/>
+<path d="M73 19 84 14V50L73 59Z" fill="var(--fill-ink)"/>
+<rect x="7" y="18" width="68" height="42" rx="5" fill="var(--base-paint)"/>
+<rect x="12" y="23" width="47" height="32" rx="5" fill="var(--deep)"/>
+<path d="M16 30H55M16 39H55M16 48H55M24 25V53M35 25V53M47 25V53" stroke="var(--tint)" opacity=".31" stroke-width="1"/>
+<path d="M15 43H20L24 35L30 48L36 28L40 43L45 37L49 43H56" stroke="var(--base-paint)" stroke-width="2.7"/>
+<circle cx="67" cy="29" r="3" fill="var(--fill-ink)"/><circle cx="67" cy="40" r="3" fill="var(--tint)"/>
+<path d="M64 49H70M64 53H70M13 60V63H22V60M60 60V63H69V60M79 28v16"/>
+</g></svg>
+    <h3>时间序列</h3>
+    <a class="source" href="#deep-learning--q-08-20">RNN 与 LSTM @i-right@</a>
+    <div class="project-links"><a href="#soh">电池健康状态估计 @i-arrow@</a></div>
+   </div>
+   <div class="route">
+    <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="rotate(-7 45 38)">
+<path d="M45 23V11"/><circle cx="45" cy="9" r="4" fill="var(--fill-ink)"/>
+<rect x="10" y="33" width="72" height="16" rx="5" fill="var(--tint)"/>
+<rect x="23" y="20" width="53" height="40" rx="13" fill="var(--fill-ink)"/>
+<rect x="16" y="21" width="54" height="40" rx="13" fill="var(--base-paint)"/>
+<rect x="22" y="29" width="41" height="21" rx="9" fill="var(--deep)"/>
+<path d="M35 37V42M51 37V42" stroke="var(--base-paint)" stroke-width="3.8"/>
+<path d="M40 55Q43 57 46 55M23 63H64"/>
+<path d="M76 11V21M71 16H81M15 15V21M12 18H18"/>
+</g></svg>
+    <h3>智能体</h3>
+    <a class="source" href="https://hello-agents.datawhale.cc/#/" rel="noopener noreferrer" target="_blank">Hello-Agents @i-out@</a>
+    <div class="project-links"><a href="#aster">Aster 售后 Agent @i-arrow@</a></div>
+   </div>
+   <div class="route">
+    <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="translate(4 3)">
+<path d="M10 42 45 27 77 38 77 53 42 68 10 57Z" fill="var(--tint)"/>
+<path d="M10 42 42 53 77 38M42 53v15M16 50l4 1.5M25 53l4 1.5"/>
+<path d="M42 53 77 38V53L42 68Z" fill="var(--fill-ink)"/>
+<path d="M72 49 48 59M72 45 48 55" stroke="var(--base-paint)" stroke-width="1.3"/>
+<path d="M10 21 45 6 77 17V32L42 47 10 36Z" fill="var(--base-paint)"/>
+<path d="M10 21 45 6 77 17 42 32Z" fill="var(--tint)"/>
+<path d="M42 32 77 17V32L42 47Z" fill="var(--fill-ink)"/>
+<path d="M72 24 48 34M72 28 48 38" stroke="var(--base-paint)" stroke-width="1.3"/>
+<path d="M16 30l3 1M24 33l4 1M36 30v15m3-29 -9 4m15-2 -9 4m15-2 -9 4"/>
+</g></svg>
+    <h3>后端开发</h3>
+    <a class="source" href="#projects--h4">HTTP、事务与并发 @i-right@</a>
+    <div class="project-links"><a href="#ticketflow">TicketFlow 票务后端 @i-arrow@</a></div>
+   </div>
   </div>
  </section>
  <section id="subjects">

@@ -6,7 +6,7 @@
 
 共 **504 道主问题**，404 道有参考回答，其余结合个人情况作答。精选 100 题沿用主库题号。另有 36 项原创专项练习和 114 条原创追问。
 
-[完整 PDF · 6.12 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide.pdf) · [精选 100 PDF · 881.2 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-100.pdf) · [6 页项目速览 · 598.3 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Projects.pdf) · [离线 HTML · 1.47 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide.html) · [完整资料 ZIP · 12.66 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide.zip)
+[完整 PDF · 6.64 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide.pdf) · [精选 100 PDF · 881.2 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-100.pdf) · [6 页项目速览 · 599.3 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Projects.pdf) · [项目技术图册 · 1.72 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Project-Atlas.pdf) · [离线 HTML · 1.80 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide.html) · [完整资料 ZIP · 15.22 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide.zip)
 
 <!-- /downloads -->
 
@@ -19,7 +19,7 @@
 | [Datawhale · Hello-Agents](https://hello-agents.datawhale.cc/#/) | [Aster 售后 Agent](projects/aster.md) | 推演咨询、确认、取消和审批恢复 |
 | [HTTP](interview/networks.md#q-03-28)、[事务与并发](interview/databases.md#q-07-13) | [TicketFlow 票务后端](projects/ticketflow.md) | 画出并发预订与超时释放的状态变化 |
 
-先看[项目总览](projects/README.md)，再从[项目介绍与分工](interview/project-common.md)开始。每个项目都有流程图、可切换的场景、知识地图和连续追问。写简历时请区分案例研读、独立设计、实际复现和部署。
+先看[项目总览](projects/README.md)，再从[项目介绍与分工](interview/project-common.md)开始。五个项目配有 5 张业务流程图和 [18 张技术图](projects/README.md#diagrams)，可切换场景、查看知识地图并练习连续追问。写简历时请区分案例研读、独立设计、实际复现和部署。
 
 ## 按需要查资料
 

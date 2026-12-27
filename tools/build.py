@@ -7,20 +7,19 @@ import shutil
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from catalog import (ASSETS, DOWNLOAD, NAME, PATHS, PROJECTS, REPO, ROOT,
+from catalog import (ASSETS, DOWNLOAD, FIGURES, NAME, PATHS, PROJECT_ART, REPO, ROOT,
                      SITE, TITLE, VERSION, downloads, put, read, size_label)
 from content import Book
 from reader import render, website
 
 TEMPLATES = ['engineering-doc', 'research-doc', 'slides', 'preview']
-FIGURES = ['states', 'pages', 'layers', 'transactions', 'traversal', 'gradient', 'scale', 'window']
 BATTERY = ['LICENSE', 'requirements.txt', 'data_loader.py', 'losses.py', 'lstm_forecast.py',
            'lstm_gates.py', 'mlp_regression.py', 'models.py', 'nasa_capacity.py', 'preprocessing.py',
            'sliding_window.py', 'soh_experiment.py']
 MATERIALS = (
     ['README.md', 'DOWNLOADS.md', 'LICENSE', 'tools/README.md', 'docs/cover.svg', 'interview/review.tsv']
     + list(PATHS.values())
-    + ['projects/flows/' + p + '.svg' for p in PROJECTS]
+    + ['projects/flows/' + name for name in PROJECT_ART]
     + ['interview/figures/' + p + '.svg' for p in FIGURES]
     + ['research/battery-soh/' + name for name in BATTERY]
 )
@@ -37,7 +36,7 @@ def summary(book):
 def readme(book, sizes):
     block = ['<!-- downloads -->', summary(book)]
     picks = [('full','完整 PDF'), ('selected','精选 100 PDF'), ('projects','6 页项目速览'),
-             ('offline','离线 HTML'), ('bundle','完整资料 ZIP')]
+             ('diagrams','项目技术图册'), ('offline','离线 HTML'), ('bundle','完整资料 ZIP')]
     block.append(' · '.join(f'[{label} · {size_label(sizes[k])}]({DOWNLOAD}{ASSETS[k]})' for k,label in picks))
     block.append('<!-- /downloads -->')
     original = read('README.md')
@@ -206,6 +205,8 @@ def main():
             page.route('**/*',lambda route:route.abort())
             for kind in SETS:
                 generate(page,book,out,kind)
+            from atlas import project_atlas
+            project_atlas(page,book,out)
             samples(page,out)
             browser.close()
     if args.task in ['all','package']:

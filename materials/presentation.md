@@ -1,4 +1,4 @@
-[简历与材料](README.md) · [下载可编辑 PPTX](templates/CS-Postgrad-Guide-Presentation.pptx) · [查看 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Presentation.pdf)
+[简历与材料](README.md) · [下载可编辑 PPTX](templates/CS-Postgrad-Guide-Presentation.pptx) · [查看 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Presentation.pdf)
 
 # 面试汇报模板
 

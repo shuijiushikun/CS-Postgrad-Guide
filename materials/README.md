@@ -8,8 +8,8 @@
 
 | 方向 | 网页阅读与追问 | 单页示例 | 可编辑空白模板 |
 | --- | --- | --- | --- |
-| 工程 | [业务流程、模块职责与故障验证](engineering.md) | [工程 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Resume-Engineering.pdf) | [工程 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx) |
-| 科研 | [研究问题、对照与证据边界](research.md) | [科研 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Resume-Research.pdf) | [科研 Word](templates/CS-Postgrad-Guide-Resume-Research.docx) |
+| 工程 | [业务流程、模块职责与故障验证](engineering.md) | [工程 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Resume-Engineering.pdf) | [工程 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx) |
+| 科研 | [研究问题、对照与证据边界](research.md) | [科研 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Resume-Research.pdf) | [科研 Word](templates/CS-Postgrad-Guide-Resume-Research.docx) |
 
 同一个项目，工程方向可以按一次用户操作来写，科研方向可以按一次可比较的实验来写。先选能拿出材料说明的部分，再决定篇幅。
 

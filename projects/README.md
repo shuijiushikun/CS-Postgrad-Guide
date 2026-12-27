@@ -2,7 +2,7 @@
 
 # 项目学习入口
 
-[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Projects.pdf) · [简历准备](#h2) · [项目面试题](#questions)
+[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Projects.pdf) · [简历准备](#h2) · [项目面试题](#questions)
 
 <a id="h4"></a>
 
@@ -56,6 +56,20 @@
 [水下垃圾检测](../interview/project-underwater.md) · [机场鸟类检测](../interview/project-birds.md) · [电池 SOH](../interview/project-soh.md) · [Aster](../interview/project-aster.md) · [TicketFlow](../interview/project-ticketflow.md)
 
 <!-- links -->
+
+<a id="diagrams"></a>
+
+## 项目技术图解
+
+[下载项目技术图册 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Project-Atlas.pdf) · 每张图都附有对应面试题。工程图依据公开仓库，电池图依据精简实现，检测图用公开模型配置与示意样本。
+
+| 项目 | 从业务到技术 |
+| --- | --- |
+| [水下垃圾检测](underwater.md) | [业务流程](underwater.md#h0) · [坐标转换](underwater.md#tech-labels) · [三尺度结构](underwater.md#tech-network) · [错误计数](underwater.md#tech-matching) |
+| [机场鸟类检测](birds.md) | [业务流程](birds.md#h0) · [目标尺度](birds.md#tech-pixels) · [P2 结构](birds.md#tech-network) · [四组对照](birds.md#tech-ablation) · [事件触发](birds.md#tech-events) |
+| [电池 SOH](soh.md) | [业务流程](soh.md#h0) · [样本窗口](soh.md#tech-window) · [LSTM 结构](soh.md#tech-model) · [分布对齐](soh.md#tech-transfer) |
+| [Aster 售后助手](aster.md) | [业务流程](aster.md#h0) · [系统架构](aster.md#tech-architecture) · [知识检索](aster.md#tech-retrieval) · [确认与审批](aster.md#tech-approval) · [会话并发](aster.md#tech-turns) |
+| [TicketFlow 票务后端](ticketflow.md) | [业务流程](ticketflow.md#h0) · [服务架构](ticketflow.md#tech-architecture) · [投递补偿](ticketflow.md#tech-dispatch) · [票据状态](ticketflow.md#tech-reservation) · [余票版本](ticketflow.md#tech-replica) |
 
 <a id="routes"></a>
 

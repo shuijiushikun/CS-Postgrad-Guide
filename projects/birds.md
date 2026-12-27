@@ -2,7 +2,7 @@
 
 # 机场鸟类小目标检测
 
-**适合了解目标检测、想进一步研究小目标的同学。** 监控画面覆盖范围广，远处的鸟可能只占十几个像素。项目关注缩放和特征提取各会损失多少细节。
+**适合了解目标检测、想进一步研究小目标的同学。** 监控画面覆盖范围广，远处的鸟可能只占十几个像素。这份离线方案比较缩放和特征提取各会损失多少细节。图表用于推演，未提供机场现场实测结果。
 
 <a id="h0"></a>
 
@@ -17,6 +17,50 @@
 **数据划分。** 网络图片能补充外观，视频帧能体现实际背景。先按视频或拍摄序列分组，再抽帧标注，避免训练和测试两边出现近乎相同的画面。
 
 **两个改动解决不同问题。** 以轻量版 YOLO26 为基线，提高输入分辨率可以保留更多原图细节。增加 P2 检测头让[空间分辨率更高的浅层特征](../interview/deep-learning.md#q-08-67)参与检测。比较时每次只改一项。单帧检出效果还不能说明视频告警是否及时。
+
+<!-- technical -->
+
+<a id="tech-pixels"></a>
+
+## 缩放比例与特征步长
+
+把输入宽度翻倍，目标能保留更多像素。改用更密的网格可以缩短特征点间距，却不能找回缩放时丢掉的纹理。
+
+![原图宽 2560 像素，鸟框宽 16 像素。输入宽度为 640 时目标只剩 4 像素，按步长折算，在 P3 上约为半格，在 P2 上约为一格。](flows/birds-pixels.svg)
+
+**关联题**　[13-01](../interview/project-birds.md#q-13-01) · [13-02](../interview/project-birds.md#q-13-02)　｜　[三尺度配置](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/models/26/yolo26.yaml)
+
+<a id="tech-network"></a>
+
+## P2 分支与四尺度检测头
+
+对照水下检测的三尺度图，沿第 16 层往后看。新路径先接回步长为 4 的特征，再重新融合 P3 到 P5。这里描述可选配置，实际召回率和显存占用仍需测量。
+
+![参照 YOLO26 的 P2 候选配置，先将 P3 融合特征上采样并接入主干浅层，再逐级向下融合，检测头读取四个尺度。](flows/birds-network.svg)
+
+**关联题**　[13-02](../interview/project-birds.md#q-13-02) · [08-67](../interview/deep-learning.md#q-08-67)　｜　[P2 候选配置](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/models/26/yolo26-p2.yaml) · [对照三尺度图](underwater.md#tech-network)
+
+<a id="tech-ablation"></a>
+
+## 分组留出与四组对照
+
+横向比较时只改变结构，纵向比较时只改变分辨率。如果只比左上角和右下角，就无法单独解释其中一项改动的作用。先在验证集确定规则，再使用留出集评估。
+
+![先按视频来源划分，再抽取训练、验证和留出测试帧。以输入尺寸和模型结构为两个因素设计四组对照，分别比较精度与计算成本。](flows/birds-ablation.svg)
+
+**关联题**　[13-03](../interview/project-birds.md#q-13-03) · [13-04](../interview/project-birds.md#q-13-04)　｜　[三尺度配置](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/models/26/yolo26.yaml) · [四尺度配置](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/models/26/yolo26-p2.yaml)
+
+<a id="tech-events"></a>
+
+## 逐帧检测与事件触发
+
+图中的五帧窗口是便于手算的假设。真实视频还要约定帧率、同一目标如何关联、连续告警如何合并，以及怎样标注一次飞行的起止时间。图中没有现场运行结果。
+
+![原创推演中，两个八帧片段都检出了三帧。最近五帧命中三次才触发时，集中命中的片段会触发，分散命中的另一段没有触发。](flows/birds-events.svg)
+
+**关联题**　[13-05](../interview/project-birds.md#q-13-05) · [13-06](../interview/project-birds.md#q-13-06)
+
+<!-- /technical -->
 
 <a id="practice"></a>
 

@@ -86,15 +86,18 @@ function indexLibrary() {
       for(const h of Q('h2',article)) {
         const parts=[];
         for(let n=h.nextElementSibling;n && n.tagName!=='H2';n=n.nextElementSibling) {
-          if(n.matches('figure'))continue;
+          if(n.matches('figure')) {
+            if(n.matches('.technical')) parts.push(n.dataset.alt,...Q('text',n).map(txt));
+            continue;
+          }
           parts.push(txt(n));
         }
-        extras.push({kind:h.id.includes('--ex-')?'exercise':'guide',name:txt(h),dest:h.id,key,subject:projects.includes(key)?'project-'+key:key,note:parts.join(' ')});
+        extras.push({kind:h.id.includes('--tech-')?'diagram':h.id.includes('--ex-')?'exercise':'guide',name:txt(h),dest:h.id,key,subject:projects.includes(key)?'project-'+key:key,note:parts.join(' ')});
       }
     }
   }
 }
-const kindNames={oral:'口述自测',exercise:'原创专项练习',guide:'资料',variant:'基础课索引',main:'主问题'};
+const kindNames={diagram:'项目技术图',oral:'口述自测',exercise:'原创专项练习',guide:'资料',variant:'基础课索引',main:'主问题'};
 function queryResults() {
   indexLibrary();
   const f=searchState, terms=tokens(f.term), results=[];
@@ -177,7 +180,7 @@ function searchPage() {
    ${select('status','掌握情况',[['','全部状态'],'未自评',...statuses])}
    </div>
    <div class="actions search-actions"><strong id="hits-total" aria-live="polite"></strong>${action('clear-search','重置','sub-btn')}<button id="study-matches" class="btn" data-act="study-matches">卡片练习</button></div>
-   <p class="small muted">不输入关键词时优先列出主问题。可切换到基础课索引、口述自测或原创专项练习。${state.prefs.quiz?'自测模式已开启。':''}</p>
+   <p class="small muted">不输入关键词时优先列出主问题。可按内容筛选项目技术图、基础课索引、口述自测或原创专项练习。${state.prefs.quiz?'自测模式已开启。':''}</p>
    <div id="hits"></div><button class="btn" id="more" data-act="more">继续加载</button></div>`;
   for(const k of fields)el('filter-'+k).onchange=e=>{f[k]=e.target.value;listResults(true);};
   let composing=false;

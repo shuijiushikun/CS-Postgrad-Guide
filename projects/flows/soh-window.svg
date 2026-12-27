@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="696" viewBox="0 0 1080 696" role="img" aria-label="从放电曲线到五步时间窗口" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="696" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">从放电曲线到五步时间窗口</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">电池 SOH   /   样本构造   01</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="632" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="656" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,648 55,658 46,664 51,654" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="662.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">目标循环尚未发生。可用输入只来自前五个有效片段，目标循环的完整容量用于事后构造标签。</text>
+<rect x="26" y="95" width="430" height="272" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="95" width="430" height="44" rx="14" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="119" width="430" height="20" rx="0" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<text x="41" y="123.65" font-size="19" font-weight="700" fill="#215998" text-anchor="start">一次放电  /  S2 电压段示意</text>
+<rect x="119" y="174" width="226" height="109" rx="0" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<polyline points="99,174 421,174" fill="none" stroke="#91CBB7" stroke-width="1.8" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66" y="179.6" font-size="16" font-weight="700" fill="#076953" text-anchor="middle">4.2 V</text>
+<polyline points="99,283 421,283" fill="none" stroke="#91CBB7" stroke-width="1.8" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66" y="288.6" font-size="16" font-weight="700" fill="#076953" text-anchor="middle">3.8 V</text>
+<polyline points="100,322 100,153" fill="none" stroke="#465D69" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="100,153 95.6,162.5 104.4,162.5" fill="#465D69" stroke="#465D69" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="100,321 427,321" fill="none" stroke="#465D69" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="427,321 417.5,316.6 417.5,325.4" fill="#465D69" stroke="#465D69" stroke-width="1" stroke-linejoin="round"/>
+<path d="M105 157 C115 159 116 169 119 174 S152 211 211 229 S313 251 345 283 Q360 303 402 313" fill="none" stroke="#215998" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="119,174 119,321" fill="none" stroke="#076953" stroke-width="1.5" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="119" cy="174" r="5" fill="#076953" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="345,283 345,321" fill="none" stroke="#076953" stroke-width="1.5" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="345" cy="283" r="5" fill="#076953" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="247" y="202.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">保留片段</text>
+<polyline points="119,340 345,340" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="345,340 335.5,335.6 335.5,344.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="119,340 128.5,344.4 128.5,335.6" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<rect x="177.5" y="327" width="109" height="26" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="232" y="345.6" font-size="16" font-weight="700" fill="#076953" text-anchor="middle">片段时长</text>
+<text x="398" y="346.6" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">时间</text>
+<rect x="487" y="95" width="567" height="272" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="487" y="95" width="567" height="44" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<rect x="487" y="119" width="567" height="20" rx="0" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<text x="502" y="123.65" font-size="19" font-weight="700" fill="#076953" text-anchor="start">一个有效循环  /  三维向量 x</text>
+<circle cx="520" cy="181" r="15" fill="#076953" stroke="none" stroke-width="1.5"/>
+<text x="520" y="186.6" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="549" y="187.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">持续时间</text>
+<text x="668" y="186.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="start">末时刻 − 起始时刻，单位 s</text>
+<polyline points="506,209 1036,209" fill="none" stroke="#CFDDDC" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="236" r="15" fill="#076953" stroke="none" stroke-width="1.5"/>
+<text x="520" y="241.6" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="549" y="242.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">片段容量</text>
+<text x="668" y="241.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="start">对电流绝对值做梯形积分，再除以 3600</text>
+<polyline points="506,264 1036,264" fill="none" stroke="#CFDDDC" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="291" r="15" fill="#076953" stroke="none" stroke-width="1.5"/>
+<text x="520" y="296.6" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="549" y="297.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">最高温度</text>
+<text x="668" y="296.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="start">取片段内最高温度，单位 °C</text>
+<text x="768" y="345.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">跳过采样点不足的片段，保留原循环编号。</text>
+<polyline points="456,234 487,234" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="487,234 477.5,229.6 477.5,238.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<text x="28" y="410" font-size="20" font-weight="700" fill="#112E34" text-anchor="start">滑动窗口  /  按有效循环排序，窗口向右移动一步</text>
+<rect x="748" y="384" width="302" height="32" rx="16.0" fill="#F2F6F7" stroke="none" stroke-width="1.6"/>
+<text x="899" y="405.95" font-size="17" font-weight="700" fill="#465D69" text-anchor="middle">示例 · 序号按有效记录重排</text>
+<text x="212" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 1 次</text>
+<rect x="153" y="466" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="212" y="493.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x1 · 三维</text>
+<polyline points="198,553 226,553" fill="none" stroke="#CFDDDC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="341" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 2 次</text>
+<rect x="282" y="466" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="341" y="493.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x2 · 三维</text>
+<rect x="282" y="531" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="341" y="558.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x2 · 三维</text>
+<text x="470" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 3 次</text>
+<rect x="411" y="466" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="470" y="493.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x3 · 三维</text>
+<rect x="411" y="531" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="470" y="558.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x3 · 三维</text>
+<text x="599" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 4 次</text>
+<rect x="540" y="466" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="599" y="493.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x4 · 三维</text>
+<rect x="540" y="531" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="599" y="558.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x4 · 三维</text>
+<text x="728" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 5 次</text>
+<rect x="669" y="466" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="728" y="493.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x5 · 三维</text>
+<rect x="669" y="531" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="728" y="558.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x5 · 三维</text>
+<text x="857" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 6 次</text>
+<rect x="798" y="466" width="118" height="44" rx="7" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.6"/>
+<text x="857" y="494.3" font-size="18" font-weight="700" fill="#96500F" text-anchor="middle">SOH 6</text>
+<rect x="798" y="531" width="118" height="44" rx="7" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.6"/>
+<text x="857" y="558.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">x6 · 三维</text>
+<text x="986" y="450.95" font-size="17" font-weight="700" fill="#546B74" text-anchor="middle">第 7 次</text>
+<polyline points="972,488 1000,488" fill="none" stroke="#CFDDDC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="927" y="531" width="118" height="44" rx="7" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.6"/>
+<text x="986" y="559.3" font-size="18" font-weight="700" fill="#96500F" text-anchor="middle">SOH 7</text>
+<text x="82" y="494.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="middle">样本 1</text>
+<text x="82" y="559.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="middle">样本 2</text>
+<text x="540" y="609.3" font-size="18" font-weight="700" fill="#96500F" text-anchor="middle">标签 = 该次完整放电容量 ÷ 同一电池最初五次有效放电的平均容量</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="706" viewBox="0 0 1080 706" role="img" aria-label="普通预订和异步抢票怎样共用库存" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="706" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">普通预订和异步抢票怎样共用库存</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">TicketFlow   /   服务架构   01</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="642" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="666" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,658 55,668 46,674 51,664" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="672.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">两个 Worker 使用不同的任务队列，共用数据库和 Redis。排队名额控制请求量，可售余量由数据库判定。</text>
+<rect x="27" y="99" width="188" height="80" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="121" y="134" font-size="20" font-weight="700" fill="#465D69" text-anchor="middle">客户端</text>
+<text x="121" y="156.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">提交 · 查询结果</text>
+<rect x="261" y="99" width="162" height="80" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="342" y="134" font-size="20" font-weight="700" fill="#465D69" text-anchor="middle">Nginx</text>
+<text x="342" y="156.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">反向代理</text>
+<rect x="472" y="99" width="278" height="80" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="611" y="134" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">FastAPI</text>
+<text x="611" y="156.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">限流 · 鉴权 · 校验票种模式</text>
+<polyline points="215,139 261,139" fill="none" stroke="#465D69" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="261,139 251.5,134.6 251.5,143.4" fill="#465D69" stroke="#465D69" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="423,139 472,139" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="472,139 462.5,134.6 462.5,143.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<rect x="808" y="99" width="246" height="80" rx="11" fill="#F4EEFD" stroke="#C7B3E6" stroke-width="1.65"/>
+<text x="931" y="134" font-size="20" font-weight="700" fill="#6B4898" text-anchor="middle">可观测性</text>
+<text x="931" y="156.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">Prometheus · Grafana</text>
+<polyline points="808,139 750,139" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="750,139 759.5,143.4 759.5,134.6" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<text x="778" y="120.6" font-size="16" font-weight="700" fill="#6B4898" text-anchor="middle">采集</text>
+<polyline points="611,179 611,204 180,204 180,234" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="180,234 184.4,224.5 175.6,224.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="611,204 516,204 516,234" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="516,234 520.4,224.5 511.6,224.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="611,204 890,204 890,234" fill="none" stroke="#96500F" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="890,234 894.4,224.5 885.6,224.5" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<rect x="27" y="234" width="306" height="92" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="180" y="262.65" font-size="19" font-weight="700" fill="#076953" text-anchor="middle">普通票 · POST /tickets</text>
+<text x="180" y="285.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">同步调用预订服务</text>
+<text x="180" y="309.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">在当前请求中尝试占用库存</text>
+<rect x="363" y="234" width="306" height="92" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="516" y="262.95" font-size="17" font-weight="700" fill="#215998" text-anchor="middle">秒杀票 · POST /seckill/requests</text>
+<text x="516" y="285.6" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">先取得排队名额，提交后受理</text>
+<text x="516" y="308.6" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">返回申请编号，客户端轮询</text>
+<rect x="727" y="234" width="326" height="92" rx="11" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.65"/>
+<text x="890" y="262.65" font-size="19" font-weight="700" fill="#96500F" text-anchor="middle">读请求 · GET</text>
+<text x="890" y="285.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">活动详情 / 余票副本</text>
+<text x="890" y="309.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">申请与票据状态查数据库</text>
+<path d="M29.0 367.0 C29.0 353.0 587.0 353.0 587.0 367.0 V472.0 C587.0 486.0 29.0 486.0 29.0 472.0Z" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.0 367.0 C29.0 381.0 587.0 381.0 587.0 367.0" fill="none" stroke="#91CBB7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="308" y="420" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">PostgreSQL  /  业务事实</text>
+<text x="308" y="442.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">库存及版本 · 票据 · 申请 · 幂等快照 · Outbox</text>
+<path d="M671.0 367.0 C671.0 353.0 1053.0 353.0 1053.0 367.0 V472.0 C1053.0 486.0 671.0 486.0 671.0 472.0Z" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M671.0 367.0 C671.0 381.0 1053.0 381.0 1053.0 367.0" fill="none" stroke="#E5BF81" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="862" y="420" font-size="20" font-weight="700" fill="#96500F" text-anchor="middle">Redis  /  快速读写</text>
+<text x="862" y="442.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">缓存 · 排队名额 · Arq 队列</text>
+<polyline points="180,326 180,359" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="180,359 184.4,349.5 175.6,349.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="180,326 175.6,335.5 184.4,335.5" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="493,326 493,359" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="493,359 497.4,349.5 488.6,349.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="493,326 488.6,335.5 497.4,335.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="644,326 644,346 765,346 765,359" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="765,359 769.4,349.5 760.6,349.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="644,326 639.6,335.5 648.4,335.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="890,326 890,357" fill="none" stroke="#96500F" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="890,357 894.4,347.5 885.6,347.5" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="890,326 885.6,335.5 894.4,335.5" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="727,281 692,281 692,332 653,332" fill="none" stroke="#96500F" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M653 332 Q644 323 635 332" fill="none" stroke="#96500F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="635,332 564,332 564,361" fill="none" stroke="#96500F" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="564,361 568.4,351.5 559.6,351.5" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<rect x="28" y="526" width="430" height="102" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="243" y="560" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">秒杀 Worker · 独立队列</text>
+<text x="243" y="582.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">消费申请 · 复查状态 · 调用预订服务</text>
+<text x="243" y="606.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">处理超时及遗漏的排队申请</text>
+<rect x="628" y="526" width="426" height="102" rx="11" fill="#F4EEFD" stroke="#C7B3E6" stroke-width="1.65"/>
+<text x="841" y="560" font-size="20" font-weight="700" fill="#6B4898" text-anchor="middle">维护 Worker · 定时任务</text>
+<text x="841" y="582.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">回收逾期预订 · 重投待办 · 热点预热</text>
+<text x="841" y="606.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">失败的任务保留记录并按退避策略重试</text>
+<polyline points="168,526 168,482" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="168,482 163.6,491.5 172.4,491.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="168,526 172.4,516.5 163.6,516.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="678,512 362,512 362,526" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="362,526 366.4,516.5 357.6,516.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<path d="M678 512 Q688 497 698 512" fill="none" stroke="#215998" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="698,512 746,512 746,481" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="746,481 741.6,490.5 750.4,490.5" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="688,526 688,497 518,497 518,481" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="518,481 513.6,490.5 522.4,490.5" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="688,526 692.4,516.5 683.6,516.5" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="962,526 962,482" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="962,482 957.6,491.5 966.4,491.5" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="962,526 966.4,516.5 957.6,516.5" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+</svg>

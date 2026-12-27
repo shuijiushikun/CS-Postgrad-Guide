@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from bs4 import BeautifulSoup
 from build import MATERIALS, START, TEMPLATES, guide, local_md, menu, readme
-from catalog import ASSETS, DOWNLOAD, NAME, ROOT, SITE, read
+from catalog import ASSETS, DIAGRAMS, DOWNLOAD, NAME, ROOT, SITE, read
 from content import Book, MD
 from reader import render
 
@@ -60,6 +60,15 @@ def check_pdf(name, file, anchors, book):
     with pdf.open(file) as doc:
         assert doc.metadata.get('title') and doc.get_toc() and not doc.needs_pass and not doc.embfile_count()
         expected={'projects':6, 'sprint':7, 'checklist':1, 'engineering':1, 'research':1, 'preview':10}
+        if name == 'diagrams':
+            expected[name] = 1 + sum(map(len, DIAGRAMS.values()))
+            # Each chart is a separate destination, with a link back to the index.
+            targets = [l.get('page') for l in doc[0].get_links()]
+            assert sorted(targets) == list(range(1, expected[name]))
+            for n in range(1, len(doc)):
+                links = doc[n].get_links()
+                assert any(l.get('page') == 0 for l in links), n
+                assert any('--q-' in l.get('uri', '') for l in links), n
         if name in expected:
             assert len(doc)==expected[name]
         assert all(1<=n<=len(doc) for _,_,n in doc.get_toc())

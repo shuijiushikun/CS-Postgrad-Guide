@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / 'tools'
-VERSION = 'v2.0.0'
+VERSION = 'v2.1.0'
 TITLE = '计算机保研与考研复试指南'
 NAME = 'CS-Postgrad-Guide'
 SITE = 'https://shuijiushikun.github.io/' + NAME + '/'
@@ -14,6 +14,18 @@ FILES = ['', 'english', 'math', 'networks', 'os', 'data-structures', 'architectu
          'project-underwater', 'project-birds', 'project-aster', 'project-ticketflow', 'project-common']
 COURSES = [FILES[i] for i in [5, 6, 4, 3, 2, 9, 7, 8]]
 PROJECTS = ['underwater', 'birds', 'soh', 'aster', 'ticketflow']
+# Only these exact files are eligible for reading, printing and packaging.
+DIAGRAMS = {
+    'underwater': ['labels', 'network', 'matching'],
+    'birds': ['pixels', 'network', 'ablation', 'events'],
+    'soh': ['window', 'model', 'transfer'],
+    'aster': ['architecture', 'retrieval', 'approval', 'turns'],
+    'ticketflow': ['architecture', 'dispatch', 'reservation', 'replica'],
+}
+assert set(DIAGRAMS) == set(PROJECTS)
+FIGURES = ['states', 'pages', 'layers', 'transactions', 'traversal', 'gradient', 'scale', 'window']
+PROJECT_ART = [f'{key}{suffix}.svg' for key in PROJECTS
+               for suffix in [''] + ['-' + item for item in DIAGRAMS[key]]]
 DEFENSE = ['project-common'] + ['project-' + p for p in PROJECTS]
 LABELS = dict(zip(FILES[1:], [
     '英语口语', '数学', '计算机网络', '操作系统', '数据结构', '计算机组成与 C++', '数据库',
@@ -64,6 +76,7 @@ ITEMS = [
     ('整套资料', 'full', '.pdf', '完整指南', '全部主问题、图解、项目、专项、材料与索引'),
     ('整套资料', 'selected', '-100.pdf', '精选 100 题', '七天题单、口述要点、追问与完整条目链接'),
     ('整套资料', 'projects', '-Projects.pdf', '项目速览', '6 页选方向，一页总览，每个项目一页'),
+    ('整套资料', 'diagrams', '-Project-Atlas.pdf', '项目技术图册', f'五个项目，{sum(map(len, DIAGRAMS.values()))} 张技术图，每页一图，附关联题和依据'),
     ('整套资料', 'offline', '.html', '离线练习册', '单文件阅读、图解、搜索、自测与模拟'),
     ('整套资料', 'bundle', '.zip', '完整资料包', '解压后打开「从这里开始」，含全部分册、模板和精选源码'),
 ]

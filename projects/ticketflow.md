@@ -18,6 +18,50 @@
 
 **并发与重试。** 不同用户抢同一张票时，数据库在一次更新中检查余量并扣减，只有成功扣减的一方能创建预订。同一用户重试时，系统用绑定用户与请求内容的幂等标识查回已有结果。
 
+<!-- technical -->
+
+<a id="tech-architecture"></a>
+
+## 服务架构与读写分工
+
+沿普通预订和秒杀申请各走一遍。前者当场尝试占用一张票，后者先拿到的是排队资格。两个入口最终都要经过同一个库存判断。
+
+![普通预约同步调用预订服务。秒杀请求先受理再交给独立 Worker。两个 Worker 共用 PostgreSQL 和 Redis，维护进程负责补偿与回收。](flows/ticketflow-architecture.svg)
+
+**关联题**　[15-03](../interview/project-ticketflow.md#q-15-03) · [15-08](../interview/project-ticketflow.md#q-15-08)　｜　[TicketFlow 架构](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/README.md#系统结构) · [预订服务](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/reservations.py) · [维护任务](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/worker.py)
+
+<a id="tech-dispatch"></a>
+
+## 异步受理与投递补偿
+
+如果申请已经提交，进程却在发任务前退出，Outbox 仍记着待办。补投后即使同一任务到了两次，消费者也只处理仍在排队的申请。成功预订后还要在期限内支付。
+
+![第一次事务保存排队申请、幂等响应和投递待办。Worker 另开事务锁住申请，成功时保存票据、申请结果和库存待办。](flows/ticketflow-dispatch.svg)
+
+**关联题**　[15-04](../interview/project-ticketflow.md#q-15-04) · [15-10](../interview/project-ticketflow.md#q-15-10)　｜　[受理入口](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/seckill.py) · [秒杀消费](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/seckill_worker.py) · [待办补偿](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/outbox.py)
+
+<a id="tech-reservation"></a>
+
+## 并发扣票与票据状态
+
+同一用户重试时，先按用户、操作和幂等键找原响应，再比请求摘要。同键换了内容会冲突。两个用户各发一个有效请求时，能否都成功取决于数据库里剩下几张票。
+
+![两位用户竞争最后一张票，受条件约束的更新只有一方成功。支付、取消和超时回收锁住同一张票，复核后再改变状态。](flows/ticketflow-reservation.svg)
+
+**关联题**　[15-01](../interview/project-ticketflow.md#q-15-01) · [15-02](../interview/project-ticketflow.md#q-15-02) · [15-05](../interview/project-ticketflow.md#q-15-05)　｜　[库存与释放](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/reservations.py) · [模拟支付](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/payment.py) · [幂等记录](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/idempotency.py)
+
+<a id="tech-replica"></a>
+
+## 余票副本与版本校验
+
+设版本 42 已经售罄，迟到的版本 41 还显示一张。只给缓存设过期时间，旧值照样可能覆盖新值。写入时比较版本才能挡住这次倒退，而尚未送达的新版本仍会造成短暂延迟。压测时要把余票查询耗时和从申请到预订成功的耗时分开统计。
+
+![库存事务递增版本并保存同步待办。快照乱序抵达时，Redis 拒绝低版本回写。缓存缺失时有界回源，删除票种时保留版本墓碑。](flows/ticketflow-replica.svg)
+
+**关联题**　[15-06](../interview/project-ticketflow.md#q-15-06) · [15-07](../interview/project-ticketflow.md#q-15-07)　｜　[库存同步](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/inventory.py) · [余票查询](https://github.com/shuijiushikun/TicketFlow/blob/08308c0bccafe589f1f3451a4a97f3816c01ecaf/src/services/inventory_query.py)
+
+<!-- /technical -->
+
 <a id="practice"></a>
 
 ## 最后一张票会被扣几次？

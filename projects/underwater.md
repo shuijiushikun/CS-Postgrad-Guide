@@ -20,6 +20,40 @@
 
 **训练和推理。** 改分类损失权重或[调整图像增强](../interview/project-underwater.md#q-12-06)需要重新训练。下面只改变推理时的筛选阈值，同一批预测框就能完成对照。
 
+<!-- technical -->
+
+<a id="tech-labels"></a>
+
+## 标注转换与坐标还原
+
+把同一个瓶子画回原图和模型输入。原图框中心是 (200, 140)，归一化后是 (0.25, 0.35)。模型输入上下各补 160 像素，映射回原图时要扣掉这段偏移。
+
+![示意原图为 800 × 400。COCO 的左上角和宽高转换成 YOLO 归一化中心坐标和宽高，再以等比居中补边演示模型输入与原图的对应关系。](flows/underwater-labels.svg)
+
+**关联题**　[12-01](../interview/project-underwater.md#q-12-01) · [12-02](../interview/project-underwater.md#q-12-02)　｜　[检测格式](https://docs.ultralytics.com/datasets/detect/) · [LetterBox](https://docs.ultralytics.com/reference/data/augment/#ultralytics.data.augment.LetterBox)
+
+<a id="tech-network"></a>
+
+## YOLO26 三尺度特征融合
+
+以 640 × 640 输入为例，先沿绿色箭头看深层信息怎样回到细网格，再沿紫色箭头看三种尺度如何形成。层号取自公开配置，图中没有使用项目权重或实测数据。
+
+![公开检测配置中，P3、P4、P5 的步长分别为 8、16、32。深层特征上采样与主干特征拼接，再经步长为 2 的卷积向下融合。](flows/underwater-network.svg)
+
+**关联题**　[12-03](../interview/project-underwater.md#q-12-03) · [08-67](../interview/deep-learning.md#q-08-67)　｜　[YOLO26 检测配置](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/models/26/yolo26.yaml) · [模型说明](https://docs.ultralytics.com/models/yolo26/)
+
+<a id="tech-matching"></a>
+
+## 置信度、IoU 与错误计数
+
+沿用场景练习中的三个分数。先根据置信度决定保留哪些框，再按类别和交并比匹配标注。P 表示精确率，R 表示召回率。示意图只处理普通目标，忽略区域和群组标注另有规则。
+
+![示例含两个标注目标和三个预测框。置信度用来筛框，交并比用来匹配。框数增加时，召回率可能提高，精确率却未必同步提高。](flows/underwater-matching.svg)
+
+**关联题**　[12-04](../interview/project-underwater.md#q-12-04) · [08-34](../interview/deep-learning.md#q-08-34)　｜　[COCO 匹配实现](https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py)
+
+<!-- /technical -->
+
 <a id="practice"></a>
 
 ## 同一张图，阈值变了会怎样？

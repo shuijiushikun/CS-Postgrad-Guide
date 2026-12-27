@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="710" viewBox="0 0 1080 710" role="img" aria-label="一个检测框怎样穿过三套坐标" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="710" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">一个检测框怎样穿过三套坐标</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">水下检测   /   标注与缩放   01</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="646" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="670" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,662 55,672 46,678 51,668" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="676.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">先统一类别编号，再检查框的位置。把预测框映射回原图时，要先减去填充偏移，再除以缩放比例。</text>
+<rect x="26" y="94" width="483" height="336" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="94" width="483" height="44" rx="14" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="118" width="483" height="20" rx="0" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<text x="41" y="122.65" font-size="19" font-weight="700" fill="#215998" text-anchor="start">原图  /  COCO 像素框 · 800 × 400</text>
+<rect x="54" y="172" width="428" height="214" rx="1" fill="#DBF2F2" stroke="#A0CBCE" stroke-width="1.3"/>
+<circle cx="79.68" cy="249.57" r="4.28" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="94.12" cy="206.78" r="5.35" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="270.14" cy="210.52" r="4.82" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="282.44" cy="193.4" r="3.21" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="380.35" cy="207.84" r="6.96" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="391.05" cy="233.53" r="3.75" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="442.41" cy="220.69" r="5.35" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<polygon points="54,342.66 123.55,328.75 196.31,351.76 285.12,334.11 388.38,357.64 457.93,328.75 482,351.23 482,386 54,386" fill="#AACEC7" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="54,368.88 120.34,359.25 175.44,367.27 296.89,348.55 381.42,375.3 482,360.32 482,386 54,386" fill="#75A8A2" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M111 234 L162 218 L178 228 L198 222 L205 242 L184 249 L175 263 L123 276 Z" fill="#EAC281" stroke="#96500F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="128.37,228.71 153.51,220.69 167.95,265.62 142.81,270.98" fill="#F8ECC9" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="197.91,222.29 208.08,218.01 213.97,240.48 205.41,242.62" fill="#96500F" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M300.1 284.885 C354.67 233.525 384.63 319.65999999999997 335.945 290.77 S327.385 242.62 408.705 284.885" fill="none" stroke="#A57C49" stroke-width="3.21" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="207.54,347.48 230.01,315.38 270.14,310.03 291.54,334.64 306.52,354.44 250.88,360.32" fill="#678D91" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="207.54,347.48 230.01,315.38 270.14,310.03 250.88,348.55" fill="#8CB2B1" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="107.5" y="214.8" width="107" height="64.2" rx="1" fill="none" stroke="#076953" stroke-width="3"/>
+<circle cx="107.5" cy="214.8" r="4.8" fill="#076953" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="161" cy="246.9" r="5.4" fill="#076953" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="107.5,214.8 118,198 160,198" fill="none" stroke="#076953" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="164" y="203.6" font-size="16" font-weight="700" fill="#076953" text-anchor="start">左上角 (100, 80)</text>
+<polyline points="161,246.9 208,306 229,306" fill="none" stroke="#076953" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="224.5" y="293" width="149" height="26" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="299" y="311.6" font-size="16" font-weight="700" fill="#076953" text-anchor="middle">中心 (200, 140)</text>
+<text x="267" y="410.95" font-size="17" font-weight="700" fill="#215998" text-anchor="middle">框宽 200 px，框高 120 px</text>
+<rect x="537" y="94" width="517" height="336" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="537" y="94" width="517" height="44" rx="14" fill="#FFF3D9" stroke="none" stroke-width="1.6"/>
+<rect x="537" y="118" width="517" height="20" rx="0" fill="#FFF3D9" stroke="none" stroke-width="1.6"/>
+<text x="552" y="122.65" font-size="19" font-weight="700" fill="#96500F" text-anchor="start">模型输入  /  等比缩放并居中补边</text>
+<rect x="557" y="165" width="232" height="232" rx="2" fill="#E1E7E7" stroke="#BECECE" stroke-width="1.6"/>
+<rect x="557" y="223" width="232" height="116" rx="1" fill="#DBF2F2" stroke="#A0CBCE" stroke-width="1.3"/>
+<circle cx="570.92" cy="265.05" r="2.32" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="578.75" cy="241.85" r="2.9" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="674.16" cy="243.88" r="2.61" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="680.83" cy="234.6" r="1.74" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="733.9" cy="242.43" r="3.77" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="739.7" cy="256.35" r="2.03" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<circle cx="767.54" cy="249.39" r="2.9" fill="#F4FCFB" stroke="#9DD2D1" stroke-width="1"/>
+<polygon points="557,315.51 594.7,307.97 634.14,320.44 682.28,310.87 738.25,323.63 775.95,307.97 789,320.15 789,339 557,339" fill="#AACEC7" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="557,329.72 592.96,324.5 622.83,328.85 688.66,318.7 734.48,333.2 789,325.08 789,339 557,339" fill="#75A8A2" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M588 256 L615 247 L624 253 L635 250 L639 261 L627 265 L622 272 L594 279 Z" fill="#EAC281" stroke="#96500F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="597.31,253.74 610.94,249.39 618.77,273.75 605.14,276.65" fill="#F8ECC9" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="635.01,250.26 640.52,247.94 643.71,260.12 639.07,261.28" fill="#96500F" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M690.4 284.19 C719.98 256.35 736.22 303.04 709.83 287.38 S705.19 261.28 749.27 284.19" fill="none" stroke="#A57C49" stroke-width="1.7399999999999998" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="640.23,318.12 652.41,300.72 674.16,297.82 685.76,311.16 693.88,321.89 663.72,325.08" fill="#678D91" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="640.23,318.12 652.41,300.72 674.16,297.82 663.72,318.7" fill="#8CB2B1" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="586" y="246.2" width="58" height="34.8" rx="1" fill="none" stroke="#076953" stroke-width="2.6"/>
+<text x="673" y="198.6" font-size="16" font-weight="700" fill="#465D69" text-anchor="middle">上补 160</text>
+<text x="673" y="372.6" font-size="16" font-weight="700" fill="#465D69" text-anchor="middle">下补 160</text>
+<text x="807" y="185.95" font-size="17" font-weight="700" fill="#112E34" text-anchor="start">画布 640 × 640</text>
+<text x="807" y="219.95" font-size="17" font-weight="400" fill="#112E34" text-anchor="start">图像缩为 640 × 320</text>
+<text x="807" y="253.95" font-size="17" font-weight="400" fill="#112E34" text-anchor="start">缩放比例 r = 0.8</text>
+<text x="807" y="287.95" font-size="17" font-weight="400" fill="#96500F" text-anchor="start">x′ = 0.8x</text>
+<text x="807" y="321.95" font-size="17" font-weight="400" fill="#96500F" text-anchor="start">y′ = 0.8y + 160</text>
+<text x="807" y="355.95" font-size="17" font-weight="700" fill="#96500F" text-anchor="start">左上角变为 (80, 224)</text>
+<text x="807" y="389.95" font-size="17" font-weight="700" fill="#96500F" text-anchor="start">右下角为 (240, 320)</text>
+<polyline points="509,264 537,264" fill="none" stroke="#96500F" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="537,264 527.5,259.6 527.5,268.4" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<text x="28" y="469.65" font-size="19" font-weight="700" fill="#112E34" text-anchor="start">标签文件  /  按原图宽高归一化，下例假设重新编号后瓶子的类别为 0</text>
+<rect x="27" y="496" width="290" height="108" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="172" y="533" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">原始 xywh</text>
+<text x="172" y="555.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">100, 80, 200, 120</text>
+<text x="172" y="579.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">左上角 + 宽高</text>
+<rect x="362" y="496" width="296" height="108" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="510" y="533" font-size="20" font-weight="700" fill="#076953" text-anchor="middle">换成中心坐标</text>
+<text x="510" y="555.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">x + w/2，y + h/2</text>
+<text x="510" y="579.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">200, 140, 200, 120</text>
+<rect x="700" y="496" width="354" height="108" rx="11" fill="#F4EEFD" stroke="#C7B3E6" stroke-width="1.65"/>
+<text x="877" y="533" font-size="20" font-weight="700" fill="#6B4898" text-anchor="middle">YOLO 一行标签</text>
+<text x="877" y="555.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">0   0.25   0.35   0.25   0.30</text>
+<text x="877" y="579.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">横向除以 800，纵向除以 400</text>
+<polyline points="317,550 362,550" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="362,550 352.5,545.6 352.5,554.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="658,550 700,550" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="700,550 690.5,545.6 690.5,554.4" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+</svg>

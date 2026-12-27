@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="722" viewBox="0 0 1080 722" role="img" aria-label="秒杀申请的受理、投递与结果查询" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="722" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">秒杀申请的受理、投递与结果查询</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">TicketFlow   /   异步时序   02</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="658" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="682" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,674 55,684 46,690 51,680" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="688.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">请求响应丢失时，用原键和原内容重试。已有申请编号就查原申请。停止轮询不会撤销申请。</text>
+<polyline points="117,140 117,633" fill="none" stroke="#CDDADD" stroke-width="1.9" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="94" width="178" height="46" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="117" y="123.3" font-size="18" font-weight="700" fill="#465D69" text-anchor="middle">客户端</text>
+<polyline points="386,140 386,633" fill="none" stroke="#ABC8E6" stroke-width="1.9" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="297" y="94" width="178" height="46" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="386" y="123.3" font-size="18" font-weight="700" fill="#215998" text-anchor="middle">FastAPI</text>
+<polyline points="677,140 677,633" fill="none" stroke="#91CBB7" stroke-width="1.9" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="588" y="94" width="178" height="46" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="677" y="123.3" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">PostgreSQL</text>
+<polyline points="958,140 958,633" fill="none" stroke="#C7B3E6" stroke-width="1.9" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="869" y="94" width="178" height="46" rx="11" fill="#F4EEFD" stroke="#C7B3E6" stroke-width="1.65"/>
+<text x="958" y="123.3" font-size="18" font-weight="700" fill="#6B4898" text-anchor="middle">Arq 与秒杀 Worker</text>
+<polyline points="117,184 386,184" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="386,184 376.5,179.6 376.5,188.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="117" cy="184" r="4.2" fill="#215998" stroke="none" stroke-width="1.5"/>
+<rect x="102" y="157" width="299" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="251.5" y="173.95" font-size="17" font-weight="700" fill="#215998" text-anchor="middle">① POST · 同次申请用键 K</text>
+<polyline points="386,229 677,229" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="677,229 667.5,224.6 667.5,233.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="386" cy="229" r="4.2" fill="#076953" stroke="none" stroke-width="1.5"/>
+<rect x="433" y="202" width="197" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="531.5" y="218.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">② 准入通过，写入申请</text>
+<rect x="456" y="241" width="442" height="68" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="677" y="269.8" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">事务 A · QUEUED</text>
+<text x="677" y="292.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">申请 + 幂等响应 + 入队 Outbox 一起提交</text>
+<polyline points="386,347 958,347" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="958,347 948.5,342.6 948.5,351.4" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="386" cy="347" r="4.2" fill="#6B4898" stroke="none" stroke-width="1.5"/>
+<rect x="471.5" y="320" width="401" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="672" y="336.95" font-size="17" font-weight="700" fill="#6B4898" text-anchor="middle">③ 提交后尝试投递，失败由 Outbox 补投</text>
+<polyline points="386,390 117,390" fill="none" stroke="#215998" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="117,390 126.5,394.4 126.5,385.6" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="386" cy="390" r="4.2" fill="#215998" stroke="none" stroke-width="1.5"/>
+<rect x="119" y="363" width="265" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="251.5" y="379.95" font-size="17" font-weight="700" fill="#215998" text-anchor="middle">④ 202 + 编号和结果地址</text>
+<polyline points="958,431 677,431" fill="none" stroke="#6B4898" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="677,431 686.5,435.4 686.5,426.6" fill="#6B4898" stroke="#6B4898" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="958" cy="431" r="4.2" fill="#6B4898" stroke="none" stroke-width="1.5"/>
+<rect x="708.5" y="404" width="218" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="817.5" y="420.6" font-size="16" font-weight="700" fill="#6B4898" text-anchor="middle">⑤ 锁申请，检查状态和期限</text>
+<rect x="325.5" y="444" width="503" height="74" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="577" y="475.8" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">事务 B · 仅处理仍在排队的申请</text>
+<text x="577" y="498.1" font-size="16" font-weight="400" fill="#39545D" text-anchor="middle">尝试占库存，成功时创建票据、写结果与同步待办</text>
+<rect x="840.5" y="444" width="213" height="74" rx="11" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.65"/>
+<text x="947" y="475.3" font-size="18" font-weight="700" fill="#96500F" text-anchor="middle">重复消费</text>
+<text x="947" y="498.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">终态直接跳过</text>
+<polyline points="117,559 386,559" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="386,559 376.5,554.6 376.5,563.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="117" cy="559" r="4.2" fill="#215998" stroke="none" stroke-width="1.5"/>
+<rect x="178.5" y="532" width="146" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="251.5" y="548.95" font-size="17" font-weight="700" fill="#215998" text-anchor="middle">⑥ 用编号查结果</text>
+<polyline points="386,559 677,559" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="677,559 667.5,554.6 667.5,563.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="386" cy="559" r="4.2" fill="#076953" stroke="none" stroke-width="1.5"/>
+<rect x="475.5" y="532" width="112" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="531.5" y="548.95" font-size="17" font-weight="700" fill="#076953" text-anchor="middle">读取本人申请</text>
+<polyline points="677,603 386,603" fill="none" stroke="#076953" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="386,603 395.5,607.4 395.5,598.6" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="677" cy="603" r="4.2" fill="#076953" stroke="none" stroke-width="1.5"/>
+<rect x="470.5" y="576" width="122" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="531.5" y="592.6" font-size="16" font-weight="700" fill="#076953" text-anchor="middle">排队或已到终态</text>
+<polyline points="386,603 117,603" fill="none" stroke="#215998" stroke-width="2.35" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="117,603 126.5,607.4 126.5,598.6" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="386" cy="603" r="4.2" fill="#215998" stroke="none" stroke-width="1.5"/>
+<rect x="166.5" y="576" width="170" height="23" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="251.5" y="592.6" font-size="16" font-weight="700" fill="#215998" text-anchor="middle">⑦ 成功时附票据编号</text>
+<text x="540" y="638.6" font-size="16" font-weight="700" fill="#39545D" text-anchor="middle">排队 QUEUED    →    预订成功 SUCCEEDED    /    售罄 SOLD_OUT    /    超时 EXPIRED    /    拒绝 REJECTED</text>
+</svg>

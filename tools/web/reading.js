@@ -129,6 +129,21 @@ function prepareChecks(article) {
   $('h1',article).insertAdjacentHTML('afterend',`<div class="actions"><strong id="checked"></strong>${printButton()}${download('checklist','空白 PDF')}</div>`);
 }
 function paintChecks() { if(el('checked')) el('checked').textContent=`已完成 ${state.checks.length} / ${checkIds.length}`; }
+
+function prepareFigureIndex(article) {
+  const table=$('#projects--diagrams + p + .scroll',article);
+  const list=document.createElement('nav');
+  list.className='figure-index';
+  list.setAttribute('aria-label','按项目浏览图解');
+  for(const tr of Q('tbody tr',table)) {
+    const [project,business,...tech]=Q('a',tr);
+    const row=document.createElement('div');
+    const group=document.createElement('div');
+    business.insertAdjacentHTML('beforeend',art('right'));
+    group.append(...tech);row.append(project,business,group);list.append(row);
+  }
+  table.replaceWith(list);
+}
 function prepareProjects(article,key) {
   setupScenario(article);
   const h=$('h2[id$="--chain"]',article);
@@ -136,9 +151,11 @@ function prepareProjects(article,key) {
     ${[30,60].map(t=>action('opening',art('clock')+(t===30?'30 秒概述':'1 分钟展开'),'btn',`data-project="${key}" data-time="${t}"`)).join('')}
     ${action('chain','练 8 道连续追问','btn primary',`data-project="${key}"`)}
     <a href="#${key}--branch">易错分支</a></div>`);
+  const artStart=$('h2[id*="--tech-"]',article);
   $('h1',article).insertAdjacentHTML('afterend', `<div class="inline-nav">
+    <a href="#${artStart.id}">技术图解</a><a href="#project-${key}--opening">项目开场</a>
     <a href="#${key}--practice">切换场景</a><a href="#${key}--map">知识地图</a>
-    <a href="#${key}--chain">模拟答辩</a><a href="#project-${key}--opening">项目开场</a></div>`);
+    <a href="#${key}--chain">模拟答辩</a>${download('diagrams','图册 PDF','atlas-link')}</div>`);
   const dest=['aster','ticketflow'].includes(key)?'engineering':'research';
   const first=$('h2[id$="--h2"]',article);
   first.insertAdjacentHTML('afterend',`<p class="practice-note"><a href="#resume-${dest}">查看${dest==='engineering'?'工程':'科研'}方向的匿名样例</a>　只写亲自完成且能说明的工作。</p>`);
@@ -152,7 +169,7 @@ function prepareChapter(article,key) {
       nav+=download(key,'分科 PDF')+`<a href="#source-index--subject-${subject}">其他问法</a>`;
     } else if(key.startsWith('project-')) {
       const p=key.slice(8);
-      nav+=p==='common'?'<a href="#projects">选项目</a>':`<a href="#${p}">业务流程</a><a href="#${p}--chain">连续追问</a>`;
+      nav+=p==='common'?'<a href="#projects">选项目</a>':`<a href="#${p}">业务流程</a><a href="#${$('h2[id*="--tech-"]',articles.get(p)).id}">技术图解</a><a href="#${p}--chain">连续追问</a>`;
     } else nav+='<a href="#oral-index">口述索引</a>';
     for (const n of Q('.question', article)) addQuestionTools(n);
   }
@@ -163,7 +180,7 @@ function prepareChapter(article,key) {
       h.insertAdjacentHTML('afterend',action('start-day','练习第 '+day+' 天','sub-btn',`data-day="${day}"`));
     }
   }
-  if(key==='projects') nav='<a href="#project-common">项目通用问题</a><a href="#materials">简历与材料</a>'+download('defense','项目答辩 PDF');
+  if(key==='projects') nav='<a href="#projects--diagrams">技术图解</a><a href="#project-common">项目通用问题</a><a href="#materials">简历与材料</a>'+download('defense','项目答辩 PDF');
   if(key==='checklist') prepareChecks(article);
   if(key==='coding') nav=download(key,'机试 PDF')+'<a href="#coding--route">八个专题</a>';
   if(key.startsWith('resume-')) {
@@ -174,9 +191,27 @@ function prepareChapter(article,key) {
   if(key==='materials') nav='<a class="btn primary" href="#resume-engineering">工程简历</a><a class="btn" href="#resume-research">科研简历</a><a class="btn" href="#presentation">汇报模板</a><a href="#checklist">准备清单</a>';
   if(key==='contribute') nav=correction('home')+correction('coding',true);
   if(nav)$('h1',article).insertAdjacentHTML('afterend',`<div class="actions lead-actions">${nav}</div>`);
+  if(key==='projects')prepareFigureIndex(article);
   if(projects.includes(key))prepareProjects(article,key);
   for(const fig of Q('.flow',article)) {
-    fig.insertAdjacentHTML('beforeend',action('zoom',art('zoom')+'放大图解','sub-btn'));
+    const technical=fig.classList.contains('technical');
+    if(technical) {
+      const head=fig.previousElementSibling.previousElementSibling;
+      head.dataset.figure=String(Q('figure.technical',article).indexOf(fig)+1).padStart(2,'0');
+      const links=fig.nextElementSibling;
+      links.classList.add('figure-links');
+      const [problems,sources]=['关联题','依据'].map(s=>{
+        const group=document.createElement('span');
+        group.className='diagram-sources';
+        const title=document.createElement('strong');
+        title.textContent=s;group.append(title);return group;
+      });
+      for(const link of Q('a',links)) (link.hash.includes('--q-')?problems:sources).append(link);
+      links.replaceChildren(problems);
+      if(sources.childElementCount>1)links.append(sources);
+    }
+    fig.insertAdjacentHTML('beforeend','<div class="figure-tools">'+action('zoom',art('zoom')+'放大图解','sub-btn')
+      +action('save-figure',art('download')+'下载 SVG','sub-btn')+'</div>');
     $('svg',fig).addEventListener('click',()=>zoom(fig));
   }
   for(const h of Q('h2[id*="--ex-"]',article)) {
@@ -201,15 +236,87 @@ function readChapter(key) {
   paintChecks();applyPrefs();updateExpansion();
   readerAnchor=activeQuestion='';
 }
+
+function saveFigure(fig) {
+  const svg=$('svg',fig);
+  const markup=new XMLSerializer().serializeToString(svg);
+  const blob=new Blob([markup],{type:'image/svg+xml;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=fig.dataset.src.split('/').pop();
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+// Stay in the same chapter when turning pages in the viewer. The reading position never moves.
 function zoom(fig) {
-  const svg=$('svg',fig).cloneNode(true);
-  modal('查看图解',`<div class="zoom-box"></div><div class="actions">${action('larger','放大')+action('smaller','缩小')+action('reset-zoom','适合窗口')}</div><p class="muted">${esc(fig.dataset.alt)}</p>`,'zoom');
-  $('.zoom-box',panel).append(svg);
-  svg.style.width='max(100%, 820px)';
+  const figures=Q('figure.flow',fig.closest('article'));
+  const turn=delta=>{
+    const idx=figures.indexOf(fig)+delta;
+    if(idx<0 || idx>=figures.length)return;
+    fig=figures[idx];
+    const svg=$('svg',fig).cloneNode(true);
+    const heading=Q('h2',fig.closest('article')).filter(n=>n.compareDocumentPosition(fig)&Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    el('dlg-title').textContent=heading ? txt(heading) : '查看图解';
+    const box=$('.zoom-box',panel);
+    box.replaceChildren(svg);
+    if (svg.viewBox.baseVal.width>780 && box.clientWidth<700) svg.style.width='890px';
+    else resizeFigure(0);
+    box.scrollTo(0,0);
+    figureScrollHint(box);
+    $('.diagram-description',panel).textContent=fig.dataset.alt;
+    $('.diagram-count',panel).textContent=(idx+1)+' / '+figures.length;
+    $('.diagram-prev',panel).disabled=!idx;
+    $('.diagram-next',panel).disabled=idx===figures.length-1;
+  };
+  modal('查看图解',`<div class="figure-bar">
+    <div class="figure-pager"><button type="button" class="sub-btn diagram-prev">上一张</button>
+    <span class="diagram-count" aria-live="polite"></span><span class="pan-hint" hidden>拖动查看细节</span><button type="button" class="sub-btn diagram-next">下一张</button></div>
+    <div class="figure-scale">${action('smaller','缩小','sub-btn')+action('larger','放大','sub-btn')+action('reset-zoom','适合窗口','sub-btn')}
+    <button type="button" class="sub-btn save-svg">${art('download')}下载 SVG</button></div></div>
+    <div class="zoom-box" role="region" tabindex="0" aria-label="放大后可上下左右滚动看图"></div>
+    <p class="diagram-description muted"></p>`,'zoom');
+  $('.diagram-prev',panel).onclick=()=>turn(-1);
+  $('.diagram-next',panel).onclick=()=>turn(1);
+  $('.save-svg',panel).onclick=()=>saveFigure(fig);
+  const viewport=$('.zoom-box',panel);
+  viewport.ondblclick=()=>resizeFigure(1.4);
+  viewport.onpointerdown=e=>{
+    if(e.pointerType!=='mouse'||e.button!==0||!viewport.classList.contains('pannable'))return;
+    e.preventDefault();
+    viewport.setPointerCapture(e.pointerId);
+    const x=viewport.scrollLeft+e.clientX, y=viewport.scrollTop+e.clientY;
+    viewport.onpointermove=ev=>viewport.scrollTo(x-ev.clientX,y-ev.clientY);
+  };
+  viewport.onlostpointercapture=()=>{viewport.onpointermove=null;};
+  turn(0);
+}
+function figureScrollHint(box) {
+  const pan=box.scrollWidth>box.clientWidth+2 || box.scrollHeight>box.clientHeight+2;
+  box.classList.toggle('pannable',pan);
+  $('.pan-hint',panel).hidden=!pan;
 }
 function resizeFigure(factor) {
   const pic=$('.zoom-box svg',panel);
-  if(pic)pic.style.width=factor ? Math.min(3600,Math.max(300,pic.getBoundingClientRect().width*factor))+'px' : '100%';
+  if(!pic)return;
+  const box=pic.parentElement;
+  if(!factor){
+    const vb=pic.viewBox.baseVal;
+    const aspect=vb.width && vb.height ? vb.width/vb.height : 1;
+    const limit=parseFloat(getComputedStyle(box).maxHeight);
+    const width=Math.min(box.clientWidth,limit*aspect);
+    pic.style.width=Math.floor(width)+'px';
+    box.scrollTo(0,0);
+    figureScrollHint(box);
+    return;
+  }
+  const oldWidth=pic.getBoundingClientRect().width;
+  const width=Math.min(3900,Math.max(240,oldWidth*factor));
+  const ratio=width/oldWidth;
+  const x=Math.min(oldWidth,box.clientWidth)/2+box.scrollLeft;
+  const y=box.scrollTop+box.clientHeight/2;
+  pic.style.width=width+'px';
+  box.scrollTo(x*ratio-box.clientWidth/2,y*ratio-box.clientHeight/2);
+  figureScrollHint(box);
 }
 async function copyQuestion(id) {
   const url=data.site+'#'+anchor(id);

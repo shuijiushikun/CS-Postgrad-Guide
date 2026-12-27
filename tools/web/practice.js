@@ -139,7 +139,9 @@ function configure() {
     '8 题。英语 1 题 → 专业课 3 题 → 项目介绍、分工或做法、项目专项共 3 题 → 综合 1 题。':
     '5 题。从精选中抽取，先用一句话回答，再决定是否展开追问。';
   for (const b of Q('[data-act="mode"]',main)) b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
-  el('configure').innerHTML=`<h2>${modeNames[mode]}</h2><p>${info}</p>
+  el('configure').innerHTML=`<h2>${modeNames[mode]}</h2>
+    ${mode==='quick'?'<svg class="desk-art" viewBox="0 0 264 176" aria-hidden="true"><use href="#desk-mark"/></svg>':''}
+    <p>${info}</p>
     ${custom?formFields('mock-form',true):''}
     <div class="fields">${full?projectChoice(mockProject):''}
     <label>整场目标时长<select id="duration">${choices(times,duration)}</select></label></div>
@@ -254,7 +256,7 @@ function showRun() {
      <div>第 <strong>${s.cursor+1}</strong> / ${s.ids.length} 题</div>
      <div><strong id="elapsed">${timeText(s.elapsed)}</strong>${s.budget?' / '+timeText(s.budget*1000):''}</div>
      <button class="btn" id="pause-run" data-act="pause">暂停</button>
-    </div><p role="status" class="hint" id="paused" hidden>计时已暂停。准备好后点「继续计时」。</p>
+    </div><progress aria-label="当前题序" value="${s.cursor+1}" max="${s.ids.length}"></progress><p role="status" class="hint" id="paused" hidden>计时已暂停。准备好后点「继续计时」。</p>
     <p role="status" class="hint" id="overdue" hidden>已到目标时长，可以继续作答或结束复盘。</p>
     <section class="sheet study">
      ${note?`<div class="small muted">${esc(note)}</div>`:''}${face(q,prompt)}

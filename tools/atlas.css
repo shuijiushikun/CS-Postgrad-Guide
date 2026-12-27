@@ -1,0 +1,29 @@
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#142e33;font:11pt/1.4 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+a{color:#096851;text-decoration:none}
+section{height:209mm;width:296.6mm;break-inside:avoid;break-after:page}
+section:last-child{break-after:auto}
+.index{display:grid;grid-template-rows:53mm 1fr 10mm;gap:4mm;padding:10mm 13mm 7mm}
+.hero{display:flex;flex-direction:column;justify-content:center;isolation:isolate;background:var(--paper);border-radius:4mm;position:relative;overflow:hidden;padding-left:9mm}
+.hero svg{position:absolute;height:54mm;right:0;bottom:0;z-index:-1}
+.hero b{letter-spacing:.18em;font-size:9pt;color:#116853}
+.hero h1{margin:2mm 0;font:900 29pt/1.4 "Songti SC","SimSun",serif}
+.hero p{margin:0;color:#30545b}
+.index nav{display:grid;grid-template-rows:repeat(5,1fr)}
+.topic{display:grid;grid-template-columns:54mm 1fr;align-items:center;gap:4mm;border-top:1px solid #d8e4e0}
+.topic:first-child{border:0}
+.topic h2{font-size:13pt;margin:0;line-height:1.65}
+.topic small{color:#5a6c70;font-size:9pt}
+.topic>div:last-child{display:grid;grid-template-columns:1fr 1fr;row-gap:2.5mm;column-gap:6mm}
+.topic a{font-size:11pt}
+.topic span{color:#7b5a30;font:600 10pt Consolas,monospace;margin-right:3.5mm}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#456260;gap:3mm;font-size:9.5pt}
+footer{border-top:1px solid #c9dad7;padding-top:2mm}
+.index footer{font-size:9pt}
+.plate{display:grid;grid-template-rows:8mm minmax(0,1fr) 9mm;padding:5mm 9mm}
+.plate header{border-bottom:1px solid #c9dad7;padding-bottom:1.5mm}
+.plate svg{display:block;width:100%;height:100%;min-height:0}
+.plate footer p{margin:0}
+.plate footer a{font-weight:600}
+.plate footer span{font-variant-numeric:tabular-nums}

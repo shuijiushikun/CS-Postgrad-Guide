@@ -1,4 +1,4 @@
-[简历与材料](README.md) · [匿名 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.0.0/CS-Postgrad-Guide-Resume-Engineering.pdf) · [空白 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx)
+[简历与材料](README.md) · [匿名 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Resume-Engineering.pdf) · [空白 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx)
 
 # 工程方向简历
 

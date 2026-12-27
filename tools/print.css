@@ -38,6 +38,11 @@ td:first-child{min-width:20mm}
 figure.flow{text-align:center;margin:3mm auto;break-after:avoid}
 figure.flow svg{display:block;margin:auto;width:132mm;height:auto}
 #atlas svg{width:149mm}
+figure.technical{border:1px solid #cdddda;border-radius:2mm;margin:2mm 0}
+figure.technical svg{width:100%}
+figure.technical+p{font-size:9.3pt;color:#275859;margin-bottom:4mm;break-inside:avoid}
+h2[id*="--tech-"]+p{break-after:avoid;break-inside:avoid}
+h2[id*="--tech-"]{color:#095e53}
 #atlas h2{font-size:13pt;margin-top:4mm}
 #atlas p{font-size:9.8pt;line-height:1.54}
 #atlas .diagram{break-inside:avoid;padding-bottom:2mm}

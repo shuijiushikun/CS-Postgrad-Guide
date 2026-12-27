@@ -38,6 +38,7 @@ def clean_chapter(book, key, mini=False):
         stop = 'links' if key == 'projects' else 'map'
         assert '<!-- ' + stop + ' -->' in raw
         raw = raw.split('<!-- ' + stop + ' -->')[0] + '</article>'
+        raw = re.sub(r'<!-- technical -->.*?<!-- /technical -->', '', raw, flags=re.S)
     svgs = re.findall(r'<svg\b.*?</svg>', raw, re.S)
     for i, svg in enumerate(svgs):
         raw = raw.replace(svg, f'INLINEART{i}')

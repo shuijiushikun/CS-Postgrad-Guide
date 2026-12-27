@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="716" viewBox="0 0 1080 716" role="img" aria-label="最后一张票，谁能占用，谁能释放" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="716" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="20" width="6" height="38" rx="3" fill="#076953" stroke="none" stroke-width="1.6"/>
+<text x="46" y="48.45" font-size="27" font-weight="700" fill="#112E34" text-anchor="start">最后一张票，谁能占用，谁能释放</text>
+<text x="1054" y="44.95" font-size="17" font-weight="700" fill="#076953" text-anchor="end">TicketFlow   /   事务与状态机   03</text>
+<polyline points="26,76 1054,76" fill="none" stroke="#CFDDDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="652" width="1028" height="48" rx="10" fill="#EFF7F5" stroke="none" stroke-width="1.6"/>
+<circle cx="53" cy="676" r="13" fill="#FFFFFF" stroke="#076953" stroke-width="1.8"/>
+<polygon points="60,668 55,678 46,684 51,674" fill="#076953" stroke="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="78" y="682.3" font-size="18" font-weight="700" fill="#112E34" text-anchor="start">不同请求竞争余票靠条件更新，同一操作重试靠幂等记录。支付和回收还要锁定同一张票据。</text>
+<rect x="26" y="94" width="1028" height="242" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="94" width="1028" height="44" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="118" width="1028" height="20" rx="0" fill="#E7F6F0" stroke="none" stroke-width="1.6"/>
+<text x="41" y="122.65" font-size="19" font-weight="700" fill="#076953" text-anchor="start">抢票  /  假设总量为 10，已有 9 张被占用</text>
+<rect x="46" y="159" width="188" height="68" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="140" y="187.3" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">事务 A</text>
+<text x="140" y="210.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">先取得票种行锁</text>
+<rect x="46" y="245" width="188" height="68" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="140" y="273.3" font-size="18" font-weight="700" fill="#215998" text-anchor="middle">事务 B</text>
+<text x="140" y="296.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">等待 A 结束</text>
+<rect x="287" y="170" width="438" height="132" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="506" y="207" font-size="20" font-weight="700" fill="#465D69" text-anchor="middle">数据库条件更新 · 同一条 SQL</text>
+<text x="506" y="229.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">tickets_sold &lt; tickets_quantity</text>
+<text x="506" y="253.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">满足才让占用量和库存版本各加 1</text>
+<text x="506" y="277.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">RETURNING 返回更新后的记录</text>
+<polyline points="234,193 287,193" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="287,193 277.5,188.6 277.5,197.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="234,279 287,279" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="287,279 277.5,274.6 277.5,283.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="725,193 778,193" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="778,193 768.5,188.6 768.5,197.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="725,279 778,279" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="778,279 768.5,274.6 768.5,283.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<rect x="778" y="159" width="258" height="68" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="907" y="187.3" font-size="18" font-weight="700" fill="#076953" text-anchor="middle">A 提交 · 9 → 10</text>
+<text x="907" y="210.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">创建预订和同步待办</text>
+<rect x="778" y="245" width="258" height="68" rx="11" fill="#FDEEEE" stroke="#E8AFB4" stroke-width="1.65"/>
+<text x="907" y="273.3" font-size="18" font-weight="700" fill="#AC3944" text-anchor="middle">B 重查条件 · 10 = 10</text>
+<text x="907" y="296.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">更新 0 行，无法预订</text>
+<rect x="26" y="358" width="1028" height="268" rx="14" fill="#FAFCFC" stroke="#CFDDDC" stroke-width="1.6"/>
+<rect x="26" y="358" width="1028" height="44" rx="14" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="382" width="1028" height="20" rx="0" fill="#EAF2FE" stroke="none" stroke-width="1.6"/>
+<text x="41" y="386.65" font-size="19" font-weight="700" fill="#215998" text-anchor="start">支付、取消与超时  /  在票据行锁内复核状态和支付期限</text>
+<rect x="55" y="454" width="222" height="102" rx="11" fill="#EAF2FE" stroke="#ABC8E6" stroke-width="1.65"/>
+<text x="166" y="488" font-size="20" font-weight="700" fill="#215998" text-anchor="middle">RESERVED</text>
+<text x="166" y="510.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">待支付 · 占用 1 张</text>
+<text x="166" y="534.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">从创建票据时计时</text>
+<polyline points="277,505 333,505" fill="none" stroke="#215998" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="333,505 323.5,500.6 323.5,509.4" fill="#215998" stroke="#215998" stroke-width="1" stroke-linejoin="round"/>
+<rect x="333" y="454" width="274" height="102" rx="11" fill="#F2F6F7" stroke="#CDDADD" stroke-width="1.65"/>
+<text x="470" y="488" font-size="20" font-weight="700" fill="#465D69" text-anchor="middle">锁定票据再判断</text>
+<text x="470" y="510.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">仅从 RESERVED 转移</text>
+<text x="470" y="534.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">后到请求重读状态</text>
+<polyline points="607,505 655,505 655,456 728,456" fill="none" stroke="#076953" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="728,456 718.5,451.6 718.5,460.4" fill="#076953" stroke="#076953" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="655,505 655,561 728,561" fill="none" stroke="#96500F" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="728,561 718.5,556.6 718.5,565.4" fill="#96500F" stroke="#96500F" stroke-width="1" stroke-linejoin="round"/>
+<text x="692" y="438.6" font-size="16" font-weight="700" fill="#076953" text-anchor="middle">有效支付</text>
+<text x="676" y="594.6" font-size="16" font-weight="700" fill="#96500F" text-anchor="middle">取消或到期</text>
+<rect x="728" y="416" width="306" height="80" rx="11" fill="#E7F6F0" stroke="#91CBB7" stroke-width="1.65"/>
+<text x="881" y="450.65" font-size="19" font-weight="700" fill="#076953" text-anchor="middle">SOLD · 已售</text>
+<text x="881" y="473.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">保留占用，不能再被回收</text>
+<rect x="728" y="521" width="306" height="80" rx="11" fill="#FFF3D9" stroke="#E5BF81" stroke-width="1.65"/>
+<text x="881" y="555.65" font-size="19" font-weight="700" fill="#96500F" text-anchor="middle">CANCELED · 已取消</text>
+<text x="881" y="578.95" font-size="17" font-weight="400" fill="#39545D" text-anchor="middle">只释放一次，库存版本前进</text>
+</svg>

@@ -20,6 +20,40 @@
 
 **实验怎么展开？** 先比较短片段与完整曲线，再把[长期衰减趋势](../interview/project-soh.md#q-11-05)纳入训练目标。换一块电池时，比较直接预测和用无标签片段做分布对齐的效果。
 
+<!-- technical -->
+
+<a id="tech-window"></a>
+
+## 采样片段与标签时间线
+
+每一列代表一次有效放电，窗口右移一步，目标也向后移一步。精简代码默认用五步，后面的手算练习把窗口缩成三步，判断能否使用某条记录的标准相同。
+
+![每次有效放电提取时长、片段容量和最高温度。精简实现用连续五个有效片段预测下一次健康状态，完整放电容量只参与计算标签及参考尺度。](flows/soh-window.svg)
+
+**关联题**　[11-01](../interview/project-soh.md#q-11-01) · [11-03](../interview/project-soh.md#q-11-03) · [11-09](../interview/project-soh.md#q-11-09)　｜　[片段与窗口](https://github.com/shuijiushikun/CS-Postgrad-Guide/blob/62403bac019085e6fe131422385076dacd2cabdd/research/battery-soh/preprocessing.py) · [样本入口](https://github.com/shuijiushikun/CS-Postgrad-Guide/blob/62403bac019085e6fe131422385076dacd2cabdd/research/battery-soh/soh_experiment.py)
+
+<a id="tech-model"></a>
+
+## LSTM 结构与注意力对照
+
+从一个样本读起，五行是五个时刻，三列是三种特征。基线把最后一步的 64 维表示送入回归头。注意力分支允许最后一步重新利用前面各步的输出。
+
+![批量输入形状为 B × 5 × 3，两层 LSTM 输出 B × 5 × 64。基线取末步，对照模型先做四头自注意力，两者都用相同结构的回归头。](flows/soh-model.svg)
+
+**关联题**　[11-04](../interview/project-soh.md#q-11-04) · [08-20](../interview/deep-learning.md#q-08-20)　｜　[两种模型](https://github.com/shuijiushikun/CS-Postgrad-Guide/blob/62403bac019085e6fe131422385076dacd2cabdd/research/battery-soh/models.py) · [PyTorch LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
+
+<a id="tech-transfer"></a>
+
+## 趋势约束与跨电池迁移
+
+沿顺序看三个对照。先只拟合标签，再把相邻上升惩罚和双指数曲线偏差加入损失，最后加入分布对齐。两项趋势约束逐块电池计算，避免把不同电池的首尾接在一起。
+
+![三块源电池分别训练和验证。MMD 模式用目标电池早期无标签特征对齐隐藏表示，选择模型只看源域验证误差，最后在目标电池后段评估。](flows/soh-transfer.svg)
+
+**关联题**　[11-05](../interview/project-soh.md#q-11-05) · [11-06](../interview/project-soh.md#q-11-06)　｜　[训练与选模](https://github.com/shuijiushikun/CS-Postgrad-Guide/blob/62403bac019085e6fe131422385076dacd2cabdd/research/battery-soh/soh_experiment.py) · [损失定义](https://github.com/shuijiushikun/CS-Postgrad-Guide/blob/62403bac019085e6fe131422385076dacd2cabdd/research/battery-soh/losses.py)
+
+<!-- /technical -->
+
 <a id="practice"></a>
 
 ## 同一条时间线，什么能当输入？

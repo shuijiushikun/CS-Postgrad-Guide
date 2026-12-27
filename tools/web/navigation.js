@@ -135,6 +135,7 @@ Object.assign(actions,{
   'resume-read':resumeReading, 'practice-topic':b=>setCards(idsOf(filtered({subject:b.dataset.subject}))),
   'filter-topic':b=>searchFor({subject:b.dataset.subject}),
   reveal:b=>{reveal(b.closest('.question'),b.getAttribute('aria-expanded')!=='true');updateExpansion();},
+  'save-figure':b=>saveFigure(b.closest('figure')),
   zoom:b=>zoom(b.closest('figure')),larger:()=>resizeFigure(1.4),smaller:()=>resizeFigure(.72),'reset-zoom':()=>resizeFigure(0),
   copy:b=>copyQuestion(b.dataset.id),star:b=>toggleStar(b.dataset.id),
   rate:b=>gradeSet(b.dataset.id,b.dataset.value),

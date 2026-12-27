@@ -18,6 +18,50 @@
 
 **谁能改订单？** LangGraph 组织步骤，遇到人工审批可以暂停并恢复。业务服务核验身份、归属、申请内容和订单状态。退款写入模拟账本，换货以生成受理记录为止。
 
+<!-- technical -->
+
+<a id="tech-architecture"></a>
+
+## 系统架构与工具边界
+
+先沿聊天请求走到 MCP，再从客户的确认按钮走一次。第二条路径不需要模型再做决定，确认单和订单在业务服务里重新核验。
+
+![从 FastAPI 进入聊天图，LangGraph 根据意图约束能调用的工具。MCP 传递签名上下文，业务服务还要独立检查身份和订单归属。](flows/aster-architecture.svg)
+
+**关联题**　[14-02](../interview/project-aster.md#q-14-02) · [14-08](../interview/project-aster.md#q-14-08)　｜　[Aster 架构](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/README.md#架构) · [聊天图](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/agent/chat_graph.py) · [工具实现](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/commerce_mcp/operations.py)
+
+<a id="tech-retrieval"></a>
+
+## 混合检索与引用校验
+
+“这件能机洗吗”需要找相近表述，具体型号又要精确匹配。混合检索保留这两种线索。重排失败时还能沿用融合顺序，证据没有覆盖的部分则要说明缺口。
+
+![同一次查询读取同一代索引。语义召回与关键词召回分别判断相关性，用 RRF 融合名次，可选重排，生成后核验引用和数字。](flows/aster-retrieval.svg)
+
+**关联题**　[14-03](../interview/project-aster.md#q-14-03) · [14-04](../interview/project-aster.md#q-14-04)　｜　[召回与排序](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/rag/retriever.py) · [回答核验](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/agent/answer_grounding.py) · [索引发布](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/rag/index_knowledge.py)
+
+<a id="tech-approval"></a>
+
+## 退款确认与换货审批
+
+顾客在确认前补发“先别退”，原确认单就不能直接执行。换货审批时即使服务重启，也可以按检查点找回执行位置，再从工单读取审批结果。两条路径都只处理模拟业务。
+
+![退款前核对确认单、最新消息与订单快照。换货缺材料时等待客户，材料齐备后由管理员审批。恢复工作流时从数据库重读工单。](flows/aster-approval.svg)
+
+**关联题**　[14-01](../interview/project-aster.md#q-14-01) · [14-06](../interview/project-aster.md#q-14-06)　｜　[退款确认](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/after_sales/refund_confirmation.py) · [换货工作流](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/workflow/graph.py)
+
+<a id="tech-turns"></a>
+
+## 会话锁与过期写入
+
+把“能不能进来”和“还能不能写入”分开看。Redis 租约到期后，新轮次可以接手。旧轮次即便拿到模型回复，也要通过数据库里的消息版本检查。对话摘要可以帮助理解上下文，不能代替消息版本或订单记录。
+
+![旧请求等待模型期间租约到期，新请求写入新的用户消息。旧请求回来时要在行锁内核对消息版本，释放 Redis 锁时也要核对持有者。](flows/aster-turns.svg)
+
+**关联题**　[14-05](../interview/project-aster.md#q-14-05) · [14-07](../interview/project-aster.md#q-14-07)　｜　[会话版本](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/backend/app/db/turns.py) · [并发说明](https://github.com/shuijiushikun/Aster/blob/18582e34957e6c8450609cdf9faca5a87fffce07/README.md#会话并发与锁过期)
+
+<!-- /technical -->
+
 <a id="practice"></a>
 
 ## 顾客改口后，还能退款吗？

@@ -10,8 +10,8 @@ from urllib.parse import unquote, urlparse
 from bs4 import BeautifulSoup, Tag
 from markdown_it import MarkdownIt
 
-from catalog import (ASSETS, COURSES, DAYS, DOWNLOAD, FILES, LABELS, PATHS,
-                     PROJECTS, REPO, ROOT, SITE, put, question_url, read)
+from catalog import (ASSETS, COURSES, DAYS, DIAGRAMS, DOWNLOAD, FIGURES, FILES, LABELS, PATHS,
+                     PROJECTS, PROJECT_ART, REPO, ROOT, SITE, put, question_url, read)
 
 MD = MarkdownIt('commonmark', {'html': True}).enable('table')
 LEVELS = ['必会', '进阶', '拓展']
@@ -90,17 +90,23 @@ def prepare(key, src):
     # Keep all diagrams local, with accessible text. Disallow remote SVG resources.
     for img in article.select('img'):
         src = img['src']
-        assert re.fullmatch(r'(?:flows|figures)/[a-z]+\.svg', src), src
+        if key in PROJECTS:
+            allowed = [f'flows/{key}.svg'] + [f'flows/{key}-{item}.svg' for item in DIAGRAMS[key]]
+        else:
+            allowed = [f'figures/{item}.svg' for item in FIGURES] if key == 'atlas' else []
+        assert src in allowed and img.get('alt'), (key, src)
         data = read(posixpath.join(posixpath.dirname(path), src)).strip()
         assert not re.search(r'<(?:script|style|foreignObject|image|use|a)\b|(?:href|on\w+|id)\s*=\s*["\x27]', data, re.I)
         data = re.sub('aria-label="[^"]+"', 'aria-label="' + ESC(img['alt']) + '"', data)
         assert img.parent.name == 'p'
         figure = soup('<figure class="flow"></figure>').figure
-        placeholder = 'FIGURETOKEN' + key + src.split('/')[-1].split('.')[0]
+        placeholder = f'FIGURETOKEN[{src}]'
         figure.string = placeholder
         img.parent.replace_with(figure)
         figure['data-src'] = src
         figure['data-alt'] = img['alt']
+        if key in PROJECTS and src != f'flows/{key}.svg':
+            figure['class'].append('technical')
         figures = article.__dict__.setdefault('_figures', {})
         figures[placeholder] = data
     for table in article.select('table'):
@@ -270,6 +276,12 @@ class Book:
                     link(ids, ref, '专项 · ' + plain(h)[3:].strip())
                 if key == 'atlas':
                     link(ids, ref, '图解 · ' + plain(h)[3:].strip())
+                if key in PROJECTS and ref.startswith(key + '--tech-'):
+                    figure = h.find_next_sibling('figure')
+                    slug = ref.split('--tech-')[1]
+                    assert ids and slug in DIAGRAMS[key] and figure in elements, ref
+                    assert figure['data-src'] == f'flows/{key}-{slug}.svg', ref
+                    link(ids, ref, '技术图 · ' + plain(h), key)
                 if key in PROJECTS and ref == key + '--map':
                     for tr in h.find_next('table').select('tbody tr'):
                         pair = [i for a in tr.select('a') for i in qlinks(a)]
@@ -320,7 +332,16 @@ class Book:
         assert len(pages['oral-index'].select('li')) == 239
         assert len(pages['oral-index'].find(id='oral-index--set-4').find_next('ol').select('li')) == 46
         assert len(self.chains) == len(PROJECTS)
-        assert sum(len(p.select('figure')) for p in pages.values()) == 13
+        expected = ['flows/' + name for name in PROJECT_ART] + [f'figures/{i}.svg' for i in FIGURES]
+        actual = [fig['data-src'] for p in pages.values() for fig in p.select('figure')]
+        assert sorted(expected) == sorted(actual), actual
+        directory = pages['projects'].find(id='projects--diagrams').find_next('table')
+        index_links = [a['href'][1:] for a in directory.select('a[href*="--tech-"]')]
+        assert len(index_links) == sum(map(len, DIAGRAMS.values()))
+        for key in PROJECTS:
+            charts = [h['id'] for h in pages[key].select('h2[id*="--tech-"]')]
+            assert all(index_links.count(anchor) == 1 for anchor in charts), key
+            assert charts == [f'{key}--tech-{part}' for part in DIAGRAMS[key]], key
         assert len(pages['selected'].select('li a')) == 100
         assert len(pages['checklist'].select('li')) == 14
         assert len(self.special) == len({i['id'] for i in self.special}) == 36

@@ -4,11 +4,24 @@ import json
 import re
 from pathlib import Path
 
-from catalog import (ASSETS, COURSES, DAYS, DOWNLOAD, GROUPS, LABELS, PATHS, PROJECTS,
+from catalog import (ASSETS, COURSES, DAYS, DIAGRAMS, DOWNLOAD, GROUPS, LABELS, PATHS, PROJECTS,
                      REPO, ROOT, SITE, TITLE, VERSION, downloads, put, read)
 from content import Book
 
 ART = {
+    'tree': 'M9 3H15V9H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 9V12M5 16V12H19V16',
+    'chip': 'M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22',
+    'terminal': 'M3 4H21V17H3ZM8 21H16M12 17V21M7 8L10 10.5L7 13M12 13H16',
+    'network': 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 3C6.5 6 6.5 18 12 21C17.5 18 17.5 6 12 3M3 12H21',
+    'math': 'M18 8V5H5L12 12L5 19H19V16',
+    'sets': 'M15 12A6 6 0 1 1 3 12A6 6 0 1 1 15 12M21 12A6 6 0 1 1 9 12A6 6 0 1 1 21 12',
+    'data': 'M4 6C4 2 20 2 20 6S4 10 4 6M4 6V18C4 22 20 22 20 18V6M4 12C4 16 20 16 20 12',
+    'neural': 'M4 9A2 2 0 1 0 4 5A2 2 0 1 0 4 9M4 19A2 2 0 1 0 4 15A2 2 0 1 0 4 19M12 6A2 2 0 1 0 12 2A2 2 0 1 0 12 6M12 22A2 2 0 1 0 12 18A2 2 0 1 0 12 22M20 14A2 2 0 1 0 20 10A2 2 0 1 0 20 14M6 6L10 5M6 17L10 19M6 9L10 18M6 15L10 6M14 6L18 10M14 18L18 14',
+    'history': 'M3 4V10H9M3.5 9A9 9 0 1 1 4 16M12 7V12L15.5 14.5',
+    'compass': 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M15.9 8.1L13.4 13.4L8.1 15.9L10.6 10.6Z',
+    'mic': 'M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11ZM5 10V11A7 7 0 0 0 19 11V10M12 18V22M9 22H15',
+    'git': 'M8.5 20.9V18Q5.6 19 4.5 16.5Q4 15.6 3 15.2M8.5 19C8.4 16.8 9.1 16 9.7 15.6C5.1 15 3 13.4 3 9.6Q3 7 4.7 5.8Q4.2 4 4.9 2.2Q7 2.2 9 3.9Q12 3.2 15 3.9Q17 2.2 19.1 2.2Q19.8 4 19.3 5.8Q21 7 21 9.6C21 13.4 18.9 15 14.3 15.6Q15.5 16.7 15.5 18V20.9',
+    'stack': 'M5 4L19 4M7 1H17M3 7H21V21H3ZM8 12H16M8 16H13',
     'book': 'M12 6Q8 3 2 4V19Q7 18 12 21Q17 18 22 19V4Q16 3 12 6V21',
     'menu': 'M3 6H21M3 12H21M3 18H21',
     'search': 'M20.5 20.5L16 16M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5',
@@ -57,10 +70,14 @@ def link(key, text, symbol, css=''):
     return f'<a class="{css}" href="#{key}">{icon(symbol)}<span>{text}</span></a>'
 
 
+SUBJECT_ICONS = dict(zip(COURSES, ['tree', 'chip', 'terminal', 'network', 'math', 'sets', 'data', 'neural']))
+
+
 def navigation(book):
-    nav = link('home', '阅读首页', 'home') + link('projects', '项目学习入口', 'folder', 'pin')
+    nav = link('home', '首页', 'home') + link('projects', '项目学习入口', 'compass', 'pin')
     nav += link('downloads', '下载中心', 'download')
-    icons = {'selected': 'book', 'sprint': 'day', 'cards': 'layers', 'mock': 'clock', 'record': 'star'}
+    icons = {'selected': 'book', 'sprint': 'day', 'cards': 'layers', 'mock': 'mic', 'record': 'history',
+             'atlas': 'image', **SUBJECT_ICONS}
     for title, keys in GROUPS:
         nav += f'<h2>{title}</h2>'
         for key in keys:
@@ -79,7 +96,8 @@ def grid(book, keys):
     for key in keys:
         n = book.stats['counts'].get(key)
         tail = str(n) + ' 题' if n else {'source-index': '525 条', 'oral-index': '239 条', 'atlas': '8 幅'}.get(key, '')
-        result += f'<a href="#{key}">{LABELS[key]}<small>{tail}</small>{icon("right")}</a>'
+        art = icon(SUBJECT_ICONS[key]) if key in SUBJECT_ICONS else ''
+        result += f'<a href="#{key}">{art}{LABELS[key]}<small>{tail}</small>{icon("right")}</a>'
     return result
 
 
@@ -90,9 +108,10 @@ def render(book, sizes, offline=False):
                 stats=book.stats, assets=downloads(sizes))
     pieces = dict(
         SCRIPT='\n\n'.join(read(WEB / (f + '.js')) for f in SCRIPTS),
-        STYLE=read(WEB / 'style.css'), ICONS=SYMBOLS, BOOK=read(WEB / 'book.svg'),
+        STYLE=read(WEB / 'campus.css') + read(WEB / 'style.css'), ICONS=SYMBOLS, CAMPUS=read(WEB / 'campus.svg'),
         TITLE=TITLE, VERSION=VERSION, REPO=REPO, FULL=DOWNLOAD + ASSETS['full'],
         NAV=navigation(book), COURSES=grid(book, COURSES),
+        DIAGRAMS=sum(map(len, DIAGRAMS.values())),
         GUIDES=grid(book, ['english','open-questions','project-common','coding','research-practice','spoken','ai','situations']),
         INDEX=grid(book, ['source-index','oral-index','atlas','references']),
         TOTAL=book.stats['total'], EX=book.stats['exercises'], EXTRA=book.stats['original'],
