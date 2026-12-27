@@ -14,7 +14,7 @@
 4. 做这个项目时遇到过什么棘手的问题？你怎么复现它，又怎么确认解决了？
 5. 现在系统做到了什么程度？你实际验证过哪些场景？如果继续做，最想改进哪里？
 
-[通用问题与追问](project-common.md)
+[业务流程图](../projects/ticketflow.md#h0) · [场景练习](../projects/ticketflow.md#practice) · [通用问题与追问](project-common.md)
 
 <a id="part-1"></a>
 

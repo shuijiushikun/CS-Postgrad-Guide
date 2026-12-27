@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" width="560" height="256" role="img" aria-label="按时间排列同一块电池的循环流程图">
+<rect width="560" height="256" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="5" width="19" height="14" rx="3"/><path d="M23 10v4M6 9v6M10 9v6M14 9v6"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">按时间排列同一块电池的循环</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">预测前 · 历史片段</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">提取时长、片段容量和温度</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">预测后 · 下一次循环</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">测得完整容量，计算 SOH</text>
+<path d="M146 168v7q0 8 8 8h252q8 0 8-8v-7M280 183v12" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M274 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="45" y="200" width="470" height="42" rx="12" fill="#e1f6ef" stroke="#aad6c9" stroke-width="1.4"/>
+<text x="280" y="228" fill="#096052" font-size="20" font-weight="650">用 LSTM 的预测值与实测 SOH 计算误差</text>
+</g></svg>

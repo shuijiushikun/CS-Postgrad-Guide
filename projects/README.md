@@ -1,64 +1,62 @@
 [返回指南](../README.md)
 
-# 项目经历与备考经验
+# 项目学习入口
 
-这里整理了三段科研项目经历和两个工程项目。前面几篇记录从学习深度学习到处理真实数据、设计实验的过程，后两篇介绍从业务需求出发搭建系统的思路。项目介绍、备考经验和面试题可以分开阅读。
+[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide-Projects.pdf) · [简历准备](#h2) · [项目面试题](#questions)
 
-[项目面试通用问题](../interview/project-common.md) · [五个项目的配套面试题](#questions) · [项目自测 46 问](../interview/oral-index.md#set-4)
+<a id="h4"></a>
 
-## 科研项目
+## 学完哪部分，可以做哪个项目？
 
-**[锂电池健康状态估计](soh.md)**
+**深度学习**　[黑马程序员 · 神经网络与深度学习](https://www.bilibili.com/video/BV1c5yrBcEEX/)。学过 CNN，先看[水下垃圾检测](underwater.md)，再看[机场鸟类检测](birds.md)。偏好时间序列，学完 RNN 再补 [LSTM](../interview/deep-learning.md#q-08-20)，从[电池健康估计](soh.md)开始。
 
-从 PyTorch 和 LSTM 自学笔记开始，逐步接触真实电池数据、短放电片段建模和跨电池实验。适合参考一段自学经历如何发展成有明确研究目标的项目。
+**智能体**　[Datawhale · Hello-Agents](https://hello-agents.datawhale.cc/#/)。了解工具调用和检索后就能看 [Aster 售后助手](aster.md)。想弄清工作流、知识检索和工具连接，可按需查阅[第 6、8、10 章](https://github.com/datawhalechina/hello-agents#readme)。
 
-**[水下垃圾检测](underwater.md)**
+**后端开发**　熟悉 [HTTP 请求](../interview/networks.md#q-03-28)、[数据库事务](../interview/databases.md#q-07-11)与[并发控制](../interview/databases.md#q-07-13)，可以直接看 [TicketFlow 票务后端](ticketflow.md)。
 
-围绕公开数据集完成标注整理、目标检测训练和实验分析。重点分享数据准备、实验安排和结果复盘的经验。
+<a id="h0"></a>
 
-**[机场鸟类小目标检测](birds.md)**
+## 深度学习项目
 
-从实际监控场景出发，整理多来源图像、轻量模型和小目标检测方面的工作。侧重应用环境如何影响数据选择、模型设计与评估。
+| 项目 | 要解决的问题 | 可以动手做的练习 |
+| --- | --- | --- |
+| [水下垃圾检测](underwater.md) | 一张图里有哪些垃圾，分别在哪儿？ | 调整置信度阈值，核对误检和漏检 |
+| [机场鸟类检测](birds.md) | 远处的鸟缩小后还剩几个像素？ | 对照输入尺寸，设计小目标检测实验 |
+| [电池健康状态估计](soh.md) | 只有放电片段，怎样估计后续容量衰减？ | 画出历史窗口与预测目标的时间线 |
 
-## 工程项目
+学过图像分类但没做过检测，可以先看[类别与位置如何一起预测](../interview/deep-learning.md#q-08-58)。两个视觉项目选一个即可。水下项目重在数据与错误分析，鸟类项目重在尺度和视频场景。
 
-**[Aster 电商售后 Agent](aster.md)**
+<a id="h1"></a>
 
-把商品知识问答、订单查询、售后办理和人工审核串成一套服务。适合了解大模型应用里对话能力、业务系统和人工协作各自承担的工作。
+## 智能体与后端项目
 
-**[TicketFlow 高并发票务后端](ticketflow.md)**
+| 项目 | 要解决的问题 | 可以动手做的练习 |
+| --- | --- | --- |
+| [Aster 电商售后 Agent](aster.md) | 顾客只是咨询，还是已确认办理？ | 设计对话用例，标出允许执行的操作 |
+| [TicketFlow 票务后端](ticketflow.md) | 两人抢最后一张票，遇到重试怎么办？ | 推演请求、票据状态和库存变化 |
 
-从普通预约到集中抢票，介绍票务系统的业务流程、架构选择和可靠性设计。适合参考如何把数据库、缓存和异步任务放回具体业务中介绍。
+<a id="h2"></a>
 
-## 项目准备经验
+## 从练习到简历
 
-选项目时，优先考虑自己参与得深、能说清来龙去脉的经历。课程设计、毕业设计、竞赛和独立开发都可以成为材料。两个项目用了相似的技术，也可以各有侧重。比如同样做目标检测，水下项目能体现数据处理和实验分析，鸟类项目则能体现对实际场景的理解。
+1. **讲清场景。** 遮住流程图，用自己的话说清谁遇到了什么问题、系统收到了什么、最后给出什么结果。
+2. **留下作品。** 选一个分支改动条件，做一张对照表、画一张状态图或准备一组测试用例。能说明哪一步会变、为什么变，就是面试时可以展开讲的内容。
+3. **写明贡献。** 如果只读过案例，先用它练习面试。亲自画过流程、设计过用例，可以写“案例分析”或“方案设计”。真正运行过实验再写复现条件、实测结果和局限。团队成果与自己负责的部分分开写。
 
-**准备简历时**，先把每段经历写成一小段完整的回顾。交代最初的需求、自己承担的工作、过程中改变过的想法，以及最后留下的成果。再删掉重复背景和不重要的工具名，把最能体现个人投入的内容留在简历上。团队合作中的分工和自己独立完成的部分要能区分开。
-
-**整理展示材料时**，科研项目适合留一张研究思路图、一组有明确比较条件的结果，以及能说明局限的观察。工程项目适合留一张流程图、一段能展示主要功能的记录，以及一次真实的调试经历。涉及合作单位或用户数据时，可以用示意图和脱敏材料替代。
-
-**临近面试时**，准备一段简短概述和一份能展开的材料。概述让没接触过这个方向的人也能听懂项目用途和个人工作。展开时再按对方的兴趣讲方法、依据和体会。对没有做完的部分，直接交代当前进度和后续打算。
+简历可以用一句话串起来。针对「具体场景」，用「方法」完成「本人做的工作」，通过「对照或检查」得到「可以展示的结果」。
 
 <a id="questions"></a>
 
 ## 项目面试题库
 
-**[项目面试通用问题 · 22 题](../interview/project-common.md)**　从“请简单介绍一下这个项目”开始，涵盖具体做法、分工、困难、成果和后续打算。[项目自测 46 问](../interview/oral-index.md#set-4)
+[项目通用 22 题](../interview/project-common.md) · [项目自测 46 问](../interview/oral-index.md#set-4) · [综合面试](../interview/open-questions.md#part-28)
 
-**五个项目 · 54 道专项题**　每个项目先列出五个开场问题，再进入技术细节和经历追问。开场问题是通用题的具体问法，不另计数。
+五个项目共 54 道专项题。每个项目先从介绍、做法、分工、困难与结果开始，再看技术追问。
 
-[电池 SOH](../interview/project-soh.md) · [水下垃圾检测](../interview/project-underwater.md) · [机场鸟类检测](../interview/project-birds.md) · [Aster](../interview/project-aster.md) · [TicketFlow](../interview/project-ticketflow.md) · [综合面试](../interview/open-questions.md#part-28)
+[水下垃圾检测](../interview/project-underwater.md) · [机场鸟类检测](../interview/project-birds.md) · [电池 SOH](../interview/project-soh.md) · [Aster](../interview/project-aster.md) · [TicketFlow](../interview/project-ticketflow.md)
 
-## 面经参考
+<a id="h3"></a>
 
-- [山东理工大学计算机学院 · 考研备战经验分享](https://jsjxy.sdut.edu.cn/2026/0412/c10832a561830/page.htm)　适合还在纠结课程设计、毕业设计能不能讲的同学。
-- [LightDust · 2023 计算机保研全历程](https://lightdust02.github.io/2024/01/03/BAOYAN/)　可以对照不同面试里项目细节、成果和专业基础怎样交替出现。
-- [沃若的森林 · 2021 计算机保研经历](https://ifrozenwhale.github.io/ri-chang/ji-suan-ji-bao-yan-jing-li/)　可以比较短时间汇报和围绕分工、实现、后续想法的追问。
+## 可选资料
 
-这些是个人经历。具体考核形式以目标院校当年通知为准。
-
-## 学习入口
-
-- 深度学习可以从黑马程序员的[《神经网络与深度学习》](https://www.bilibili.com/video/BV1c5yrBcEEX/)入门。学完 RNN，尝试画出一段时序数据的输入窗口、标签和预测时刻。
-- Agent 可以从 Datawhale 的 [Hello-Agents](https://hello-agents.datawhale.cc/#/) 入门。读完工具调用部分，试着画出一次查询和一次业务办理分别经过哪些步骤。
+[电池实验与中文注释](../research/battery-soh/) · [Aster 界面与仓库](https://github.com/shuijiushikun/Aster) · [TicketFlow 系统设计](https://github.com/shuijiushikun/TicketFlow)

@@ -14,7 +14,7 @@
 4. 做这个项目时最棘手的是什么？能结合一张识别错的图，说说你是怎么发现问题、尝试改进的吗？
 5. 最后哪些垃圾比较容易识别，哪些还经常漏掉？如果继续做，你想先改进哪一类？
 
-[通用问题与追问](project-common.md)
+[业务流程图](../projects/underwater.md#h0) · [场景练习](../projects/underwater.md#practice) · [通用问题与追问](project-common.md)
 
 <a id="part-1"></a>
 

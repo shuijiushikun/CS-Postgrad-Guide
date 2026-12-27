@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 361" width="560" height="361" role="img" aria-label="用户选票，提交预订请求流程图">
+<rect width="560" height="361" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3M6 10h5m-5 4h3"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">用户选票，提交预订请求</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">普通预约</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">直接处理，等待预订结果</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">集中抢票</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">先受理，再由后台处理</text>
+<path d="M146 168v7q0 8 8 8h252q8 0 8-8v-7M280 183v12" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M274 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="45" y="200" width="470" height="42" rx="12" fill="#e1f6ef" stroke="#aad6c9" stroke-width="1.4"/>
+<text x="280" y="228" fill="#096052" font-size="20" font-weight="650">有余票才扣减，预留和创建预订一起提交</text>
+<path d="M280 242v14M146 272v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 269h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 269h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="278" width="246" height="70" rx="12" fill="#e4f7f1" stroke="#a4cbc8" stroke-width="1.4"/>
+<text x="146" y="307" fill="#07675b" font-size="21" font-weight="650">模拟支付成功</text>
+<text x="146" y="333" fill="#394e6f" font-size="18" font-weight="400">预订转为已支付</text>
+<rect x="291" y="278" width="246" height="70" rx="12" fill="#fff3df" stroke="#e6be90" stroke-width="1.4"/>
+<text x="414" y="307" fill="#945009" font-size="21" font-weight="650">取消或超时失效</text>
+<text x="414" y="333" fill="#394e6f" font-size="18" font-weight="400">释放占用，恢复余票</text>
+</g></svg>

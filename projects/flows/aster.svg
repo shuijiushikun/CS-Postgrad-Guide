@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" width="560" height="286" role="img" aria-label="顾客发来消息，识别售后意图流程图">
+<rect width="560" height="286" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12q4 0 4 4v7q0 4-4 4H9l-6 4 1-5q-2-1-2-4V7q0-4 4-4Zm1 6h10M7 13h6"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">顾客发来消息，识别售后意图</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">咨询 · 能退吗？</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">查政策与订单，说明资格</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">办理 · 帮我退掉</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">核对商品和金额，等待确认</text>
+<path d="M146 168v25" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 191h12l-6 9Z" fill="#708bb9"/>
+<path d="M414 168v25" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M408 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="200" width="246" height="72" rx="12" fill="#e4f7f1" stroke="#a4cbc8" stroke-width="1.4"/>
+<text x="146" y="229" fill="#07675b" font-size="21" font-weight="650">仅回复查询结果</text>
+<text x="146" y="255" fill="#394e6f" font-size="18" font-weight="400">不改动模拟账本</text>
+<rect x="291" y="200" width="246" height="72" rx="12" fill="#fff3df" stroke="#e6be90" stroke-width="1.4"/>
+<text x="414" y="229" fill="#945009" font-size="21" font-weight="650">用户确认且复核通过</text>
+<text x="414" y="255" fill="#394e6f" font-size="18" font-weight="400">执行退款，记录模拟账目</text>
+</g></svg>

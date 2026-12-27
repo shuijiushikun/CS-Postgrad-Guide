@@ -5,9 +5,37 @@
 @media(max-width:1130px){aside{display:none}.smalltoc{display:block}nav{width:212px}.trigger{margin-left:0}.catalog a{gap:8px;font-size:15px}main{padding-left:25px}.hero h1{font-size:34px}}
 @media(max-width:920px){nav{display:none}.top{height:60px;gap:12px}.menu{display:block;font-size:19px}.show nav{display:block;position:fixed;left:0;top:60px;height:calc(100dvh - 60px);background:#fff;padding:12px 18px 45px;width:270px;z-index:7}.show .shade{display:block;position:fixed;inset:60px 0 0;background:#15224455;z-index:6}.show{overflow:hidden}.shell{padding:0 5vw}main{padding:23px 0}.hero{padding:30px 5%}.top{padding:0 4vw}.trigger{margin-left:auto}.gh{margin-left:0}.hero>svg{width:39%}}
 @media(max-width:670px){.gh,.trigger span,kbd{display:none}.brand{font-size:16px;gap:6px}.brand svg{width:26px}.trigger{width:auto;background:none;border:0;padding:3px}.top{gap:8px}.menu{padding:3px}.dl summary{padding:4px 10px;font-size:13px}.hero{padding:24px 6%;border-radius:13px}.hero h1{font-size:clamp(23px,6.3vw,32px);margin:12px 0}.hero>svg{width:37%;top:38%;right:0}.kicker{font-size:10px}.hero p{font-size:13px;margin:19px 0 15px}.actions a{padding:6px 14px;font-size:14px}.catalog{display:block}.catalog a{padding:13px 1px}.homehead{margin-top:23px}.homehead h2,h2{font-size:19px}.homehead a{font-size:13px}.bar{gap:10px}h1{font-size:26px}h3{font-size:17px}th,td{padding:7px 5px}#source-index td:last-child{width:68px}#source-index td:first-child{min-width:53px}article{font-size:15px}.read article>h1+p{font-size:14px}.smalltoc a{display:block}}@media print{header,nav,aside,footer,.bar,.smalltoc{display:none}.shell,main,.read{display:block;padding:0}.read article{margin:0;max-width:none}h3,h2{break-after:avoid}}
+.track{--accent:#2752cd;display:grid;grid-template-columns:32px minmax(180px,25%) 1fr;align-items:center;gap:16px;border-top:1px solid var(--line);padding:12px 4px}
+.track.agent{--accent:#037669}.track.backend{--accent:#8a4b18}.track:last-child{border-bottom:1px solid var(--line)}
+.track>svg{width:29px;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;stroke:var(--accent);fill:none}
+.track a{display:block;font-size:16px;font-weight:650;line-height:1.5;color:var(--ink);text-decoration:none}
+.track a.course{color:var(--accent);display:inline-block}.track a:hover{text-decoration:underline;text-underline-offset:4px}
+.track span{display:block;font:400 13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted);margin-top:2px}
+.choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-left:1px solid #d9e2f5;padding-left:clamp(15px,2vw,34px);gap:6px}
+.choices a:hover{color:var(--blue);text-decoration:none}.choices a:hover span{color:var(--blue)}
+nav .start{color:var(--blue);font-weight:600}
+nav .start::after{content:"→";margin-left:auto}
+figure.flow{margin:14px auto;max-width:610px}
+.flow svg{display:block;width:100%;height:auto}
+article:has(.flow) h2,article#projects h2{margin:24px 0 12px;padding-top:15px}
+article:has(.flow) h1,article#projects h1{margin-bottom:14px}
+article:has(.flow) p:last-child{border-top:1px solid var(--line);padding-top:14px}
+.resume{background:#eef7f4;padding:12px 18px;color:#163f3b;border-left:3px solid #188673}
+.demo{border:1px solid #d8e1f1;border-radius:12px;padding:14px 18px;margin:14px 0}
+.switches{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.switches button{font-size:14px;line-height:1.6;background:#f0f4fb;border:1px solid transparent;border-radius:7px;padding:6px 12px;color:#2d4469;cursor:pointer}
+.switches button:hover{border-color:#839edd}.switches button[aria-pressed=true]{background:var(--blue);color:white}
+.demo dl{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin:14px 0 2px;line-height:1.55}
+.demo dd{margin:4px 0;color:#162c55;font-weight:600}.demo dt{font-size:13px;color:var(--muted)}
+.demo .compare{margin-left:auto;background:none;color:var(--blue);padding:4px;white-space:nowrap}
+.demo .scroll{margin-top:12px}.demo th{min-width:74px}
+@media(max-width:1130px){.track{gap:11px;grid-template-columns:26px 162px 1fr}.track a{font-size:15px}.track span{font-size:12px}.track>svg{width:24px}}
+@media(max-width:710px){.track{grid-template-columns:24px 1fr;padding:13px 0;gap:8px}.track>div:nth-child(2){display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.track .choices{grid-column:1/-1;padding:1px 0;border:0;gap:9px}.track .choices a{font-size:14px}.track .choices span{font-size:12px}.track:not(.vision) .choices a{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}.routes .homehead a{font-size:13px}.demo{padding:12px}.switches button{font-size:13px;padding:5px 9px}.demo dl{gap:8px}.demo dd{font-size:14px}article#projects td:first-child{min-width:89px}article#projects td,article#projects th{font-size:13px}.demo .compare{margin-left:0}}
+@media(max-width:389px){.choices a span{font-size:11px!important}.track .choices a{font-size:13px}.track .choices{gap:4px}.actions{gap:6px}.actions a{font-size:13px;padding:7px 9px}}
+@media print{.switches,.demo dl{display:none}.demo .scroll[hidden]{display:block!important}}
 </style></head><body>
-<header><div class="top"><button class="menu" aria-label="打开目录">☰</button><a class="brand" href="#home"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#224cca" d="M2 7L18 12V36L2 30Z"/><path fill="#5e84fa" d="M38 7L22 12V36L38 30Z"/><path fill="#214ece" d="M22 9L31 3V8L22 11Z"/><path d="M6 14L14 17M6 19L14 22" stroke="white" stroke-width="2"/></svg>CS 复试指南</a><button class="trigger" aria-label="搜索全文"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>搜索题目、追问和答案</span><kbd>/</kbd></button><a class="gh" href="https://github.com/shuijiushikun/CS-Postgrad-Guide" target="_blank" rel="noopener">GitHub ↗</a><details class="dl"><summary>下载 ⌄</summary><div><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.2.1/CS-Postgrad-Guide.pdf">PDF 电子书 ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.2.1/CS-Postgrad-Guide.html">离线阅读版 ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.2.1/CS-Postgrad-Guide.zip">全部资料 ZIP ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide">GitHub 仓库 ↗</a></div></details></div></header>
-<div class="shade"></div><div class="shell"><nav><a href="#home">阅读首页</a><div class="group">专业课</div><a href="#data-structures">数据结构<small>51</small></a><a href="#architecture-cpp">计算机组成与 C++<small>37</small></a><a href="#os">操作系统<small>41</small></a><a href="#networks">计算机网络<small>71</small></a><a href="#math">数学<small>58</small></a><a href="#discrete">离散数学<small>13</small></a><a href="#databases">数据库<small>24</small></a><a href="#deep-learning">机器学习与深度学习<small>73</small></a><div class="group">英语与综合</div><a href="#english">英语口语<small>29</small></a><a href="#open-questions">综合面试<small>31</small></a><div class="group">科研与工程项目</div><a href="#projects">项目总览与备考经验</a><a href="#soh">电池健康状态估计</a><a href="#underwater">水下垃圾检测</a><a href="#birds">机场鸟类检测</a><a href="#aster">Aster 售后 Agent</a><a href="#ticketflow">TicketFlow 票务后端</a><div class="group">项目面试题库</div><a href="#project-common">项目面试通用问题<small>22</small></a><a href="#project-soh">电池健康状态估计 · 题库<small>11</small></a><a href="#project-underwater">水下垃圾检测 · 题库<small>11</small></a><a href="#project-birds">机场鸟类检测 · 题库<small>10</small></a><a href="#project-aster">Aster 售后 Agent · 题库<small>11</small></a><a href="#project-ticketflow">TicketFlow 票务后端 · 题库<small>11</small></a><div class="group">机试备考</div><a href="#coding">机试备考</a><div class="group">题目索引</div><a href="#source-index">基础课题目索引</a><a href="#oral-index">英语、综合与项目自测</a></nav><main><div id="home"><section class="hero"><div><div class="kicker">CS POSTGRAD GUIDE</div><h1>计算机保研与<br>考研复试指南</h1><p>504 道面试题　·　5 个项目　·　机试备考</p><div class="actions"><a href="#data-structures">开始阅读　→</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.2.1/CS-Postgrad-Guide.pdf">下载 PDF ↓</a></div></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" fill="none">
+<header><div class="top"><button class="menu" aria-label="打开目录">☰</button><a class="brand" href="#home"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#224cca" d="M2 7L18 12V36L2 30Z"/><path fill="#5e84fa" d="M38 7L22 12V36L38 30Z"/><path fill="#214ece" d="M22 9L31 3V8L22 11Z"/><path d="M6 14L14 17M6 19L14 22" stroke="white" stroke-width="2"/></svg>CS 复试指南</a><button class="trigger" aria-label="搜索全文"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>搜索题目、追问和答案</span><kbd>/</kbd></button><a class="gh" href="https://github.com/shuijiushikun/CS-Postgrad-Guide" target="_blank" rel="noopener">GitHub ↗</a><details class="dl"><summary>下载 ⌄</summary><div><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide.pdf">完整版 PDF ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide-Projects.pdf">项目速览 · 6 页 ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide.html">离线阅读版 ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide.zip">全部资料 ZIP ↓</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide">GitHub 仓库 ↗</a></div></details></div></header>
+<div class="shade"></div><div class="shell"><nav><a href="#home">阅读首页</a><a class="start" href="#projects">项目学习入口</a><div class="group">专业课</div><a href="#data-structures">数据结构<small>51</small></a><a href="#architecture-cpp">计算机组成与 C++<small>37</small></a><a href="#os">操作系统<small>41</small></a><a href="#networks">计算机网络<small>71</small></a><a href="#math">数学<small>58</small></a><a href="#discrete">离散数学<small>13</small></a><a href="#databases">数据库<small>24</small></a><a href="#deep-learning">机器学习与深度学习<small>73</small></a><div class="group">英语与综合</div><a href="#english">英语口语<small>29</small></a><a href="#open-questions">综合面试<small>31</small></a><div class="group">科研与工程项目</div><a href="#underwater">水下垃圾检测</a><a href="#birds">机场鸟类检测</a><a href="#soh">电池健康状态估计</a><a href="#aster">Aster 售后 Agent</a><a href="#ticketflow">TicketFlow 票务后端</a><div class="group">项目面试题库</div><a href="#project-common">项目面试通用问题<small>22</small></a><a href="#project-soh">电池健康状态估计 · 题库<small>11</small></a><a href="#project-underwater">水下垃圾检测 · 题库<small>11</small></a><a href="#project-birds">机场鸟类检测 · 题库<small>10</small></a><a href="#project-aster">Aster 售后 Agent · 题库<small>11</small></a><a href="#project-ticketflow">TicketFlow 票务后端 · 题库<small>11</small></a><div class="group">机试备考</div><a href="#coding">机试备考</a><div class="group">题目索引</div><a href="#source-index">基础课题目索引</a><a href="#oral-index">英语、综合与项目自测</a></nav><main><div id="home"><section class="hero"><div><div class="kicker">CS POSTGRAD GUIDE</div><h1>计算机保研与<br>考研复试指南</h1><p>504 道面试题　·　5 个项目　·　机试备考</p><div class="actions"><a href="#subjects">面试题库</a><a href="#projects">项目学习</a><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide.pdf">下载 PDF ↓</a></div></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" fill="none">
 <defs>
 <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.05" fill="#acb9ee"/></pattern>
 <linearGradient id="leaf"><stop stop-color="white"/><stop offset=".7" stop-color="#f9fbff"/><stop offset="1" stop-color="#dae3ff"/></linearGradient>
@@ -36,7 +64,24 @@
 <g fill="#395ae5"><path d="M84 29Q85 48 102 50Q85 52 84 72Q82 52 65 50Q82 48 84 29M365 50Q367 62 378 63Q367 64 365 78Q364 64 352 63Q364 62 365 50"/><circle cx="347" cy="212" r="5"/></g>
 <circle cx="52" cy="95" r="5" fill="#fa7947"/><path d="M75 224 Q76 240 92 241Q76 243 75 260Q73 243 57 241Q73 240 75 224" fill="#ff8852"/>
 </svg>
-</section><div class="homehead"><h2>专业课</h2><a href="#source-index">按科目查找 ↗</a></div><div class="catalog"><a href="#data-structures"><span class="num">01</span>数据结构<small>51 题</small><i>›</i></a><a href="#architecture-cpp"><span class="num">02</span>计算机组成与 C++<small>37 题</small><i>›</i></a><a href="#os"><span class="num">03</span>操作系统<small>41 题</small><i>›</i></a><a href="#networks"><span class="num">04</span>计算机网络<small>71 题</small><i>›</i></a><a href="#math"><span class="num">05</span>数学<small>58 题</small><i>›</i></a><a href="#discrete"><span class="num">06</span>离散数学<small>13 题</small><i>›</i></a><a href="#databases"><span class="num">07</span>数据库<small>24 题</small><i>›</i></a><a href="#deep-learning"><span class="num">08</span>机器学习与深度学习<small>73 题</small><i>›</i></a></div><div class="homehead"><h2>英语与综合</h2><a href="#oral-index">口述自测 ↗</a></div><div class="catalog"><a href="#english"><span class="num">01</span>英语口语<small>29 题</small><i>›</i></a><a href="#open-questions"><span class="num">02</span>综合面试<small>31 题</small><i>›</i></a></div><div class="homehead"><h2>科研与工程项目</h2><a href="#projects">项目总览 ↗</a></div><div class="catalog"><a href="#soh"><span class="num">01</span>电池健康状态估计<small></small><i>›</i></a><a href="#underwater"><span class="num">02</span>水下垃圾检测<small></small><i>›</i></a><a href="#birds"><span class="num">03</span>机场鸟类检测<small></small><i>›</i></a><a href="#aster"><span class="num">04</span>Aster 售后 Agent<small></small><i>›</i></a><a href="#ticketflow"><span class="num">05</span>TicketFlow 票务后端<small></small><i>›</i></a><a href="#projects"><span class="num">06</span>项目总览与备考经验<small></small><i>›</i></a></div><div class="homehead"><h2>项目面试题库</h2></div><div class="catalog"><a href="#project-common"><span class="num">01</span>项目面试通用问题<small>22 题</small><i>›</i></a><a href="#project-soh"><span class="num">02</span>电池健康状态估计<small>11 题</small><i>›</i></a><a href="#project-underwater"><span class="num">03</span>水下垃圾检测<small>11 题</small><i>›</i></a><a href="#project-birds"><span class="num">04</span>机场鸟类检测<small>10 题</small><i>›</i></a><a href="#project-aster"><span class="num">05</span>Aster 售后 Agent<small>11 题</small><i>›</i></a><a href="#project-ticketflow"><span class="num">06</span>TicketFlow 票务后端<small>11 题</small><i>›</i></a></div><div class="homehead"><h2>机试备考</h2></div><div class="catalog"><a href="#coding"><span class="num">01</span>机试备考<small></small><i>›</i></a></div><div class="homehead"><h2>题目索引</h2></div><div class="catalog"><a href="#source-index"><span class="num">01</span>基础课题目索引<small></small><i>›</i></a><a href="#oral-index"><span class="num">02</span>英语、综合与项目自测<small></small><i>›</i></a></div></div>
+</section><section class="routes" aria-labelledby="learn">
+<div class="homehead"><h2 id="learn">项目学习入口</h2><a href="#projects">选项目与写简历 →</a></div>
+<div class="track vision">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7Zm0 6 13 7 13-7M3 23l13 7 13-7"/></svg>
+<div><a class="course" href="https://www.bilibili.com/video/BV1c5yrBcEEX/" target="_blank" rel="noopener">深度学习 ↗</a><span>黑马程序员 · 视频</span></div>
+<div class="choices"><a href="#underwater">水下垃圾检测<span>CNN · 图像检测</span></a><a href="#birds">机场鸟类检测<span>小目标 · 进阶</span></a><a href="#soh">电池健康估计<span>LSTM · 时间序列</span></a></div>
+</div>
+<div class="track agent">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v4M13 4h6M7 8h18q3 0 3 3v11q0 3-3 3H12l-6 4v-4q-2 0-2-3V11q0-3 3-3M11 14v3m10-3v3m-8 3h6"/></svg>
+<div><a class="course" href="https://hello-agents.datawhale.cc/#/" target="_blank" rel="noopener">Hello-Agents ↗</a><span>Datawhale · 在线阅读</span></div>
+<div class="choices"><a href="#aster">Aster 电商售后 Agent<span>知识检索 · 工具调用 · 人工审批</span></a></div>
+</div>
+<div class="track backend">
+<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="11" ry="4.5"/><path d="M5 7v17c0 6 22 6 22 0V7M5 15.5c0 6 22 6 22 0"/></svg>
+<div><a class="course" href="#databases--q-07-11">后端基础 →</a><span>数据库 · 事务与并发</span></div>
+<div class="choices"><a href="#ticketflow">TicketFlow 票务后端<span>并发抢票 · 重试 · 库存回收</span></a></div>
+</div>
+</section><div class="homehead" id="subjects"><h2>专业课</h2><a href="#source-index">按科目查找 ↗</a></div><div class="catalog"><a href="#data-structures"><span class="num">01</span>数据结构<small>51 题</small><i>›</i></a><a href="#architecture-cpp"><span class="num">02</span>计算机组成与 C++<small>37 题</small><i>›</i></a><a href="#os"><span class="num">03</span>操作系统<small>41 题</small><i>›</i></a><a href="#networks"><span class="num">04</span>计算机网络<small>71 题</small><i>›</i></a><a href="#math"><span class="num">05</span>数学<small>58 题</small><i>›</i></a><a href="#discrete"><span class="num">06</span>离散数学<small>13 题</small><i>›</i></a><a href="#databases"><span class="num">07</span>数据库<small>24 题</small><i>›</i></a><a href="#deep-learning"><span class="num">08</span>机器学习与深度学习<small>73 题</small><i>›</i></a></div><div class="homehead"><h2>英语与综合</h2><a href="#oral-index">口述自测 ↗</a></div><div class="catalog"><a href="#english"><span class="num">01</span>英语口语<small>29 题</small><i>›</i></a><a href="#open-questions"><span class="num">02</span>综合面试<small>31 题</small><i>›</i></a></div><div class="homehead"><h2>项目面试题库</h2><a href="#projects--h2">简历准备 ↗</a></div><div class="catalog"><a href="#project-common"><span class="num">01</span>项目面试通用问题<small>22 题</small><i>›</i></a><a href="#project-soh"><span class="num">02</span>电池健康状态估计<small>11 题</small><i>›</i></a><a href="#project-underwater"><span class="num">03</span>水下垃圾检测<small>11 题</small><i>›</i></a><a href="#project-birds"><span class="num">04</span>机场鸟类检测<small>10 题</small><i>›</i></a><a href="#project-aster"><span class="num">05</span>Aster 售后 Agent<small>11 题</small><i>›</i></a><a href="#project-ticketflow"><span class="num">06</span>TicketFlow 票务后端<small>11 题</small><i>›</i></a></div><div class="homehead"><h2>机试备考</h2></div><div class="catalog"><a href="#coding"><span class="num">01</span>机试备考<small></small><i>›</i></a></div><div class="homehead"><h2>题目索引</h2></div><div class="catalog"><a href="#source-index"><span class="num">01</span>基础课题目索引<small></small><i>›</i></a><a href="#oral-index"><span class="num">02</span>英语、综合与项目自测<small></small><i>›</i></a></div></div>
 <div class="read" hidden><article id="active"></article><aside></aside></div><footer>© shuijiushikun　·　<a href="https://github.com/shuijiushikun/CS-Postgrad-Guide">GitHub</a>　·　<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>　·　代码 MIT　·　<a href="#contribute">贡献说明</a></footer></main></div>
 <dialog><form><input aria-label="搜索" placeholder="输入题号或关键词" autocomplete="off"><button type="button">关闭</button></form><div id="hits"></div></dialog>
 <template id="library"><article id="english">
@@ -141,6 +186,7 @@
 <li>确认对方想问的内容　“Do you mean the training process or the evaluation?”</li>
 <li>给自己几秒思考　“May I take a moment to think about that?”</li>
 </ul>
+<p><a href="#english--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="math">
 <h1>数学</h1><p class="original"><a href="#source-index--subject-2">查看本科目索引 ↗</a></p>
@@ -912,6 +958,7 @@
 <p>因为现实数据有噪声和不确定性，概率可以描述模型对结果的置信程度，也能把分类、回归、生成模型和参数估计统一到统计推断框架里。</p>
 <p>分类模型输出的 softmax 可以看作类别概率。最大似然估计对应训练目标。贝叶斯方法可以融合先验。正则化也可以从先验角度解释。概率让模型不只是给一个答案，还能表达不确定性。</p>
 </details>
+<p><a href="#math--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="networks">
 <h1>计算机网络</h1><p class="original"><a href="#source-index--subject-3">查看本科目索引 ↗</a></p>
@@ -1486,6 +1533,7 @@
 <summary>查看参考回答</summary>
 <p>评测先明确要保护的资产和业务，结合威胁发生的可能性与影响评估风险。再看现有防护能否预防、发现和处置事件，以及业务能否恢复。可以结合配置核查、日志分析和应急演练记录说明结论。</p>
 </details>
+<p><a href="#networks--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="os">
 <h1>操作系统</h1><p class="original"><a href="#source-index--subject-4">查看本科目索引 ↗</a></p>
@@ -1918,6 +1966,7 @@
 <p>上下文切换是 CPU 从一个进程或线程切换到另一个时，保存当前运行现场并恢复另一个运行现场的过程。</p>
 <p>上下文包括程序计数器、寄存器、栈指针、进程状态等。切换带来开销，因为这段时间 CPU 不执行用户程序，还可能影响缓存和 TLB 命中。</p>
 </details>
+<p><a href="#os--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="data-structures">
 <h1>数据结构</h1><p class="original"><a href="#source-index--subject-5">查看本科目索引 ↗</a></p>
@@ -2625,6 +2674,7 @@
 <p>堆通常是完全二叉树，满足父节点不小于或不大于孩子节点，常用于优先队列和堆排序。</p>
 <p>大根堆堆顶是最大值，小根堆堆顶是最小值。堆只保证父子之间的局部大小关系，不保证左子树整体小于右子树。二叉搜索树则保证左小右大，支持中序有序遍历。</p>
 </details>
+<p><a href="#data-structures--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="architecture-cpp">
 <h1>计算机组成原理与 C++</h1><p class="original"><a href="#source-index--subject-6">查看本科目索引 ↗</a></p>
@@ -3362,6 +3412,7 @@
 <li>static 在不同语境有不同作用，不能统一解释成“放在静态区”。</li>
 </ul>
 </details>
+<p><a href="#architecture-cpp--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="databases">
 <h1>数据库</h1><p class="original"><a href="#source-index--subject-7">查看本科目索引 ↗</a></p>
@@ -3610,6 +3661,7 @@
 <li>覆盖查询仍可能因事务可见性检查而访问聚簇索引。</li>
 </ul>
 </details>
+<p><a href="#databases--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="deep-learning">
 <h1>机器学习与深度学习</h1><p class="original"><a href="#source-index--subject-8">查看本科目索引 ↗</a></p>
@@ -4508,6 +4560,7 @@
 <h3 id="deep-learning--q-08-71"><small>08-71</small> 你熟悉哪些机器学习和深度学习算法？</h3>
 <h3 id="deep-learning--q-08-72"><small>08-72</small> 为什么你的两个项目都能体现机器学习能力？</h3>
 <h3 id="deep-learning--q-08-73"><small>08-73</small> 项目里为什么没有选用更复杂的大模型？</h3>
+<p><a href="#deep-learning--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="discrete">
 <h1>离散数学</h1><p class="original"><a href="#source-index--subject-9">查看本科目索引 ↗</a></p>
@@ -4688,6 +4741,7 @@
 <p class="follow"><strong>追问</strong>　零特征值的重数表示什么？</p>
 <p>Lx=0 时每条边两端的取值都必须相等。反过来，只要 x 在每个连通分量内为常数，就有 Lx=0。每个分量可独立选一个常数，因此零特征值的重数等于连通分量数。</p>
 </details>
+<p><a href="#discrete--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="open-questions">
 <h1>综合面试</h1><p><a href="#oral-index">英语、综合与项目自测 ↗</a></p>
@@ -4779,6 +4833,7 @@
 <p>交代观察来自哪些样本、用什么基线、采用什么评估方式。只做过一次运行时，可以描述这一次的数值变化。对未见人群、设备或场景的泛化，以及改动是否稳定有效，需要额外实验。明确列出还没验证的条件。</p>
 </details>
 <p class="follow"><strong>追问</strong>　只在一次运行中观察到的提升应该怎样表述？</p>
+<p><a href="#open-questions--part-1">回到顶部</a> · <a href="#home">返回指南</a></p>
 </article>
 <article id="project-common">
 <h1>项目面试通用问题</h1>
@@ -4847,7 +4902,7 @@
 <li>研究过程中最难解决的问题是什么？你试过哪些办法？</li>
 <li>最后有什么成果？关于短片段能不能用，你们得出了什么结论？如果继续做，还想验证什么？</li>
 </ol>
-<p><a href="#project-common">通用问题与追问</a> · <a href="#oral-index--set-6">电池 SOH 25 问</a></p>
+<p><a href="#soh--h0">业务流程图</a> · <a href="#soh--practice">场景练习</a> · <a href="#project-common">通用问题与追问</a> · <a href="#oral-index--set-6">电池 SOH 25 问</a></p>
 <h2 id="project-soh--part-1">原理与方法</h2>
 <h3 id="project-soh--q-11-01"><small>11-01</small> 怎样用容量定义电池健康状态？</h3>
 <details>
@@ -4947,6 +5002,7 @@
 <p><strong>如果只准备一分钟</strong>　先说为什么想缩短观测时间，再说从片段里提取了什么，最后说用什么对照判断这些信息够不够。模型结构、损失函数和参数留给后续追问。</p>
 <h2 id="project-soh--h1">延伸阅读</h2>
 <p><a href="#deep-learning--q-08-20">LSTM 门控与梯度消失</a> · <a href="#deep-learning--q-08-56">回归指标怎么选</a> · <a href="https://www.jmlr.org/papers/v13/gretton12a.html" target="_blank" rel="noopener">MMD 原论文</a></p>
+<p><a href="#project-soh--opening">回到开场问题</a> · <a href="#soh">返回项目介绍</a> · <a href="#projects">项目目录</a></p>
 </article>
 <article id="project-underwater">
 <h1>水下垃圾检测面试题</h1>
@@ -4958,7 +5014,7 @@
 <li>做这个项目时最棘手的是什么？能结合一张识别错的图，说说你是怎么发现问题、尝试改进的吗？</li>
 <li>最后哪些垃圾比较容易识别，哪些还经常漏掉？如果继续做，你想先改进哪一类？</li>
 </ol>
-<p><a href="#project-common">通用问题与追问</a></p>
+<p><a href="#underwater--h0">业务流程图</a> · <a href="#underwater--practice">场景练习</a> · <a href="#project-common">通用问题与追问</a></p>
 <h2 id="project-underwater--part-1">原理与方法</h2>
 <h3 id="project-underwater--q-12-01"><small>12-01</small> 怎样把 COCO 检测框转换成 YOLO 检测框？</h3>
 <details>
@@ -5024,6 +5080,7 @@
 <p><strong>手边留什么</strong>　准备同一张图的原标注、转换后标注和模型预测。把三张图并排放，面试时就能分清数据转换出了错、模型没有找到目标，还是找到了却分错类。</p>
 <h2 id="project-underwater--h1">延伸阅读</h2>
 <p><a href="https://docs.ultralytics.com/datasets/detect/" target="_blank" rel="noopener">YOLO 标注格式</a> · <a href="https://arxiv.org/abs/1708.02002" target="_blank" rel="noopener">Focal Loss 原论文</a></p>
+<p><a href="#project-underwater--opening">回到开场问题</a> · <a href="#underwater">返回项目介绍</a> · <a href="#projects">项目目录</a></p>
 </article>
 <article id="project-birds">
 <h1>机场鸟类小目标检测面试题</h1>
@@ -5035,7 +5092,7 @@
 <li>项目里遇到的最大困难是什么？你们做过哪些改进？哪一项最有帮助？</li>
 <li>现在项目进展到哪一步？哪些效果已经验证过了？有没有在机场实际部署？</li>
 </ol>
-<p><a href="#project-common">通用问题与追问</a> · <a href="#oral-index--set-5">鸟类检测 27 问</a></p>
+<p><a href="#birds--h0">业务流程图</a> · <a href="#birds--practice">场景练习</a> · <a href="#project-common">通用问题与追问</a> · <a href="#oral-index--set-5">鸟类检测 27 问</a></p>
 <h2 id="project-birds--part-1">原理与方法</h2>
 <h3 id="project-birds--q-13-01"><small>13-01</small> 为什么远处的鸟在原图中能看到，模型却可能漏掉？</h3>
 <details>
@@ -5105,6 +5162,7 @@
 <p><strong>手边留什么</strong>　画一张简图就够了。假设原图宽 2560 像素，一只鸟宽 16 像素。等比例把整图宽度缩到 640，鸟只剩约 4 像素。缩到 1280 则约有 8 像素。这个例子能说明为什么考虑提高分辨率，实际收益仍要看对照。无需展示现场影像。</p>
 <h2 id="project-birds--h1">延伸阅读</h2>
 <p><a href="https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py" target="_blank" rel="noopener">COCO 检测评估实现</a></p>
+<p><a href="#project-birds--opening">回到开场问题</a> · <a href="#birds">返回项目介绍</a> · <a href="#projects">项目目录</a></p>
 </article>
 <article id="project-aster">
 <h1>Aster 电商售后 Agent 面试题</h1>
@@ -5116,7 +5174,7 @@
 <li>做这个助手时，最难处理的一次对话是什么？你怎么发现问题、修改并确认它解决了？</li>
 <li>目前能演示哪些售后流程？哪些环节还需要人工参与，哪些只做了模拟？</li>
 </ol>
-<p><a href="#project-common">通用问题与追问</a></p>
+<p><a href="#aster--h0">业务流程图</a> · <a href="#aster--practice">场景练习</a> · <a href="#project-common">通用问题与追问</a></p>
 <h2 id="project-aster--part-1">原理与方法</h2>
 <h3 id="project-aster--q-14-01"><small>14-01</small> “这件衣服能退吗”和“帮我退掉”应触发相同的操作吗？</h3>
 <details>
@@ -5179,10 +5237,11 @@
 <p><strong>留给自己</strong>　你亲自复现过哪次中断？恢复是自动触发、手动重试，还是仍在设计中？哪一条日志或业务记录能证明这一点？</p>
 <p>相关基础　<a href="#deep-learning--q-08-50">RAG 与微调</a> · <a href="#databases--q-07-11">数据库事务</a>。项目中的退款使用模拟账本，换货以生成受理记录为完成标志。</p>
 <h2 id="project-aster--h0">口述准备</h2>
-<p><strong>一分钟准备</strong>　把上面三句话写在纸上。每说完一句，就指出此时允许查询什么、有没有待确认单、模拟账本能不能发生变化。讲到换货时，再说明为什么需要暂停等审批。沿着一笔售后请求讲，模型、工具和业务服务各自的作用就清楚了。</p>
+<p><strong>一分钟准备</strong>　写下“能退吗”“帮我退掉”“算了”三句话。每说完一句，就指出此时允许查询什么、有没有待确认单、模拟账本能不能发生变化。讲到换货时，再说明为什么需要暂停等审批。沿着一笔售后请求讲，模型、工具和业务服务各自的作用就清楚了。</p>
 <p><strong>手边留什么</strong>　准备一条脱敏对话和对应的业务状态记录。把“助手回复了什么”和“系统实际写入了什么”分两列。选一个用户中途反悔的例子，比只展示一次成功办理更能说明确认机制的作用。</p>
 <h2 id="project-aster--h1">延伸阅读</h2>
 <p><a href="https://github.com/shuijiushikun/Aster" target="_blank" rel="noopener">Aster 仓库</a> · <a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">LangGraph 中断与恢复</a></p>
+<p><a href="#project-aster--opening">回到开场问题</a> · <a href="#aster">返回项目介绍</a> · <a href="#projects">项目目录</a></p>
 </article>
 <article id="project-ticketflow">
 <h1>TicketFlow 高并发票务后端面试题</h1>
@@ -5194,7 +5253,7 @@
 <li>做这个项目时遇到过什么棘手的问题？你怎么复现它，又怎么确认解决了？</li>
 <li>现在系统做到了什么程度？你实际验证过哪些场景？如果继续做，最想改进哪里？</li>
 </ol>
-<p><a href="#project-common">通用问题与追问</a></p>
+<p><a href="#ticketflow--h0">业务流程图</a> · <a href="#ticketflow--practice">场景练习</a> · <a href="#project-common">通用问题与追问</a></p>
 <h2 id="project-ticketflow--part-1">原理与方法</h2>
 <h3 id="project-ticketflow--q-15-01"><small>15-01</small> 两个人同时抢最后一张票，怎样避免超卖？</h3>
 <details>
@@ -5261,6 +5320,7 @@
 <p><strong>手边留什么</strong>　准备一张很小的表，只写用户、请求编号、申请状态、票据状态和剩余库存。模拟一次响应丢失，再加一行重试记录。看着这张表，能直接解释为什么请求出现两次，库存却只能变化一次。</p>
 <h2 id="project-ticketflow--h1">延伸阅读</h2>
 <p><a href="https://github.com/shuijiushikun/TicketFlow" target="_blank" rel="noopener">TicketFlow 仓库</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener">事务 Outbox</a></p>
+<p><a href="#project-ticketflow--opening">回到开场问题</a> · <a href="#ticketflow">返回项目介绍</a> · <a href="#projects">项目目录</a></p>
 </article>
 <article id="source-index">
 <h1>基础课题目索引</h1>
@@ -8255,113 +8315,403 @@
 <li>大学生创新项目的选题是怎样确定的？</li>
 </ol>
 </article>
-<article id="soh">
-<h1>锂电池健康状态估计</h1>
-<p>这项研究关注电池在长期使用中的容量衰减。完整放电可以提供容量测量值，但日常使用中，设备往往只经历一段充放电过程。项目从完整循环记录出发，逐步研究在观测时间更短、换用另一块电池的情况下，模型还能在多大程度上反映电池的健康状态。</p>
-<h2 id="soh--h0">从学习深度学习到做实验</h2>
-<p>最早的材料是跟着黑马程序员学习 PyTorch 时留下的笔记。后来开始自学 LSTM，把原本独立的回归样本换成按时间排列的电池记录。先用模拟序列熟悉时序预测，再处理 NASA 电池老化数据。到了真实数据阶段，筛选放电循环、处理不同电池的容量差异和确定预测时刻，逐渐成了研究里很重要的一部分。</p>
-<p>最初的模型使用历史完整放电记录，预测下一次容量的变化。后来的研究减少了对完整记录的依赖，从放电片段提取持续时间、电流积分容量和温度等特征，用连续几次观测估计下一个有效循环的健康状态。随着可用信息改变，预测目标和比较方法也随之调整。</p>
-<h2 id="soh--h1">实验思路</h2>
-<p>实验围绕三个方向展开。先比较不同长度的放电片段，了解缩短观测时间带来的影响。再把长期衰减趋势加入训练目标，考察模型能否兼顾整体变化和局部波动。最后把模型用到另一块电池上，比较直接迁移与利用目标电池无标签数据进行适应的差别。</p>
-<p>这几组实验对应不同的使用条件。整理结果时，适合把观测范围、可用数据和评估电池放在同一张表里，分别说明各组结果能支持的结论。</p>
-<h2 id="soh--h2">备考经验</h2>
-<p>这个项目最值得保留的是研究思路的变化。介绍时可以从完整放电测量的局限讲起，接着交代早期方案能解决的任务，以及后来为什么收窄观测范围。把三个阶段放在同一条时间线上，能更自然地讲清自学经历、方法选择和研究工作之间的联系。</p>
-<p><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/tree/main/research/battery-soh">精选源码与中文笔记</a> 包含 PyTorch 基础、LSTM 预测、真实电池数据处理和论文实验的精简实现。</p>
-<hr />
-<p><a href="#project-soh">配套面试题</a> · <a href="#projects">其他项目与备考经验</a></p>
-</article>
 <article id="underwater">
 <h1>水下垃圾检测</h1>
-<p>水下垃圾检测面向水下影像中的废弃物识别与定位。光照、浑浊程度和遮挡会改变物体外观，衣物、瓶子、绳索等目标的形状和大小差异也很大。这个项目使用 TrashCan 数据集和 YOLO26，围绕数据整理、检测模型训练和实验分析展开。</p>
-<h2 id="underwater--h0">数据与模型</h2>
-<p>原始数据包含多种水下物体。项目按照检测任务筛选垃圾类别，整理类别编号，把原始标注转换为训练使用的格式。数据准备还涉及空标注、类别分布和目标尺度的检查。这些工作决定了模型能从训练集中看到哪些场景，也影响后续结果的解释。</p>
-<p>模型实验以基础检测模型为起点，考察分类损失权重、图像增强等设置。分析时同时关注整体表现和各类目标的差别，再结合预测图检查漏检、误检和定位偏差。这样能把训练配置的变化和具体画面中的表现联系起来。</p>
-<h2 id="underwater--h1">实验整理</h2>
-<p>同一轮训练可以留下模型权重、验证曲线和预测样例。复盘时把它们按实验目的放在一起，比按文件时间逐个回忆更清楚。尤其要留意起始权重、训练时长和数据划分。几个条件同时变化时，适合把结果作为探索记录，给后续的单独对照提供方向。</p>
-<h2 id="underwater--h2">备考经验</h2>
-<p>这个项目适合展示从整理原始数据到分析模型表现的完整经历。简历篇幅有限时，可以突出自己投入最多的一段工作。答辩材料里再放一张数据分布图、一份实验对照和少量有代表性的预测图，分别说明任务难度、方法取舍和仍然存在的局限。</p>
-<hr />
-<p><a href="#project-underwater">配套面试题</a> · <a href="#projects">其他项目与备考经验</a></p>
+<p><strong>适合学过 CNN 的同学。</strong> 水下照片里可能同时有瓶子、绳索和礁石。检测器要把垃圾框出来、分清类别，还要尽量少把背景当成垃圾。</p>
+<h2 id="underwater--h0">从水下照片到检测结果</h2>
+<figure class="flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" width="560" height="256" role="img" aria-label="TrashCan 图像按类别整理标注，分开训练和验证。用 YOLO26 学习位置与类别，再将预测框和验证集标注逐一匹配。">
+<rect width="560" height="256" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M3 12c3-5 6 5 9 0s6 5 9 0"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">筛选垃圾类别，按图像划分数据</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">训练集</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">用图像和标注训练 YOLO26</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">验证集</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">留出图像和人工标注</text>
+<path d="M146 168v7q0 8 8 8h252q8 0 8-8v-7M280 183v12" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M274 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="45" y="200" width="470" height="42" rx="12" fill="#e1f6ef" stroke="#aad6c9" stroke-width="1.4"/>
+<text x="280" y="228" fill="#096052" font-size="20" font-weight="650">在验证图上预测，与标注匹配后统计漏检和误检</text>
+</g></svg></figure>
+<h2 id="underwater--h1">关键原理</h2>
+<p><strong>定位与分类。</strong> 从 TrashCan 的标注中筛选垃圾类别，统一类别编号。把框转换成 YOLO 格式后画回图片，先确认位置正确。模型会给出<a href="#deep-learning--q-08-58">位置、类别和置信度</a>。</p>
+<p><strong>漏检与误检。</strong> 先检查原图有没有标对，再看预测框能否和标注匹配。降低阈值可能找回细绳，也可能把背景留下来。比较方案时要固定图片和匹配规则，同时看<a href="#deep-learning--q-08-34">精确率与召回率</a>。</p>
+<p><strong>训练和推理。</strong> 改分类损失权重或<a href="#project-underwater--q-12-06">调整图像增强</a>需要重新训练。下面只改变推理时的筛选阈值，同一批预测框就能完成对照。</p>
+<h2 id="underwater--practice">同一张图，阈值变了会怎样？</h2>
+<p>模拟图中有瓶子和绳索两件垃圾。瓶子和绳索的正确框得分为 0.92、0.45，礁石被误判为垃圾，得分 0.60。保留得分大于或等于阈值的框。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阈值</th>
+<th>保留的框</th>
+<th>对照标注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.70</td>
+<td>瓶子</td>
+<td>漏掉绳索，零误检</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>瓶子、礁石</td>
+<td>漏掉绳索，误检 1 个</td>
+</tr>
+<tr>
+<td>0.40</td>
+<td>瓶子、礁石、绳索</td>
+<td>找全两件垃圾，误检 1 个</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="underwater--h2">做完练习，怎么写进简历？</h2>
+<p><strong>动手练习</strong>　为三种阈值各算一次精确率和召回率，再把礁石得分改为 0.35。此时能否只靠调阈值找全垃圾且没有误检？</p>
+<p class="resume"><strong>完成后的简历示例</strong>　用模拟检测框制作阈值对照表，计算精确率和召回率，分析背景误检与细小目标漏检的取舍。</p>
+<p><a href="#project-underwater--opening">项目开场问题</a> · <a href="#project-underwater--q-12-03">细绳为什么容易漏检</a> · <a href="#projects">换个项目</a></p>
 </article>
 <article id="birds">
 <h1>机场鸟类小目标检测</h1>
-<p>项目面向机场视频监控场景，研究如何从较大范围的画面中发现远距离鸟类目标。实际视频里，鸟的外观会随距离、光照和拍摄角度变化，背景也会随云台转动而改变。项目覆盖多来源图像整理、轻量检测模型训练和小目标检测效果分析。</p>
-<h2 id="birds--h0">从图像资料到监控场景</h2>
-<p>数据工作涉及网络图像的筛选、视频抽帧、鸟类目标标注和标签复核。网络图片可以补充姿态与外观，监控画面则更能反映远距离拍摄、复杂背景和连续运动的特点。不同来源各有用途，整理时需要保留来源和拍摄序列的区别。</p>
-<p>模型以轻量版 YOLO26 为起点。实验从图像输入、特征提取和多尺度检测几个环节考虑小目标信息的保留，同时关注计算开销。提高输入分辨率、调整增强策略、引入浅层检测分支都服务于这个目标。</p>
-<h2 id="birds--h1">研究范围</h2>
-<p>单帧检测、连续视频分析和实际告警对应不同的评估范围。图像实验能反映目标识别和定位情况，连续视频还涉及时间上的稳定性、重复提醒和响应延迟。介绍项目成果时，应把已经完成的离线实验和将来需要现场验证的环节分别交代清楚。</p>
-<h2 id="birds--h2">备考经验</h2>
-<p>适合用一张简化的流程图串起数据来源、模型改动和评估方式，再标出自己参与的部分。现场画面不方便展示时，用示意图说明目标在整幅图中的相对大小，也能讲清场景给模型带来的限制。与水下检测一起写进简历时，可以突出这个项目在视频数据、目标尺度和应用环境上的特点。</p>
-<p>本页仅分享备考资料，不收录现场影像、内部记录或项目源码。</p>
-<hr />
-<p><a href="#project-birds">配套面试题</a> · <a href="#projects">其他项目与备考经验</a></p>
+<p><strong>适合了解目标检测、想进一步研究小目标的同学。</strong> 监控画面覆盖范围广，远处的鸟可能只占十几个像素。项目关注缩放和特征提取各会损失多少细节。</p>
+<h2 id="birds--h0">从视频抽帧到离线评估</h2>
+<figure class="flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" width="560" height="256" role="img" aria-label="按视频来源分组抽帧，以轻量 YOLO26 为起点，分别对比输入分辨率和 P2 检测头，评估小目标漏检、误检和推理耗时。">
+<rect width="560" height="256" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM6 8v7m12-7v7m-8-6 4 2.5-4 2.5Z"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">按视频分组，抽帧标注远处的鸟</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">调整输入尺寸</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">保留更多原图细节</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">增加 P2 检测头</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">利用更细的空间特征</text>
+<path d="M146 168v7q0 8 8 8h252q8 0 8-8v-7M280 183v12" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M274 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="45" y="200" width="470" height="42" rx="12" fill="#e1f6ef" stroke="#aad6c9" stroke-width="1.4"/>
+<text x="280" y="228" fill="#096052" font-size="20" font-weight="650">与同一基线比较漏检、误检和单帧耗时</text>
+</g></svg></figure>
+<h2 id="birds--h1">关键原理</h2>
+<p><strong>数据划分。</strong> 网络图片能补充外观，视频帧能体现实际背景。先按视频或拍摄序列分组，再抽帧标注，避免训练和测试两边出现近乎相同的画面。</p>
+<p><strong>两个改动解决不同问题。</strong> 以轻量版 YOLO26 为基线，提高输入分辨率可以保留更多原图细节。增加 P2 检测头让<a href="#deep-learning--q-08-67">空间分辨率更高的浅层特征</a>参与检测。比较时每次只改一项。单帧检出效果还不能说明视频告警是否及时。</p>
+<h2 id="birds--practice">画面缩小后，鸟还剩多大？</h2>
+<p>假设原图宽 2560 像素，鸟框宽 16 像素。按宽度等比缩放，不裁剪。以下只估算目标尺寸。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>输入宽度</th>
+<th>目标宽度</th>
+<th>可解释的现象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>640 像素</td>
+<td>约 4 像素</td>
+<td>少量像素变化就可能掩盖轮廓</td>
+</tr>
+<tr>
+<td>1280 像素</td>
+<td>约 8 像素</td>
+<td>宽度翻倍，后续仍会下采样</td>
+</tr>
+<tr>
+<td>1920 像素</td>
+<td>约 12 像素</td>
+<td>保留更多细节，速度需要实测</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="birds--h2">做完练习，怎么写进简历？</h2>
+<p><strong>动手练习</strong>　用 640、1280 两种输入宽度和有无 P2 组成四组对照。列出每组要记录的漏检、误检与延迟，标注哪些组之间只改变一个因素。</p>
+<p class="resume"><strong>完成后的简历示例</strong>　估算不同输入尺寸下的鸟类目标像素宽度，设计分辨率与 P2 检测头的四组对照方案，明确精度和延迟的评估条件。</p>
+<p><a href="#project-birds--opening">项目开场问题</a> · <a href="#project-birds--q-13-05">检测与告警的区别</a> · <a href="#projects">换个项目</a></p>
+</article>
+<article id="soh">
+<h1>锂电池健康状态估计</h1>
+<p><strong>适合学过 RNN、正在熟悉 LSTM 的同学。</strong> 日常使用中很难每次都把电池放到截止电压。如果只能观察几段放电过程，能否估计下一次循环的健康状态？</p>
+<h2 id="soh--h0">预测时能看见哪些数据？</h2>
+<figure class="flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" width="560" height="256" role="img" aria-label="历史放电片段提取特征后按时间顺序输入 LSTM。预测下一有效循环的 SOH，待完整放电测得容量后计算实际 SOH，再对照两者。">
+<rect width="560" height="256" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="5" width="19" height="14" rx="3"/><path d="M23 10v4M6 9v6M10 9v6M14 9v6"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">按时间排列同一块电池的循环</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">预测前 · 历史片段</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">提取时长、片段容量和温度</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">预测后 · 下一次循环</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">测得完整容量，计算 SOH</text>
+<path d="M146 168v7q0 8 8 8h252q8 0 8-8v-7M280 183v12" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M274 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="45" y="200" width="470" height="42" rx="12" fill="#e1f6ef" stroke="#aad6c9" stroke-width="1.4"/>
+<text x="280" y="228" fill="#096052" font-size="20" font-weight="650">用 LSTM 的预测值与实测 SOH 计算误差</text>
+</g></svg></figure>
+<h2 id="soh--h1">关键原理</h2>
+<p><strong>从容量到健康状态。</strong> 容量型 SOH 等于实测可用容量除以参考容量。假设参考容量为 2.0 Ah，同等条件下测得 1.6 Ah，对应的 SOH 为 80%。</p>
+<p><strong>从片段到预测。</strong> 从 NASA 电池放电记录截取片段，提取时长、电流积分得到的片段容量和最高温度。<a href="#deep-learning--q-08-20">LSTM</a>按时间更新记忆，用历史变化估计下一个有效循环的 SOH。完整放电得到的目标容量只用于生成标签与评价。</p>
+<p><strong>实验怎么展开？</strong> 先比较短片段与完整曲线，再把<a href="#project-soh--q-11-05">长期衰减趋势</a>纳入训练目标。换一块电池时，比较直接预测和用无标签片段做分布对齐的效果。</p>
+<h2 id="soh--practice">同一条时间线，什么能当输入？</h2>
+<p>用连续三个历史片段预测第 4 次循环。假设模型在第 3 次结束时给出预测。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>可用信息</th>
+<th>能否使用</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 至 3 次片段</td>
+<td>可以作为输入</td>
+<td>预测时已经采集到</td>
+</tr>
+<tr>
+<td>第 4 次片段</td>
+<td>不能作为输入</td>
+<td>预测时尚未发生</td>
+</tr>
+<tr>
+<td>第 4 次完整容量</td>
+<td>事后计算标签</td>
+<td>提前输入会泄漏答案</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="soh--h2">做完练习，怎么写进简历？</h2>
+<p><strong>动手练习</strong>　画出六次循环，用三次观测预测下一次，列出三组输入与标签。再以第 5 次为最后一个训练目标，标出测试目标及其可用历史。</p>
+<p class="resume"><strong>完成后的简历示例</strong>　设计电池 SOH 时序样本，绘制滑动窗口与目标循环对照图，按预测时刻排查未来信息泄漏。</p>
+<p><a href="#project-soh--opening">项目开场问题</a> · <a href="#project-soh--q-11-03">如何避免数据泄漏</a> · <a href="#project-soh--q-11-06">跨电池迁移</a> · <a href="#projects">换个项目</a></p>
 </article>
 <article id="aster">
 <h1>Aster 电商售后 Agent</h1>
-<p>Aster 把商品咨询、订单查询、退款申请和换货办理放在同一个对话界面里。用户可以在咨询过程中转入业务办理，查看资料来源和处理进度。管理员则通过工作台查看工单、补充意见并继续处理需要人工审核的事项。</p>
-<h2 id="aster--h0">对话与业务协作</h2>
-<p>用户用自然语言描述需求，系统结合最近的对话判断意图，选择可以使用的查询或办理工具。商品咨询会结合商品型号从知识库中检索资料，订单和售后状态则从业务服务获取。多轮对话中的摘要帮助保留讨论进度，具体订单、金额和审批结果以业务记录为准。</p>
-<p>项目用 LangGraph 组织多轮工具调用和人工审批，通过 MCP 连接订单、知识库和售后服务。模型负责理解表达、选择工具和组织回复。身份核验、操作资格、用户确认以及最终写入由程序控制。对于需要等待人工审核的流程，系统保存处理进度，后续可以接着办理。</p>
-<h2 id="aster--h1">项目范围与体验</h2>
-<p>从用户角度看，一次售后服务既要能查到可靠的资料，也要能看到办理进度。项目用客户与管理两个工作台呈现这段过程。退款写入模拟账本，换货以生成受理记录为完成标志。真实资金结算和后续物流不在这部分演示的范围内。</p>
-<h2 id="aster--h2">备考经验</h2>
-<p>准备 Agent 项目时，可以先从用户能完成的事情讲起，再介绍各个模块的职责。知识问答侧重资料能否支持结论，业务办理侧重操作是否符合用户意愿，等待审批的流程还要考虑状态保存与恢复。按这三类目标整理材料，能把模型能力、业务规则和工程实现讲得更清楚。</p>
-<p><a href="https://github.com/shuijiushikun/Aster" target="_blank" rel="noopener">Aster 项目仓库与界面展示</a></p>
-<hr />
-<p><a href="#project-aster">配套面试题</a> · <a href="#projects">其他项目与备考经验</a></p>
+<p><strong>适合学过 <a href="https://hello-agents.datawhale.cc/#/" target="_blank" rel="noopener">Hello-Agents</a> 的同学。</strong> 顾客先问能不能退，接着要求办理，最后又改了主意。助手需要听懂每句话，还要保证只有用户确认过的申请才会执行。</p>
+<h2 id="aster--h0">从售后咨询到办理退款</h2>
+<figure class="flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" width="560" height="286" role="img" aria-label="识别顾客意图后区分查询与办理。咨询只读取政策和订单，办理需要生成待确认单，用户确认后由业务服务复核，满足条件才记入模拟账本。">
+<rect width="560" height="286" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12q4 0 4 4v7q0 4-4 4H9l-6 4 1-5q-2-1-2-4V7q0-4 4-4Zm1 6h10M7 13h6"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">顾客发来消息，识别售后意图</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">咨询 · 能退吗？</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">查政策与订单，说明资格</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">办理 · 帮我退掉</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">核对商品和金额，等待确认</text>
+<path d="M146 168v25" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 191h12l-6 9Z" fill="#708bb9"/>
+<path d="M414 168v25" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M408 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="200" width="246" height="72" rx="12" fill="#e4f7f1" stroke="#a4cbc8" stroke-width="1.4"/>
+<text x="146" y="229" fill="#07675b" font-size="21" font-weight="650">仅回复查询结果</text>
+<text x="146" y="255" fill="#394e6f" font-size="18" font-weight="400">不改动模拟账本</text>
+<rect x="291" y="200" width="246" height="72" rx="12" fill="#fff3df" stroke="#e6be90" stroke-width="1.4"/>
+<text x="414" y="229" fill="#945009" font-size="21" font-weight="650">用户确认且复核通过</text>
+<text x="414" y="255" fill="#394e6f" font-size="18" font-weight="400">执行退款，记录模拟账目</text>
+</g></svg></figure>
+<h2 id="aster--h1">关键原理</h2>
+<p><strong>回答从哪里来？</strong> 政策和商品手册通过<a href="#deep-learning--q-08-50">检索增强生成（RAG）</a>查找依据。订单状态和金额由业务服务查询。模型理解意图、选择工具，MCP 连接工具与服务。</p>
+<p><strong>谁能改订单？</strong> LangGraph 组织步骤，遇到人工审批可以暂停并恢复。业务服务核验身份、归属、申请内容和订单状态。退款写入模拟账本，换货以生成受理记录为止。</p>
+<h2 id="aster--practice">顾客改口后，还能退款吗？</h2>
+<p>下面是一组模拟对话的预期结果。前两句依次发生，到了待确认状态，顾客可以取消，也可以在确认页提交。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>用户操作</th>
+<th>系统处理</th>
+<th>模拟账本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“能退吗？”</td>
+<td>查政策与订单，说明资格</td>
+<td>不变</td>
+</tr>
+<tr>
+<td>“帮我退掉”</td>
+<td>核对商品和金额，生成待确认单</td>
+<td>不变</td>
+</tr>
+<tr>
+<td>“算了”</td>
+<td>撤销待确认申请</td>
+<td>不变</td>
+</tr>
+<tr>
+<td>点击确认</td>
+<td>复核资格，符合条件才执行</td>
+<td>成功后记一笔</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aster--h2">做完练习，怎么写进简历？</h2>
+<p><strong>动手练习</strong>　画出确认和取消两条路径，再加一个“确认前订单状态变化”的用例。逐步写下允许调用的工具、申请状态和预期账本变化。</p>
+<p class="resume"><strong>完成后的简历示例</strong>　设计售后 Agent 的多轮对话用例，覆盖确认、撤销与订单状态变化，标明工具调用条件和预期账本变化。</p>
+<p><a href="#project-aster--opening">项目开场问题</a> · <a href="#project-aster--q-14-02">确认与权限</a> · <a href="#project-aster--q-14-06">审批恢复</a> · <a href="#projects">换个项目</a></p>
 </article>
 <article id="ticketflow">
 <h1>TicketFlow 高并发票务后端</h1>
-<p>TicketFlow 是一个面向活动预约和集中抢票的 Python 后端项目。它覆盖活动与票种管理、余票查询、普通预约、异步秒杀、模拟支付、取消和到期回收。项目的重点是在访问量短时间上升、客户端重复提交或后台任务中断时，保持库存和票据记录一致。</p>
-<h2 id="ticketflow--h0">从活动查询到票据管理</h2>
-<p>用户浏览活动时，系统通过缓存减少对数据库的重复查询。普通预约可以同步处理，集中抢票则先限制进入系统的请求量，保留申请记录，再交给独立的后台任务处理。用户可以根据申请编号查询最终结果。</p>
-<p>两条路径最终都需要确定库存占用和票据状态。PostgreSQL 保存预订、库存和申请记录，Redis 承担查询缓存、准入控制和任务队列等工作。预留的票会暂时占用库存，支付、取消和超时回收都会改变票据状态。</p>
-<h2 id="ticketflow--h1">可靠性与性能</h2>
-<p>项目把需要后续执行的任务和业务变更一起记录，便于失败后补发。客户端对同一次操作保留请求标识，后台还会定期检查遗漏的到期预订。监控和压测材料可以从接口响应、队列等待、最终完成情况和库存核对几个角度阅读。</p>
-<h2 id="ticketflow--h2">备考经验</h2>
-<p>工程项目的介绍很容易变成一串组件名称。准备时可以沿着一张票的生命周期画出状态变化，再补一张普通预约与异步抢票的流程对照。这样既能交代为什么引入缓存和队列，也能说明它们带来的额外工作。涉及性能时，交代测试环境和统计范围，区分本地模拟与实际线上流量。</p>
-<p><a href="https://github.com/shuijiushikun/TicketFlow" target="_blank" rel="noopener">TicketFlow 项目仓库与系统设计</a></p>
-<hr />
-<p><a href="#project-ticketflow">配套面试题</a> · <a href="#projects">其他项目与备考经验</a></p>
+<p><strong>适合熟悉 HTTP、数据库事务与并发控制的同学。</strong> 两个人同时抢最后一张票，其中一人没收到响应又点了一次。系统既要控制余票，也要识别重复请求。</p>
+<h2 id="ticketflow--h0">从提交申请到预订成功</h2>
+<figure class="flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 361" width="560" height="361" role="img" aria-label="普通预约同步处理，集中抢票先受理并排队，后台再处理。两种路径都检查库存并创建预订，模拟支付后出票，取消或到期后释放库存。">
+<rect width="560" height="361" rx="17" fill="#f5f8ff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect x="83" y="14" width="394" height="46" rx="12" fill="#224abb" stroke="#224abb" stroke-width="1.4"/>
+<g transform="translate(108 25)" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3M6 10h5m-5 4h3"/></g>
+<text x="297" y="44" fill="#fff" font-size="21" font-weight="650">用户选票，提交预订请求</text>
+<path d="M280 60v14M146 90v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 87h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 87h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="146" y="125" fill="#1c418f" font-size="21" font-weight="650">普通预约</text>
+<text x="146" y="151" fill="#394e6f" font-size="18" font-weight="400">直接处理，等待预订结果</text>
+<rect x="291" y="96" width="246" height="72" rx="12" fill="#ffffff" stroke="#c7d6f2" stroke-width="1.4"/>
+<text x="414" y="125" fill="#1c418f" font-size="21" font-weight="650">集中抢票</text>
+<text x="414" y="151" fill="#394e6f" font-size="18" font-weight="400">先受理，再由后台处理</text>
+<path d="M146 168v7q0 8 8 8h252q8 0 8-8v-7M280 183v12" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M274 191h12l-6 9Z" fill="#708bb9"/>
+<rect x="45" y="200" width="470" height="42" rx="12" fill="#e1f6ef" stroke="#aad6c9" stroke-width="1.4"/>
+<text x="280" y="228" fill="#096052" font-size="20" font-weight="650">有余票才扣减，预留和创建预订一起提交</text>
+<path d="M280 242v14M146 272v-8q0-8 8-8h252q8 0 8 8v8" fill="none" stroke="#708bb9" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M140 269h12l-6 9Z" fill="#708bb9"/>
+<path d="M408 269h12l-6 9Z" fill="#708bb9"/>
+<rect x="23" y="278" width="246" height="70" rx="12" fill="#e4f7f1" stroke="#a4cbc8" stroke-width="1.4"/>
+<text x="146" y="307" fill="#07675b" font-size="21" font-weight="650">模拟支付成功</text>
+<text x="146" y="333" fill="#394e6f" font-size="18" font-weight="400">预订转为已支付</text>
+<rect x="291" y="278" width="246" height="70" rx="12" fill="#fff3df" stroke="#e6be90" stroke-width="1.4"/>
+<text x="414" y="307" fill="#945009" font-size="21" font-weight="650">取消或超时失效</text>
+<text x="414" y="333" fill="#394e6f" font-size="18" font-weight="400">释放占用，恢复余票</text>
+</g></svg></figure>
+<h2 id="ticketflow--h1">关键原理</h2>
+<p><strong>受理与预留。</strong> 普通预约直接尝试预订，集中抢票先返回申请编号，用户再查结果。Redis 用于缓存、限流和排队。库存是否扣减成功，由 PostgreSQL 在<a href="#databases--q-07-11">事务</a>里判定，预订创建失败则一起回滚。</p>
+<p><strong>并发与重试。</strong> 不同用户抢同一张票时，数据库在一次更新中检查余量并扣减，只有成功扣减的一方能创建预订。同一用户重试时，系统用绑定用户与请求内容的幂等标识查回已有结果。</p>
+<h2 id="ticketflow--practice">最后一张票会被扣几次？</h2>
+<p>假设只剩一张，甲的预订先提交成功，但响应丢失。下表按时间顺序推演，尚未发生支付。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>业务结果</th>
+<th>可用余票</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲首次提交</td>
+<td>创建预订，暂时占票</td>
+<td>0 张</td>
+</tr>
+<tr>
+<td>甲原请求重试</td>
+<td>返回同一预订，不再占票</td>
+<td>0 张</td>
+</tr>
+<tr>
+<td>乙尝试预订</td>
+<td>当前无票，预订失败</td>
+<td>0 张</td>
+</tr>
+<tr>
+<td>甲预订超时</td>
+<td>释放占用，乙需重新申请</td>
+<td>1 张</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ticketflow--h2">做完练习，怎么写进简历？</h2>
+<p><strong>动手练习</strong>　画出待支付、已支付和已过期三种状态，分别推演支付先到和超时先到。标出哪一步可以回补库存，检查同一张票能否回补两次。</p>
+<p class="resume"><strong>完成后的简历示例</strong>　绘制票务预订状态图，推演重复提交与支付超时两类场景，梳理防止重复扣减和重复释放的条件。</p>
+<p><a href="#project-ticketflow--opening">项目开场问题</a> · <a href="#project-ticketflow--q-15-02">幂等与并发</a> · <a href="#project-ticketflow--q-15-05">支付与超时</a> · <a href="#projects">换个项目</a></p>
 </article>
 <article id="projects">
-<h1>项目经历与备考经验</h1>
-<p>这里整理了三段科研项目经历和两个工程项目。前面几篇记录从学习深度学习到处理真实数据、设计实验的过程，后两篇介绍从业务需求出发搭建系统的思路。项目介绍、备考经验和面试题可以分开阅读。</p>
-<p><a href="#project-common">项目面试通用问题</a> · <a href="#projects--questions">五个项目的配套面试题</a> · <a href="#oral-index--set-4">项目自测 46 问</a></p>
-<h2 id="projects--h0">科研项目</h2>
-<p><strong><a href="#soh">锂电池健康状态估计</a></strong></p>
-<p>从 PyTorch 和 LSTM 自学笔记开始，逐步接触真实电池数据、短放电片段建模和跨电池实验。适合参考一段自学经历如何发展成有明确研究目标的项目。</p>
-<p><strong><a href="#underwater">水下垃圾检测</a></strong></p>
-<p>围绕公开数据集完成标注整理、目标检测训练和实验分析。重点分享数据准备、实验安排和结果复盘的经验。</p>
-<p><strong><a href="#birds">机场鸟类小目标检测</a></strong></p>
-<p>从实际监控场景出发，整理多来源图像、轻量模型和小目标检测方面的工作。侧重应用环境如何影响数据选择、模型设计与评估。</p>
-<h2 id="projects--h1">工程项目</h2>
-<p><strong><a href="#aster">Aster 电商售后 Agent</a></strong></p>
-<p>把商品知识问答、订单查询、售后办理和人工审核串成一套服务。适合了解大模型应用里对话能力、业务系统和人工协作各自承担的工作。</p>
-<p><strong><a href="#ticketflow">TicketFlow 高并发票务后端</a></strong></p>
-<p>从普通预约到集中抢票，介绍票务系统的业务流程、架构选择和可靠性设计。适合参考如何把数据库、缓存和异步任务放回具体业务中介绍。</p>
-<h2 id="projects--h2">项目准备经验</h2>
-<p>选项目时，优先考虑自己参与得深、能说清来龙去脉的经历。课程设计、毕业设计、竞赛和独立开发都可以成为材料。两个项目用了相似的技术，也可以各有侧重。比如同样做目标检测，水下项目能体现数据处理和实验分析，鸟类项目则能体现对实际场景的理解。</p>
-<p><strong>准备简历时</strong>，先把每段经历写成一小段完整的回顾。交代最初的需求、自己承担的工作、过程中改变过的想法，以及最后留下的成果。再删掉重复背景和不重要的工具名，把最能体现个人投入的内容留在简历上。团队合作中的分工和自己独立完成的部分要能区分开。</p>
-<p><strong>整理展示材料时</strong>，科研项目适合留一张研究思路图、一组有明确比较条件的结果，以及能说明局限的观察。工程项目适合留一张流程图、一段能展示主要功能的记录，以及一次真实的调试经历。涉及合作单位或用户数据时，可以用示意图和脱敏材料替代。</p>
-<p><strong>临近面试时</strong>，准备一段简短概述和一份能展开的材料。概述让没接触过这个方向的人也能听懂项目用途和个人工作。展开时再按对方的兴趣讲方法、依据和体会。对没有做完的部分，直接交代当前进度和后续打算。</p>
+<h1>项目学习入口</h1>
+<p><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v1.3.0/CS-Postgrad-Guide-Projects.pdf" target="_blank" rel="noopener">下载 6 页项目速览 PDF</a> · <a href="#projects--h2">简历准备</a> · <a href="#projects--questions">项目面试题</a></p>
+<h2 id="projects--h4">学完哪部分，可以做哪个项目？</h2>
+<p><strong>深度学习</strong>　<a href="https://www.bilibili.com/video/BV1c5yrBcEEX/" target="_blank" rel="noopener">黑马程序员 · 神经网络与深度学习</a>。学过 CNN，先看<a href="#underwater">水下垃圾检测</a>，再看<a href="#birds">机场鸟类检测</a>。偏好时间序列，学完 RNN 再补 <a href="#deep-learning--q-08-20">LSTM</a>，从<a href="#soh">电池健康估计</a>开始。</p>
+<p><strong>智能体</strong>　<a href="https://hello-agents.datawhale.cc/#/" target="_blank" rel="noopener">Datawhale · Hello-Agents</a>。了解工具调用和检索后就能看 <a href="#aster">Aster 售后助手</a>。想弄清工作流、知识检索和工具连接，可按需查阅<a href="https://github.com/datawhalechina/hello-agents#readme" target="_blank" rel="noopener">第 6、8、10 章</a>。</p>
+<p><strong>后端开发</strong>　熟悉 <a href="#networks--q-03-28">HTTP 请求</a>、<a href="#databases--q-07-11">数据库事务</a>与<a href="#databases--q-07-13">并发控制</a>，可以直接看 <a href="#ticketflow">TicketFlow 票务后端</a>。</p>
+<h2 id="projects--h0">深度学习项目</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要解决的问题</th>
+<th>可以动手做的练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#underwater">水下垃圾检测</a></td>
+<td>一张图里有哪些垃圾，分别在哪儿？</td>
+<td>调整置信度阈值，核对误检和漏检</td>
+</tr>
+<tr>
+<td><a href="#birds">机场鸟类检测</a></td>
+<td>远处的鸟缩小后还剩几个像素？</td>
+<td>对照输入尺寸，设计小目标检测实验</td>
+</tr>
+<tr>
+<td><a href="#soh">电池健康状态估计</a></td>
+<td>只有放电片段，怎样估计后续容量衰减？</td>
+<td>画出历史窗口与预测目标的时间线</td>
+</tr>
+</tbody>
+</table></div>
+<p>学过图像分类但没做过检测，可以先看<a href="#deep-learning--q-08-58">类别与位置如何一起预测</a>。两个视觉项目选一个即可。水下项目重在数据与错误分析，鸟类项目重在尺度和视频场景。</p>
+<h2 id="projects--h1">智能体与后端项目</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要解决的问题</th>
+<th>可以动手做的练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aster">Aster 电商售后 Agent</a></td>
+<td>顾客只是咨询，还是已确认办理？</td>
+<td>设计对话用例，标出允许执行的操作</td>
+</tr>
+<tr>
+<td><a href="#ticketflow">TicketFlow 票务后端</a></td>
+<td>两人抢最后一张票，遇到重试怎么办？</td>
+<td>推演请求、票据状态和库存变化</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="projects--h2">从练习到简历</h2>
+<ol>
+<li><strong>讲清场景。</strong> 遮住流程图，用自己的话说清谁遇到了什么问题、系统收到了什么、最后给出什么结果。</li>
+<li><strong>留下作品。</strong> 选一个分支改动条件，做一张对照表、画一张状态图或准备一组测试用例。能说明哪一步会变、为什么变，就是面试时可以展开讲的内容。</li>
+<li><strong>写明贡献。</strong> 如果只读过案例，先用它练习面试。亲自画过流程、设计过用例，可以写“案例分析”或“方案设计”。真正运行过实验再写复现条件、实测结果和局限。团队成果与自己负责的部分分开写。</li>
+</ol>
+<p>简历可以用一句话串起来。针对「具体场景」，用「方法」完成「本人做的工作」，通过「对照或检查」得到「可以展示的结果」。</p>
 <h2 id="projects--questions">项目面试题库</h2>
-<p><strong><a href="#project-common">项目面试通用问题 · 22 题</a></strong>　从“请简单介绍一下这个项目”开始，涵盖具体做法、分工、困难、成果和后续打算。<a href="#oral-index--set-4">项目自测 46 问</a></p>
-<p><strong>五个项目 · 54 道专项题</strong>　每个项目先列出五个开场问题，再进入技术细节和经历追问。开场问题是通用题的具体问法，不另计数。</p>
-<p><a href="#project-soh">电池 SOH</a> · <a href="#project-underwater">水下垃圾检测</a> · <a href="#project-birds">机场鸟类检测</a> · <a href="#project-aster">Aster</a> · <a href="#project-ticketflow">TicketFlow</a> · <a href="#open-questions--part-28">综合面试</a></p>
-<h2 id="projects--h3">面经参考</h2>
-<ul>
-<li><a href="https://jsjxy.sdut.edu.cn/2026/0412/c10832a561830/page.htm" target="_blank" rel="noopener">山东理工大学计算机学院 · 考研备战经验分享</a>　适合还在纠结课程设计、毕业设计能不能讲的同学。</li>
-<li><a href="https://lightdust02.github.io/2024/01/03/BAOYAN/" target="_blank" rel="noopener">LightDust · 2023 计算机保研全历程</a>　可以对照不同面试里项目细节、成果和专业基础怎样交替出现。</li>
-<li><a href="https://ifrozenwhale.github.io/ri-chang/ji-suan-ji-bao-yan-jing-li/" target="_blank" rel="noopener">沃若的森林 · 2021 计算机保研经历</a>　可以比较短时间汇报和围绕分工、实现、后续想法的追问。</li>
-</ul>
-<p>这些是个人经历。具体考核形式以目标院校当年通知为准。</p>
-<h2 id="projects--h4">学习入口</h2>
-<ul>
-<li>深度学习可以从黑马程序员的<a href="https://www.bilibili.com/video/BV1c5yrBcEEX/" target="_blank" rel="noopener">《神经网络与深度学习》</a>入门。学完 RNN，尝试画出一段时序数据的输入窗口、标签和预测时刻。</li>
-<li>Agent 可以从 Datawhale 的 <a href="https://hello-agents.datawhale.cc/#/" target="_blank" rel="noopener">Hello-Agents</a> 入门。读完工具调用部分，试着画出一次查询和一次业务办理分别经过哪些步骤。</li>
-</ul>
+<p><a href="#project-common">项目通用 22 题</a> · <a href="#oral-index--set-4">项目自测 46 问</a> · <a href="#open-questions--part-28">综合面试</a></p>
+<p>五个项目共 54 道专项题。每个项目先从介绍、做法、分工、困难与结果开始，再看技术追问。</p>
+<p><a href="#project-underwater">水下垃圾检测</a> · <a href="#project-birds">机场鸟类检测</a> · <a href="#project-soh">电池 SOH</a> · <a href="#project-aster">Aster</a> · <a href="#project-ticketflow">TicketFlow</a></p>
+<h2 id="projects--h3">可选资料</h2>
+<p><a href="https://github.com/shuijiushikun/CS-Postgrad-Guide/tree/main/research/battery-soh">电池实验与中文注释</a> · <a href="https://github.com/shuijiushikun/Aster" target="_blank" rel="noopener">Aster 界面与仓库</a> · <a href="https://github.com/shuijiushikun/TicketFlow" target="_blank" rel="noopener">TicketFlow 系统设计</a></p>
 </article>
 <article id="coding">
 <h1>机试备考</h1>
@@ -8455,12 +8805,12 @@
 </article></template>
 <script>
 const $=s=>document.querySelector(s), Q=(s,e=document)=>[...e.querySelectorAll(s)], library=$('#library').content, pages=Q('article',library), index=[], dlg=$('dialog'), input=$('input'), hits=$('#hits'), main=$('.read'), nav=$('nav');
-const norm=s=>s.toLowerCase().replace(/\s/g,'');
+const norm=s=>s.toLowerCase().replace(/hello[\s-]*agents/g,'helloagents').replace(/\s/g,'');
 let current='',page=$('#active');
 for(const item of pages){
  let name=item.querySelector('h1').textContent;
  function add(id,title,body){index.push({id,name,title,terms:norm(title),body:norm(body)})}
- add(item.id,name,'');
+ add(item.id,name,item.querySelector('h1+p')?.textContent||'');
  for(const h of Q('h3',item)){let c=h.nextElementSibling,s='';while(c&&!c.matches('h2,h3')){s+=c.textContent;c=c.nextElementSibling}add(h.id,h.textContent,s)}
  if(item.id.startsWith('project-'))for(const h of Q('h2',item)){
   if(!h.id.endsWith('--opening')&&!h.id.endsWith('--stress'))continue;
@@ -8471,12 +8821,42 @@ for(const item of pages){
  if(item.id==='oral-index')Q('li',item).forEach((li,i)=>{li.id=item.id+'-oral-'+i;add(li.querySelector('a')?.hash.slice(1)||li.id,li.textContent,'')});
  if(!item.querySelector('h3'))for(const h of Q('h2',item)){let c=h.nextElementSibling,s='';while(c&&!c.matches('h2,h3')){s+=c.textContent;c=c.nextElementSibling}add(h.id,h.textContent,s)}
 }
+function setupScenario(article){
+ const original=article.querySelector('h2[id$="--practice"] + p + .scroll');
+ if(!original)return;
+ const rows=Q('tbody tr',original),heads=Q('th',original);
+ const demo=document.createElement('section'), choices=document.createElement('div'), output=document.createElement('dl');
+ demo.className='demo';choices.className='switches';choices.setAttribute('role','group');choices.setAttribute('aria-label',heads[0].textContent);
+ output.setAttribute('aria-live','polite');output.setAttribute('aria-atomic','true');
+ const buttons=rows.map((row,i)=>{
+  const b=document.createElement('button');b.textContent=row.cells[0].textContent;
+  b.onclick=()=>select(i);choices.append(b);return b;
+ });
+ function select(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  output.replaceChildren();
+  for(let j=1;j<heads.length;j++){
+   const pair=document.createElement('div'),term=document.createElement('dt'),desc=document.createElement('dd');
+   term.textContent=heads[j].textContent;desc.textContent=rows[i].cells[j].textContent;
+   pair.append(term,desc);output.append(pair);
+  }
+ }
+ const compare=document.createElement('button');compare.className='compare';
+ function expand(all){
+  compare.setAttribute('aria-expanded',String(all));
+  compare.textContent=all?'逐项查看':'对照全部';
+  original.hidden=!all;output.hidden=all;
+  buttons.forEach(b=>b.hidden=all);
+ }
+ compare.onclick=()=>expand(original.hidden);choices.append(compare);
+ original.before(demo);demo.append(choices,output,original);select(0);expand(false);
+}
 function show(){
  document.body.classList.remove('show');$('.dl').open=false;dlg.close();
  let id=decodeURIComponent(location.hash.slice(1)),src=pages.find(p=>id===p.id||id.startsWith(p.id+'--')||id.startsWith(p.id+'-oral-'));
  main.hidden=!src;$('#home').hidden=!!src;
  for(let a of Q('a',nav))a.classList.toggle('active',a.hash==='#'+(src?.id||'home'));
- if(!src){current='';document.title='计算机保研与考研复试指南';window.scrollTo(0,0);return}
+ if(!src){current='';document.title='计算机保研与考研复试指南';if(id==='subjects')$('#subjects').scrollIntoView();else window.scrollTo(0,0);return}
  if(src.id!==current){
  current=src.id;let clone=src.cloneNode(true);page.replaceWith(clone);page=clone;
  const name=page.querySelector('h1').textContent, toc=Q('h2',page).map(h=>'<a href="#'+h.id+'">'+h.textContent+'</a>').join('');
@@ -8486,7 +8866,7 @@ function show(){
  const ds=Q('details',page);ds.forEach(d=>d.open=true);
  let bar=document.createElement('div');bar.className='bar';bar.innerHTML='<a href="#home">总览</a> / '+name;
  if(ds.length){let b=document.createElement('button');b.textContent='收起全部回答';b.onclick=()=>{const v=ds.some(d=>d.open);ds.forEach(d=>d.open=!v);b.textContent=v?'展开全部回答':'收起全部回答'};bar.append(b)}
- page.prepend(bar);
+ page.prepend(bar);setupScenario(page);
  if(toc)page.querySelector('h1').insertAdjacentHTML('afterend','<details class="smalltoc"><summary>本页目录</summary>'+toc+'</details>');
  }
  const t=document.getElementById(id);
