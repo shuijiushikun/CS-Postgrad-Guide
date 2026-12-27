@@ -29,8 +29,8 @@ START = '从这里开始.html'
 
 def summary(book):
     s = book.stats
-    return (f'共 **{s["total"]} 道主问题**，{s["general"]} 道有参考回答，其余结合个人情况作答。'
-            f'精选 100 题沿用主库题号。另有 {s["exercises"]} 项原创专项练习和 {s["original"]} 条原创追问。')
+    return (f'共 **{s["total"]} 道面试题**，其中 {s["general"]} 道附参考回答。'
+            '涉及个人经历的问题提供回答思路和追问。时间紧，可以先看精选 100 题。')
 
 
 def readme(book, sizes):
@@ -49,7 +49,7 @@ def menu(book, sizes, release=False):
     heading = f'[{TITLE}]({SITE})　·　[在线下载中心]({SITE}#downloads)　·　[模拟面试]({SITE}#mock)'
     text = [heading] if release else ['# 下载中心 · ' + VERSION, heading]
     text += [summary(book),
-             '八门专业课、英语与综合、项目答辩和机试可以单独下载。所有文件下载后可离线使用，课程、外部仓库与在线题号链接需要联网。',
+             '可以按科目下载 PDF，也可以下载整包离线阅读和自测。打开题号链接、课程、机试网站和外部仓库需要联网。',
              f'下载[完整资料包]({DOWNLOAD}{ASSETS["bundle"]})后先解压，打开「{START}」。单独下载 HTML 时请用浏览器打开。'
              '练习无需登录，不录音，不调用模型。换设备前请导出复习记录。']
     if release:
@@ -62,7 +62,7 @@ def menu(book, sizes, release=False):
             text.extend(['## ' + group, '| 文件 | 格式 | 大小 | 内容 |\n| --- | --- | ---: | --- |'])
         fmt=i['file'].rsplit('.',1)[1].upper()
         text[-1]+=f'\n| [{i["label"]}]({i["url"]}) | {fmt} | {i["size"]} | {i["scope"]} |'
-    text += ['匿名示例，按本人实际经历填写。原创文档、图解与模板采用 [CC BY-NC-SA 4.0]('
+    text += ['文档、图解与模板采用 [CC BY-NC-SA 4.0]('
              +REPO+'/blob/main/LICENSE)，电池示例代码采用 [MIT]('+REPO+'/blob/main/research/battery-soh/LICENSE)。']
     return '\n\n'.join(text)+'\n'
 

@@ -19,14 +19,27 @@ const anchor = id => pick(id).page + '--q-' + id;
 const idsOf = rows => rows.map(q => q.id);
 const featured = questions.filter(q => q.day).sort((a,b) => a.day-b.day);
 const unique = a => Array.from(new Set(a));
-const byDay = n => idsOf(featured.filter(q => q.day === n));
+const oldCoding = id => /^coding--(?:route|input|ex-code-0[1-8])$/.test(id);
+const caseStudy = q => q.page.startsWith('project-') && q.page !== 'project-common';
+const planRows = () => featured.filter(q => !caseStudy(q) || state.prefs.focus==='all' || q.page==='project-'+state.prefs.focus);
+const planProject = () => projects.includes(state.prefs.focus) ? state.prefs.focus : '';
+const byDay = n => idsOf(planRows().filter(q => q.day === n));
+function progressCount() {
+  const rows=planRows();
+  return {total:rows.length, done:rows.filter(q=>state.done.includes(q.id)).length};
+}
+const progressLabel = () => {
+  const {done,total}=progressCount();
+  return done+'/'+total;
+};
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const art = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 const txt = n => n?.textContent.trim() || '';
 const file = key => assets.find(x => x.id === key);
+const localFile = name => name === file('offline').file ? name+'?pack=1' : name;
 const download = (key,label,style='btn') => {
   const item = file(key);
-  const path = packed && key !== 'bundle' ? item.file : item.url;
+  const path = packed && key !== 'bundle' ? localFile(item.file) : item.url;
   return `<a class="${style}" href="${path}" data-file="${item.file}" target="_blank" rel="noopener noreferrer">${art('download')}${esc(label || item.label)}</a>`;
 };
 const action = (key,text,css='btn',more='') => `<button type="button" class="${css}" data-act="${key}" ${more}>${text}</button>`;
@@ -100,8 +113,12 @@ function timeText(ms) {
 }
 function setView(title=labels[current]) {
   document.title = current === 'home' ? data.title : title + ' · ' + data.title;
+  const parent = projects.includes(current) || current.startsWith('project-') && current!=='project-common' ? 'projects'
+    : ['resume-engineering','resume-research','presentation'].includes(current) ? 'materials'
+    : ({spoken:'english',situations:'open-questions','research-practice':'project-common'})[current];
   for (const a of Q('a',side)) {
     if (a.hash==='#'+current) a.setAttribute('aria-current','page');
+    else if(parent && a.hash==='#'+parent) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
 }
@@ -109,6 +126,8 @@ function printButton() {
   return action('print',art('paper')+'打印','btn');
 }
 function projectChoice(value='',id='focus-project') {
-  return `<label>关注项目<select id="${id}">${choices(projectOptions,value)}</select></label>`;
+  const items=[['','自己的项目（只练通用题）'], ...projectOptions.slice(1)];
+  if(id==='plan-project')items.push(['all','全部五个项目']);
+  return `<label>项目范围<select id="${id}">${choices(items,value)}</select></label>`;
 }
-const exercisesNote = `主问题 ${data.stats.total} 道，其中 ${data.stats.general} 道有参考回答。另有 ${data.stats.exercises} 项原创专项练习与 ${data.stats.original} 条原创追问。索引和精选沿用已有题号。`;
+const exercisesNote = '按科目下载 PDF，或保存完整资料包。简历样例可以直接看，空白模板可用 Word 编辑。';

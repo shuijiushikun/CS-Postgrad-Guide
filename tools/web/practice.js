@@ -1,5 +1,5 @@
 // Timers accumulate active time. A refresh or navigation away always pauses a run.
-let startedAt=null, revealed=false, mockMode='quick', mockProject='', runView=false;
+let startedAt=null, revealed=false, mockMode='quick', mockProject=planProject(), runView=false;
 const modeNames={quick:'快速练习', full:'综合模拟', custom:'自定义抽题', day:'七天冲刺', chain:'项目连续追问', opening:'项目开场', retry:'重练'};
 const randomRows=rows=>{
   const a=[...rows];
@@ -40,7 +40,7 @@ function setCards(ids,replace=false) {
 function cardSetup() {
   const previous=state.card;
   main.innerHTML=`<div class="column">
-    ${heading('自测 · 不限时','自测卡片','每次只看一题。先口述，再翻看要点。可以用方向键切题，按空格翻面。')}
+    ${heading('自测 · 不限时','自测卡片','先自己回答，再翻面核对。用方向键切题，按空格翻面。')}
     ${previous?`<div class="notice"><strong>上次停在 ${previous.ids[previous.cursor]}　${previous.cursor+1} / ${previous.ids.length}</strong>${action('continue-card','继续卡片','btn primary')}</div>`:''}
     <div class="actions">${action('chosen-cards','精选 100 题','btn')}${action('star-cards','我的收藏','btn')}${action('weak-cards','我的薄弱项','btn')}<a href="#mock">计时抽题</a></div>
     <div class="sheet"><h2>选择题单</h2>${formFields('card-form')}
@@ -116,13 +116,18 @@ function runBanner() {
   const s=state.run;
   if(!s)return '';
   return `<div class="notice"><div><strong>${s.done?'最近一次':'还有未结束的'}${modeNames[s.mode]}</strong>
-    <div class="small muted">已处理 ${s.cursor} / ${s.ids.length}　·　用时 ${timeText(s.elapsed)}</div></div>
+    <div class="small muted">已练 ${s.cursor-countOf(s.results,'跳过')} / ${s.ids.length}　·　用时 ${timeText(s.elapsed)}</div></div>
     ${action('resume',s.done?'查看复盘':'继续练习','btn')}</div>`;
+}
+function planMock() {
+  mockMode='full';
+  mockProject=planProject();
+  navigate('mock');
 }
 function mockSetup() {
   runView=false;
   main.innerHTML=`<div class="column">
-    ${heading('口述 · 计时 · 自评','模拟面试','题目逐一出现，追问由你点开。全程免登录，不录音，不调用模型。')}
+    ${heading('计时练习','模拟面试','每次看一道题，想多练一步可以点开追问。自己计时和打分，回答不会被录音或上传。')}
     ${runBanner()}
     <div class="switches nav-switch" role="group" aria-label="练习方式">${['quick','full','custom'].map(k=>action('mode',modeNames[k],'',`data-mode="${k}" aria-pressed="${mockMode===k}"`)).join('')}</div>
     <section class="sheet" id="configure"></section>
@@ -136,8 +141,8 @@ function configure() {
   const duration=full?15:custom?10:5;
   const times=[[0,'不限时'],...[3,5,10,15,20,30,45,60].map(n=>[n,n+' 分钟'])];
   const info=custom?'按条件随机抽取不重复的题目。多个条件同时生效。':full?
-    '8 题。英语 1 题 → 专业课 3 题 → 项目介绍、分工或做法、项目专项共 3 题 → 综合 1 题。':
-    '5 题。从精选中抽取，先用一句话回答，再决定是否展开追问。';
+    '共 8 题，英语 1 题、专业课 3 题、项目 3 题、综合 1 题。默认用你简历上的项目来回答，也可以指定一个案例。':
+    '从精选题中抽 5 题。项目题只问通用问题，用自己做过的项目回答就好。';
   for (const b of Q('[data-act="mode"]',main)) b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
   el('configure').innerHTML=`<h2>${modeNames[mode]}</h2>
     ${mode==='quick'?'<svg class="desk-art" viewBox="0 0 264 176" aria-hidden="true"><use href="#desk-mark"/></svg>':''}
@@ -160,12 +165,13 @@ function configure() {
 function beginMock() {
   const budget=Number(el('duration').value)*60;
   let ids,project='';
-  if(mockMode==='quick')ids=idsOf(randomRows(featured).slice(0,5));
+  if(mockMode==='quick')ids=idsOf(randomRows(featured.filter(q=>!caseStudy(q))).slice(0,5));
   if(mockMode==='full') {
-    project=el('focus-project').value || randomRows(projects)[0];
+    project=el('focus-project').value;
     const from=p=>randomRows(questions.filter(q=>q.page===p))[0].id;
     const selectedCourses=randomRows(courses).slice(0,3);
-    ids=[from('english'),...selectedCourses.map(from),'16-01',randomRows(['16-03','16-04'])[0],from('project-'+project),from('open-questions')];
+    const detail=project?from('project-'+project):randomRows(['16-06','16-11','16-18','16-19'])[0];
+    ids=[from('english'),...selectedCourses.map(from),'16-01',randomRows(['16-03','16-04'])[0],detail,from('open-questions')];
   }
   if(mockMode==='custom'){
     const f=values('mock-form');
@@ -233,12 +239,12 @@ function runContext(s,q) {
       const start=$('h2[id$="--chain"]',chapter).nextElementSibling;
       note=txt(s.budget===30?start:start.nextElementSibling);
     } else {
-      note='原创追问 · '+['项目介绍','具体做法','个人职责','方案选择','遇到的困难','验证方法','适用边界','下一步'][step];
+      note='追问 · '+['项目介绍','具体做法','个人职责','方案选择','遇到的困难','验证方法','适用边界','下一步'][step];
       const part=$('h2[id$="--branch"]',chapter).nextElementSibling;
-      branch=`<details class="branch"><summary>换个角度 · 易错分支</summary>${part.outerHTML}${part.nextElementSibling.outerHTML}</details>`;
+      branch=`<details class="branch"><summary>还可能怎么问？</summary>${part.outerHTML}${part.nextElementSibling.outerHTML}</details>`;
     }
   } else if(s.mode==='full' && s.project && q.page.startsWith('project-')) {
-    note='结合'+labels[s.project]+'作答，说明自己的实际参与程度。';
+    note='结合'+labels[s.project]+'作答，重点说说自己做了什么。';
   }
   return {prompt,note,branch};
 }
@@ -263,7 +269,7 @@ function showRun() {
      <div id="follow-box"></div>
      <div class="actions">
      ${action('follow','查看追问','btn','id="follow-next"')}
-     ${action('reveal-run',q.type==='通用'?'对照回答':'查看组织思路','btn','aria-expanded="false"')}${action('skip','跳过','sub-btn')}</div>
+     ${action('reveal-run',q.type==='通用'?'对照回答':'查看回答思路','btn','aria-expanded="false"')}${action('skip','跳过','sub-btn')}</div>
      ${branch}
      <div class="answer" hidden>${solutionOf(q)}</div>
      <div class="run-grade"><p class="muted small">自评后进入${s.cursor===s.ids.length-1?'复盘':'下一题'}。跳过不会改动之前的自评。</p>${ratings(q.id,'submit')}</div>
@@ -312,7 +318,7 @@ function submitGrade(value,id) {
   s.results[id]=value;
   if(value!=='跳过') {
     state.grade[id]=value;
-    if(s.mode==='day' && pick(id).day===s.day && !state.done.includes(id))state.done.push(id);
+    if(s.mode==='day' && onDay(id,s.day) && !state.done.includes(id))state.done.push(id);
   }
   s.follow=0;s.cursor++;revealed=false;
   if(s.cursor===s.ids.length)endRun();
@@ -358,10 +364,10 @@ function retryRun(weakOnly=false) {
   const s=state.run;
   const {weakIds,again}=reportSets(s);
   const ids=weakOnly?weakIds:again;
-  const same=['chain','opening'].includes(s.mode);
-  startRun(ids,{mode:same?s.mode:'retry',project:s.project,budget:s.mode==='opening'?s.budget:0});
+  const same=['chain','opening','day'].includes(s.mode);
+  startRun(ids,{mode:same?s.mode:'retry',day:s.day,project:s.project,budget:s.mode==='opening'?s.budget:0});
 }
 function resetSessionUI() {
   returnTo=null;
-  startedAt=null; revealed=false; runView=false; searchState=newSearch(); results=[]; mockMode='quick';mockProject='';
+  startedAt=null; revealed=false; runView=false; searchState=newSearch(); results=[]; mockMode='quick';mockProject=planProject();
 }

@@ -1,13 +1,12 @@
-# 技术依据与适用条件
+# 参考资料
 
-从容易讲错的条件回到原始资料。题号链接进入本站，课程、规范、论文与开发文档需要联网。复习顺序、练习情境和追问均为编排建议，不代表院校考频。
+想核对某个知识点时，可以从下面的题号回到面试题，或打开对应的教材、论文和官方文档。外部链接需要联网。
 
 <a id="algorithms"></a>
 
-## 数据结构与机试
+## 数据结构
 
 - [05-25 图遍历](../interview/data-structures.md#q-05-25)　BFS 的分层给出从起点出发的最少边数，带权路径要先说明边权条件。用 [MIT 6.006 讲义](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)对照 BFS、DFS、堆、平衡树与最短路。
-- [二分练习](../coding/README.md#ex-code-02)　先声明搜索区间和分界点。对照 [C++ lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) 与 [Python bisect_left](https://docs.python.org/3/library/bisect.html)，区分插入位置和命中元素。示例分别采用 C++17 和 Python 3。
 
 <a id="computer"></a>
 
@@ -28,8 +27,9 @@
 
 ## 计算机网络
 
-- [03-02 协议分层](../interview/networks.md#q-03-02)　用 [TCP 规范 RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html) 核对序号、累计确认与连接关闭，用 [RFC 5681](https://datatracker.ietf.org/doc/html/rfc5681) 核对经典拥塞控制。传输确认不能证明应用已完成一次业务操作。
-- [03-28 HTTP](../interview/networks.md#q-03-28)　[HTTP 语义](https://www.rfc-editor.org/rfc/rfc9110.html) 与传输方式分开答。比较 [HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)、[HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html) 和 [QUIC](https://www.rfc-editor.org/rfc/rfc9000.html)。[03-30 HTTPS](../interview/networks.md#q-03-30) 的握手顺序要标出 [TLS 版本](https://datatracker.ietf.org/doc/html/rfc8446)。
+- [03-02 协议分层](../interview/networks.md#q-03-02)　用 [TCP 规范 RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html) 核对序号、累计确认与连接关闭。收到 TCP 确认后，应用可能还没完成业务处理。
+- [03-16 拥塞控制](../interview/networks.md#q-03-16)　[RFC 5681 第 3.2 节](https://datatracker.ietf.org/doc/html/rfc5681#section-3.2) 说明经典快恢复的退出条件。[RFC 6582 第 3 节](https://www.rfc-editor.org/rfc/rfc6582.html#section-3) 说明 NewReno 怎样处理只确认了部分数据的 ACK。
+- [03-28 HTTP](../interview/networks.md#q-03-28)　先看 [HTTP 语义](https://www.rfc-editor.org/rfc/rfc9110.html)，再比较 [HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)、[HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html) 和 [QUIC](https://www.rfc-editor.org/rfc/rfc9000.html)。[03-30 HTTPS](../interview/networks.md#q-03-30) 的握手顺序要标出 [TLS 版本](https://datatracker.ietf.org/doc/html/rfc8446)。
 - [OSPFv2](https://datatracker.ietf.org/doc/html/rfc2328) 的链路状态信息有区域范围。[RFC 3021](https://datatracker.ietf.org/doc/html/rfc3021) 解释 IPv4 点对点链路的 /31 特例。IPv6 的分片行为参见 [RFC 8200](https://datatracker.ietf.org/doc/html/rfc8200)。
 
 <a id="math"></a>
@@ -49,6 +49,7 @@
 
 ## 数据库
 
+- [07-11 事务](../interview/databases.md#q-07-11)　InnoDB 在回滚时如何撤销修改，可以看[撤销日志](https://dev.mysql.com/doc/refman/8.4/en/innodb-undo-logs.html)。锁与多版本并发控制怎样配合，可以看[事务模型](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html)。
 - [07-23 隔离级别](../interview/databases.md#q-07-23)　分别查 [PostgreSQL 17](https://www.postgresql.org/docs/17/transaction-iso.html) 与 [MySQL 8.4 InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)。对可重复读、一致性读和加锁读，先指定数据库与操作。
 - [15-01 并发扣减](../interview/project-ticketflow.md#q-15-01)　核对 [条件更新](https://www.postgresql.org/docs/17/sql-update.html)、[行锁](https://www.postgresql.org/docs/17/explicit-locking.html) 与 [唯一约束](https://www.postgresql.org/docs/17/ddl-constraints.html)。避免库存变负和保证同一请求只办理一次，需要分别验证。
 - [05-22 树索引](../interview/data-structures.md#q-05-22)　从 [Berkeley CS 186 的 B+ 树](https://cs186berkeley.net/notes/note4/) 过渡到 [InnoDB 聚簇与二级索引](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)。没有显式主键时，留意唯一非空索引与隐藏行标识的选择顺序。
@@ -59,7 +60,7 @@
 
 - [08-30 训练步骤](../interview/deep-learning.md#q-08-30)　[自动求导](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html) 会向叶张量的梯度累积。对照 PyTorch 2.9 的 [交叉熵输入](https://docs.pytorch.org/docs/2.9/generated/torch.nn.CrossEntropyLoss.html)、[BatchNorm2d](https://docs.pytorch.org/docs/2.9/generated/torch.nn.BatchNorm2d.html) 和 [Module 模式切换](https://docs.pytorch.org/docs/2.9/generated/torch.nn.Module.html)，区分训练状态、参数冻结与梯度记录。
 - [08-35 数据划分](../interview/deep-learning.md#q-08-35)　scikit-learn 的 [数据泄漏](https://scikit-learn.org/stable/common_pitfalls.html)、[时序切分](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html)、[概率校准](https://scikit-learn.org/stable/modules/calibration.html) 与 [评价指标](https://scikit-learn.org/stable/modules/model_evaluation.html) 分别对应预处理、时间顺序、置信度和评估口径。时间切分不能替代跨对象验证。
-- [08-46 注意力开销](../interview/deep-learning.md#q-08-46)　[FlashAttention](https://arxiv.org/abs/2205.14135) 讨论精确注意力的访存优化。[LoRA](https://arxiv.org/abs/2106.09685) 讨论低秩适配。其余论文与规范见 [AI 专项](ai.md) 各节。
+- [08-46 注意力开销](../interview/deep-learning.md#q-08-46)　[FlashAttention](https://arxiv.org/abs/2205.14135) 讨论精确注意力的访存优化。[LoRA](https://arxiv.org/abs/2106.09685) 讨论低秩适配。其余论文与规范见 [AI 常见考点](ai.md) 各节。
 
 <a id="applications"></a>
 

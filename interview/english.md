@@ -2,7 +2,7 @@
 
 # 英语口语
 
-先听懂问题，再用两三句英语回答。中文题意帮助确认理解，下一句英文留给同伴追问。
+先只看英文题目，用两三句话回答。没听懂的地方可以对照中文，练习时请同伴接着用英文追问。
 
 [择校与规划](#part-1) · [校园与生活](#part-4) · [研究与表达](#part-11) · [合作与沟通](#part-16) · [学习与研究方法](#part-21) · [个人选择](#part-26)
 
@@ -14,23 +14,23 @@
 
 ### 01-01　Why did you choose this program?
 
-为什么选择这个专业或培养项目？
+你为什么选择这个专业或培养项目？
 
-**追问**　If you mentioned a particular study, what did you find interesting about that work?
+**追问**　If a study caught your eye, what did you find interesting about it?
 
 <a id="q-01-02"></a>
 
 ### 01-02　What would you like to achieve during your master’s degree?
 
-读研期间想完成什么？
+读研期间，你最想学会什么或做成什么事？
 
-**追问**　If you plan to replicate a study, what would you do if you couldn’t reproduce the results?
+**追问**　Suppose you tried to replicate a study but got different results. What would you do next?
 
 <a id="q-01-03"></a>
 
 ### 01-03　What do you plan to do after graduation?
 
-毕业后有什么打算？
+你毕业后有什么打算？
 
 **追问**　What would make you consider a PhD?
 
@@ -42,7 +42,7 @@
 
 ### 01-04　Could you tell us a little about your university and your major?
 
-能介绍一下你的学校和专业吗？
+能简单介绍一下你的大学和所学专业吗？
 
 **追问**　What surprised you most about your first semester?
 
@@ -50,7 +50,7 @@
 
 ### 01-05　What’s one strength and one weakness of yours?
 
-你的一项优点和一项不足是什么？
+你觉得自己有什么优点和不足？各说一个就好。
 
 **追问**　How would your teammates describe you?
 
@@ -58,7 +58,7 @@
 
 ### 01-06　What's a book you've enjoyed recently?
 
-最近喜欢读哪本书？
+最近读过的书里，你比较喜欢哪一本？
 
 **追问**　Was there a line or a scene that stayed with you?
 
@@ -82,7 +82,7 @@
 
 ### 01-09　What do you do in your spare time?
 
-空闲时喜欢做什么？
+你平时喜欢做些什么？
 
 **追问**　How would you spend a day with no plans?
 
@@ -90,9 +90,9 @@
 
 ### 01-10　What are you most proud of from your time at university?
 
-本科时最自豪的事是什么？
+上大学以来，哪件事让你最自豪？
 
-**追问**　What was the most confusing step along the way?
+**追问**　Was there a point when you weren’t sure what to do next?
 
 <a id="part-11"></a>
 
@@ -102,7 +102,7 @@
 
 ### 01-11　Why do you want to pursue a master’s degree?
 
-为什么想继续读研？
+你为什么想读研？
 
 **追问**　What have you tried so far?
 
@@ -110,7 +110,7 @@
 
 ### 01-12　What was the hardest part of your research project?
 
-研究中最困难的部分是什么？
+做这个研究项目时，你觉得最难的是什么？
 
 **追问**　Did your conclusion change?
 
@@ -118,15 +118,15 @@
 
 ### 01-13　Is there a place on campus you particularly like?
 
-校园里有特别喜欢的地方吗？
+校园里有没有一个你特别喜欢的地方？
 
-**追问**　What did you usually discuss there?
+**追问**　When you were there with friends, what did you usually talk about?
 
 <a id="q-01-14"></a>
 
 ### 01-14　Could you walk us through one of your projects?
 
-能用英语介绍一个你做过的项目吗？
+能给我们讲讲你做过的一个项目吗？
 
 **追问**　What did you do yourself, and what did your teammates do?
 
@@ -134,9 +134,9 @@
 
 ### 01-15　Could you introduce yourself in thirty seconds?
 
-请用半分钟做自我介绍。
+能用半分钟介绍一下自己吗？
 
-**追问**　If your example involved object detection, what kinds of objects were easy to miss?
+**追问**　If you worked on object detection, which objects were hardest to detect?
 
 <a id="part-16"></a>
 
@@ -146,7 +146,7 @@
 
 ### 01-16　How do you work with others on a project?
 
-你怎样和团队成员合作？
+做项目时，你一般怎么和别人合作？
 
 **追问**　Which tasks do you prefer to do on your own?
 
@@ -154,7 +154,7 @@
 
 ### 01-17　How do you manage your time?
 
-如何管理时间？
+你平时怎么安排时间？
 
 **追问**　How do you handle a sudden change in priorities?
 
@@ -162,7 +162,7 @@
 
 ### 01-18　What would you do if an experiment failed?
 
-实验不顺利时会怎么做？
+如果实验失败了，你会怎么做？
 
 **追问**　Can you give an example of something you learned that way?
 
@@ -170,9 +170,9 @@
 
 ### 01-19　What could you contribute to our group?
 
-你能为团队带来什么？
+你能为我们课题组做些什么？
 
-**追问**　If you wrote a guide for new teammates, how would you know your guide was clear enough?
+**追问**　Suppose you wrote a guide for new team members. How would you check that they could follow it?
 
 <a id="q-01-20"></a>
 
@@ -190,15 +190,15 @@
 
 ### 01-21　How do you get started with an unfamiliar topic?
 
-怎样学习一个陌生的技术方向？
+遇到一个不熟悉的课题，你会从哪儿入手？
 
-**追问**　If you read a paper twice, why do you go back to it? What do you look for the second time?
+**追问**　When you reread a paper, what do you look for the second time?
 
 <a id="q-01-22"></a>
 
 ### 01-22　Do you prefer theory or hands-on work?
 
-你更喜欢理论还是实践？
+你更喜欢研究理论，还是动手实践？
 
 **追问**　Can you explain that with a small example?
 
@@ -206,7 +206,7 @@
 
 ### 01-23　How would you choose a baseline for a new project?
 
-如何为新项目选择基线？
+开始一个新项目时，你会选什么方法作为比较的基准？
 
 **追问**　What would you keep the same in the comparison?
 
@@ -214,7 +214,7 @@
 
 ### 01-24　If your results fell short of a published benchmark, what would you check first?
 
-如果结果低于论文中的基准，你会先核对什么？
+如果你的实验结果比论文里公布的基准结果差，你会先检查什么？
 
 **追问**　What would make the comparison fair?
 
@@ -222,9 +222,9 @@
 
 ### 01-25　How would you explain your research to a friend outside your field?
 
-怎样向非本专业的朋友解释自己的研究？
+如果朋友没学过你这个专业，你会怎么向他介绍自己的研究？
 
-**追问**　What clues would you look for to tell whether your friend understood?
+**追问**　How would you tell if your friend understood?
 
 <a id="part-26"></a>
 
@@ -236,13 +236,13 @@
 
 谁对你的影响最大？
 
-**追问**　Can you remember a time when you changed your mind?
+**追问**　Can you think of a time when that person changed your mind?
 
 <a id="q-01-27"></a>
 
 ### 01-27　What do you value in a supervisor?
 
-你看重导师的哪些特点？
+你最看重导师的哪些特点？
 
 **追问**　How would you prepare for a meeting with your supervisor?
 
@@ -250,7 +250,7 @@
 
 ### 01-28　How do you handle pressure?
 
-怎样应对压力？
+压力大的时候，你一般怎么应对？
 
 **追问**　When was the last time you had to do that?
 
@@ -258,14 +258,14 @@
 
 ### 01-29　What would you do if you weren’t admitted this year?
 
-如果这次没有被录取，会怎样安排？
+如果今年没被录取，你接下来有什么打算？
 
 **追问**　What would you work on first?
 
 ## 没听清时怎么办
 
 - 请对方重复一次　“Sorry, could you repeat the question?”
-- 确认对方想问的内容　“Do you mean the training process or the evaluation?”
+- 确认自己是否听懂　“Do you mean the training process or the evaluation?”
 - 给自己几秒思考　“May I take a moment to think about that?”
 
 [回到顶部](#part-1) · [返回指南](../README.md)

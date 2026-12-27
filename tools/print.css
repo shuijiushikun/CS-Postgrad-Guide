@@ -1,4 +1,10 @@
 @page{size:A4;margin:17mm 17mm 19mm}
+.coding #coding{padding:10mm 4mm}
+.coding #coding h1{font-size:23pt;margin-bottom:12mm}
+.coding #coding h2{font-size:16pt;border:1px solid #d3dfdc;border-bottom:none;padding:7mm 7mm 0;margin:0;border-radius:3mm 3mm 0 0}
+.coding #coding h2 a{color:#126555}
+.coding #coding h2+p{font-size:12pt;border:1px solid #d3dfdc;border-top:none;margin:0 0 7mm;padding:3mm 7mm 7mm;border-radius:0 0 3mm 3mm}
+.coding #coding h2 a:after{content:attr(href);display:block;font-size:10pt;font-weight:normal;color:#526a7a;margin-top:1mm}
 *{box-sizing:border-box}
 body{margin:0;color:#1c2c48;font:10.5pt/1.63 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
 article,.cover,.contents,.daily{break-before:page}
@@ -48,6 +54,10 @@ h2[id*="--tech-"]{color:#095e53}
 #atlas .diagram{break-inside:avoid;padding-bottom:2mm}
 #projects td:first-child{min-width:33mm}
 #project-common hr{display:none}
+#databases .question:last-of-type{break-inside:avoid}
+article[id^=project-] > h2:nth-last-of-type(-n+2) ~ p{break-after:avoid}
+article[id^=project-] > h2:last-of-type{break-before:avoid}
+article[id^=project-] > p:last-child{break-after:auto}
 .question{margin-bottom:3.8mm}
 .question h3{break-after:avoid;padding-top:.9mm}
 .number{color:#284db8;margin-right:2mm;font-weight:600;white-space:nowrap}
@@ -81,9 +91,9 @@ h2[id*="--tech-"]{color:#095e53}
 #toc p{color:#44577b;font-size:10pt}
 .note{color:#425777;font-size:9.7pt}
 #selected ol, #selected ul{padding-left:6mm}
-.one{border-bottom:1px solid #dbe4f3;padding:2.7mm 0;line-height:1.55}
+.one{border-bottom:1px solid #dbe4f3;padding:2mm 0;line-height:1.48}
 .one h3{margin:0 0 1.6mm}
-.one p{margin:1.3mm 0;font-size:10.2pt}
+.one p{margin:1.05mm 0;font-size:10.2pt}
 .one .topic{font-size:9pt;color:#4a6087}
 .one p strong{color:#234baf}
 .one p:last-child strong{color:#11695e}
@@ -108,9 +118,9 @@ h2[id*="--tech-"]{color:#095e53}
 .daily .quicklinks{font-size:9.4pt;letter-spacing:.03em;color:#43587b}
 .daily .quicklinks a{display:inline-block;margin-right:3mm}
 .mini article{font-size:10.1pt;line-height:1.48}
-.mini article h2{margin:4mm 0 1mm;font-size:12.2pt}
+.mini article h2{margin:3mm 0 1mm;font-size:12.2pt}
 .mini article h1{margin-bottom:3mm;font-size:19pt;padding-bottom:2mm}
-.mini article p{margin:1.75mm 0}
+.mini article p{margin:1.55mm 0}
 .mini article td,.mini article th{font-size:9.2pt;line-height:1.4;padding:1.3mm 2mm}
 .mini .scroll{margin:2mm 0}
 .mini figure.flow{margin:2mm auto}
@@ -124,13 +134,17 @@ article[id^=resume-] h2{font-size:12.7pt;margin:3mm 0 1.1mm}
 article[id^=resume-] p{line-height:1.48;margin:1.4mm 0}
 article[id^=resume-] td,article[id^=resume-] th{font-size:9.3pt;padding:1.25mm 1.6mm}
 article[id^=resume-] .scroll{margin:1.8mm 0;break-inside:avoid}
-article[id^=project-]:not(#project-common) .question{margin-bottom:2.6mm}
-article[id^=project-]:not(#project-common) h2{margin:4.2mm 0 1.8mm}
-article[id^=project-]:not(#project-common) p{margin:1.4mm 0;line-height:1.54}
-article[id^=project-]:not(#project-common) .cue{padding:1.05mm 2.7mm}
-article[id^=project-]:not(#project-common) h3{margin:3mm 0 1mm;padding-top:0}
-article[id^=project-]:not(#project-common) .connections{font-size:8.9pt}
+article[id^=project-]:where(:not(#project-common)) .question{margin-bottom:2.6mm}
+article[id^=project-]:where(:not(#project-common)) h2{margin:4.2mm 0 1.8mm}
+article[id^=project-]:where(:not(#project-common)) p{margin:1.4mm 0;line-height:1.54}
+article[id^=project-]:where(:not(#project-common)) .cue{padding:1.05mm 2.7mm}
+article[id^=project-]:where(:not(#project-common)) h3{margin:3mm 0 1mm;padding-top:0}
+article[id^=project-]:where(:not(#project-common)) .connections{font-size:8.9pt}
 article[id^=project-]>p{break-inside:avoid}
+#situations h2{margin:3.25mm 0 1mm}
+#situations p{margin:1.2mm 0;line-height:1.5}
+:is(#databases,#deep-learning) .question{margin-bottom:3.2mm}
+:is(#databases,#deep-learning) .question h3{margin-top:3mm}
 #english .question{margin-bottom:2.8mm}
 #english .question p{margin:1.5mm 0}
 #english .question h3{margin-top:3mm;padding-top:0}
@@ -142,6 +156,10 @@ article[id^=project-]>p{break-inside:avoid}
 article h4{margin-top:2mm}
 article>p:has(+.scroll),article>p:has(+pre),article>p:has(+ul),article>p:has(+ol),.question p:has(+ul){break-after:avoid}
 
+:is(#project-underwater,#project-birds) p{margin:1.05mm 0;line-height:1.5}
+:is(#project-underwater,#project-birds) h2{margin:3.5mm 0 1.3mm}
+:is(#project-underwater,#project-birds) h3{margin:2.6mm 0 .8mm}
+:is(#project-underwater,#project-birds) .question{margin-bottom:2.1mm}
 #project-aster .question .cue{margin:1mm 0}
 #project-aster h3{font-size:11.2pt;line-height:1.35}
 #project-aster .question .solution p{margin:1.05mm 0}

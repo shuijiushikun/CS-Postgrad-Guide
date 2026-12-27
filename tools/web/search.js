@@ -97,7 +97,7 @@ function indexLibrary() {
     }
   }
 }
-const kindNames={diagram:'项目技术图',oral:'口述自测',exercise:'原创专项练习',guide:'资料',variant:'基础课索引',main:'主问题'};
+const kindNames={diagram:'项目技术图',oral:'更多问法',exercise:'拓展练习',guide:'资料',variant:'基础课索引',main:'面试题'};
 function queryResults() {
   indexLibrary();
   const f=searchState, terms=tokens(f.term), results=[];
@@ -117,7 +117,7 @@ function queryResults() {
             row.hit=q.follow[idx][0];row.note=q.follow[idx][1];row.rank=2;
             row.dest+='-follow-'+(idx+1);
           } else if(alias) {row.hit='其他问法';row.note=alias;row.rank=3;}
-          else if(match(q.cue,terms)) {row.hit=q.type==='通用'?'口述要点':'组织思路';row.note=q.cue;row.rank=4;}
+          else if(match(q.cue,terms)) {row.hit=q.type==='通用'?'回答要点':'回答思路';row.note=q.cue;row.rank=4;}
           else if(answer) {row.hit=q.type==='通用'?'参考回答':'题意';row.rank=5;row.note=answer;}
           else if(match(q.topic+' '+labels[q.page],terms)) {row.hit='主题';row.note=q.topic;row.rank=6;}
           else continue;
@@ -153,7 +153,7 @@ function paintHits() {
     const tag=q && r.kind==='main'?q.id+'　'+labels[q.page]+' · '+q.level+' · '+q.type+(state.stars.includes(q.id)?' · 收藏':''):kindNames[r.kind]+' · '+labels[r.key];
     const hidden=state.prefs.quiz && q && !['','其他问法','主题','兼容题号'].includes(r.hit);
     return `<a class="result" data-hit="${i}" href="#${r.dest}"><span class="byline">${marked(tag,terms)}</span><strong>${marked(r.name,terms)}</strong>${r.note?`<span class="snippet">${esc(r.hit)}　${hidden?'自测模式下隐藏内容':excerpt(r.note,terms)}</span>`:''}</a>`;
-  }).join('') || `<div class="empty"><h2>没有符合条件的内容</h2><p>试试更短的关键词，或清除科目、题型与优先级。专项和自测索引没有主问题分级。</p>${action('clear-search','清空筛选','btn primary')}</div>`;
+  }).join('') || `<div class="empty"><h2>没有符合条件的内容</h2><p>试试更短的关键词，或清空筛选条件。</p>${action('clear-search','清空筛选','btn primary')}</div>`;
   el('more').hidden=f.count>=results.length;
   el('more').textContent=`继续加载（已显示 ${rows.length} / ${results.length}）`;
 }
@@ -180,7 +180,7 @@ function searchPage() {
    ${select('status','掌握情况',[['','全部状态'],'未自评',...statuses])}
    </div>
    <div class="actions search-actions"><strong id="hits-total" aria-live="polite"></strong>${action('clear-search','重置','sub-btn')}<button id="study-matches" class="btn" data-act="study-matches">卡片练习</button></div>
-   <p class="small muted">不输入关键词时优先列出主问题。可按内容筛选项目技术图、基础课索引、口述自测或原创专项练习。${state.prefs.quiz?'自测模式已开启。':''}</p>
+   <p class="small muted">可以搜题号、知识点或项目名，也可以按科目找题。${state.prefs.quiz?'自测模式已开启。':''}</p>
    <div id="hits"></div><button class="btn" id="more" data-act="more">继续加载</button></div>`;
   for(const k of fields)el('filter-'+k).onchange=e=>{f[k]=e.target.value;listResults(true);};
   let composing=false;
@@ -216,7 +216,7 @@ function focusHit(row) {
     else if(row.dest.includes('-follow-')) {
       const d=node.closest('details');
       if(d)d.open=true;
-    } else if(['参考回答','题意','口述要点','组织思路'].includes(row.hit)) {
+    } else if(['参考回答','题意','回答要点','回答思路'].includes(row.hit)) {
       const d=$('details',entry);
       if(d)d.open=true;
       target=Q('.solution p,.solution li,.solution pre',entry).find(p=>match(txt(p),terms)) || entry;

@@ -15,7 +15,31 @@ from content import Book, MD
 from reader import render
 
 
+def check_reader(book):
+    # Compare the full visible label with its heading, even when the latter has no number.
+    topics = {i['id']: re.sub(r'^\d{2}\s+', '', i['title']) for i in book.special}
+    for q in book.q.values():
+        for ref, label in q['links'].items():
+            if ref in topics:
+                assert topics[ref] and label.endswith(topics[ref]), (q['id'], label, topics[ref])
+    links = BeautifulSoup(book.pages['coding'], 'html.parser').select('a[href]')
+    assert [urlsplit(a['href']).hostname for a in links] == ['leetcode.cn', 'atcoder.jp', 'pgcode.cn']
+    assert not any(k.startswith('coding--') for k in topics)
+    assert not any('coding--' in ref for q in book.q.values() for ref in q['links'])
+    for key, body in book.pages.items():
+        if key not in book.stats['counts']:
+            continue
+        for row in BeautifulSoup(body, 'html.parser').select('.question'):
+            q = book.q[row['data-id']]
+            general = q['type'] == '通用'
+            assert len(row.select('.solution details')) == int(general), q['id']
+            assert row.select_one('.cue strong').text == ('回答要点' if general else '回答思路'), q['id']
+            assert row.select('.follow'), q['id']
+    assert len(topics)==28 and sum(bool(q['day']) for q in book.q.values())==100
+
+
 def check_navigation(book, sizes):
+    check_reader(book)
     assert set(sizes) == set(ASSETS) and all(type(n) == int and n > 0 for n in sizes.values())
     assert read('interview/selected.md') == book.selected_md
     assert read('README.md') == readme(book, sizes)
@@ -59,7 +83,7 @@ def check_pdf(name, file, anchors, book):
     import pymupdf as pdf
     with pdf.open(file) as doc:
         assert doc.metadata.get('title') and doc.get_toc() and not doc.needs_pass and not doc.embfile_count()
-        expected={'projects':6, 'sprint':7, 'checklist':1, 'engineering':1, 'research':1, 'preview':10}
+        expected={'projects':6, 'coding':1, 'sprint':7, 'checklist':1, 'engineering':1, 'research':1, 'preview':10}
         if name == 'diagrams':
             expected[name] = 1 + sum(map(len, DIAGRAMS.values()))
             # Each chart is a separate destination, with a link back to the index.
@@ -69,6 +93,10 @@ def check_pdf(name, file, anchors, book):
                 links = doc[n].get_links()
                 assert any(l.get('page') == 0 for l in links), n
                 assert any('--q-' in l.get('uri', '') for l in links), n
+        if name == 'coding':
+            urls={l.get('uri') for l in doc[0].get_links()}
+            for tag in BeautifulSoup(book.pages['coding'], 'html.parser').select('a[href]'):
+                assert tag['href'] in urls, tag
         if name in expected:
             assert len(doc)==expected[name]
         assert all(1<=n<=len(doc) for _,_,n in doc.get_toc())

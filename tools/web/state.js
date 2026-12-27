@@ -4,8 +4,12 @@ const checkIds = Q('li', articles.get('checklist')).map((_,i)=>'c'+(i+1));
 const modes = ['quick','full','custom','day','chain','opening','retry'];
 const fresh = () => ({
   version:2, stars:[], grade:{}, checks:[], done:[], extra:[],
-  prefs:{theme:'system',size:0,quiz:false}, spot:null, run:null, card:null
+  prefs:{theme:'system',size:0,quiz:false,focus:''}, spot:null, run:null, card:null
 });
+// An unfinished sixth-day session may still include questions now listed on day seven.
+function onDay(id,day) {
+  return pick(id).day===day || (day===6 && ['16-06','16-11','16-18','16-19'].includes(id));
+}
 function validate(input) {
   const unknown=new Set();
   const ok = (test, msg='文件中的记录格式不正确') => {if (!test) throw new Error(msg);};
@@ -53,7 +57,7 @@ function validate(input) {
       if(x.mode==='opening')ok(picked.length===1 && picked[0]===seq[0] && [30,60].includes(x.budget));
       else ok(picked.every(id=>seq.includes(id)));
     }
-    if (x.mode==='day') ok(x.day && picked.every(id=>pick(id).day===x.day || input.extra.includes(id) || input.done.includes(id)));
+    if (x.mode==='day') ok(x.day && picked.every(id=>onDay(id,x.day) || input.extra.includes(id) || input.done.includes(id)));
     else ok(x.day===0);
     return {...x,ids:picked,results};
   }
@@ -61,10 +65,12 @@ function validate(input) {
   const out=fresh();
   exact(input,Object.keys(out));
   const prefs=input.prefs;
-  exact(prefs,['theme','size','quiz']);
+  ok(object(prefs));
+  exact(prefs,validKey(prefs,'focus')?['theme','size','quiz','focus']:['theme','size','quiz']);
+  if(validKey(prefs,'focus'))ok(['','all',...projects].includes(prefs.focus),'所选项目无效');
   ok(['light','dark','system'].includes(prefs.theme) && typeof prefs.quiz==='boolean');
   integer(prefs.size,-1,3);
-  out.prefs={...prefs};
+  out.prefs={...out.prefs,...prefs};
   out.stars=ids(input.stars);
   out.grade=rating(input.grade);
   out.extra=ids(input.extra);
@@ -75,9 +81,9 @@ function validate(input) {
   if (input.spot!==null) {
     const s=input.spot;
     exact(s,['id','offset']);
-    ok(typeof s.id==='string' && targets.has(s.id), '阅读位置无效');
+    ok(typeof s.id==='string' && (targets.has(s.id)||oldCoding(s.id)), '阅读位置无效');
     integer(s.offset,-5000,2000000);
-    out.spot={...s};
+    out.spot=oldCoding(s.id)?{id:'coding',offset:0}:{...s};
   }
   out.run=deck(input.run,true);
   out.card=deck(input.card,false);

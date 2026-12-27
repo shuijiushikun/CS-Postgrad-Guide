@@ -19,6 +19,7 @@ function canonical(value) {
   let id=value;
   try{id=decodeURIComponent(id);}catch{return 'home';}
   if(!id || ['dots','leaf','right','active','library'].includes(id))return 'home';
+  if(oldCoding(id))return 'coding';
   if(id==='hits')return 'search';
   if(id==='open-questions--q-10-13' || /^(q-)?10-13$/.test(id))return anchor('10-09');
   const short=id.replace(/^q-/,'');
@@ -172,9 +173,10 @@ Object.assign(actions,{
     state.done=ids.every(id=>state.done.includes(id)) ? state.done.filter(id=>!ids.includes(id)) : unique([...state.done,...ids]);
     save();paintDays();
   },
+  'plan-mock':planMock,
   'day-resume':()=>{
-    if(state.run?.day && !state.run.done)navigate('mock',{play:true});
-    else if(state.done.length===100){mockMode='full';navigate('mock');}
+    if(pendingDay())navigate('mock',{play:true});
+    else if(!remainingDay())planMock();
     else startDay(remainingDay());
   },
   print:()=>{

@@ -67,8 +67,8 @@ function correction(id,exercise=false) {
   const url=new URL(data.repo+'/issues/new');
   const link=data.site+'#'+(bank.has(id)?anchor(id):id);
   url.searchParams.set('template',exercise?'exercise.md':'correction.md');
-  url.searchParams.set('title',(exercise?'[专项练习] ':'[纠错] ')+id);
-  url.searchParams.set('body',`关联题号或章节　${id}\n页面　${link}\n\n${exercise?'练习情境与限制条件\n\n建议追问与核对要点':'需要核对的句子\n\n建议修改和适用条件'}\n\n公开依据\n\n请勿提交真实简历、联系方式或受限材料。`);
+  url.searchParams.set('title',(exercise?'[补充练习] ':'[纠错] ')+id);
+  url.searchParams.set('body',`关联题号或章节　${id}\n页面　${link}\n\n${exercise?'想补充的内容\n\n建议的追问与回答要点':'需要核对的句子\n\n建议修改和适用条件'}\n\n公开依据\n\n请勿提交真实简历、联系方式或受限材料。`);
   return `<a class="minor" target="_blank" rel="noopener noreferrer" href="${esc(url.href)}">${exercise?'补充练习':'纠错'} ${art('out')}</a>`;
 }
 function addQuestionTools(node) {
@@ -116,7 +116,7 @@ function quizMode() {
   }
   applyPrefs();save();updateExpansion();
   if(keep) scrollBy(0,keep.getBoundingClientRect().top-top);
-  toast(state.prefs.quiz?'回答和提示已收起，先自己说一遍':'已恢复口述要点');
+  toast(state.prefs.quiz?'回答和提示已收起，先自己说一遍':'已显示回答要点');
 }
 function prepareChecks(article) {
   Q('li',article).forEach((li,i)=>{
@@ -150,15 +150,15 @@ function prepareProjects(article,key) {
   h.insertAdjacentHTML('afterend', `<div class="actions exercise">
     ${[30,60].map(t=>action('opening',art('clock')+(t===30?'30 秒概述':'1 分钟展开'),'btn',`data-project="${key}" data-time="${t}"`)).join('')}
     ${action('chain','练 8 道连续追问','btn primary',`data-project="${key}"`)}
-    <a href="#${key}--branch">易错分支</a></div>`);
+    <a href="#${key}--branch">可能的追问</a></div>`);
   const artStart=$('h2[id*="--tech-"]',article);
   $('h1',article).insertAdjacentHTML('afterend', `<div class="inline-nav">
-    <a href="#${artStart.id}">技术图解</a><a href="#project-${key}--opening">项目开场</a>
-    <a href="#${key}--practice">切换场景</a><a href="#${key}--map">知识地图</a>
-    <a href="#${key}--chain">模拟答辩</a>${download('diagrams','图册 PDF','atlas-link')}</div>`);
+    <a href="#${key}--h0">项目流程</a><a href="#${artStart.id}">技术图解</a><a href="#${key}--practice">动手试试</a>
+    <a href="#${key}--h2">简历写法</a><a href="#${key}--map">相关知识点</a>
+    <a href="#project-${key}">面试题</a><a href="#${key}--chain">模拟答辩</a>${download('diagrams','图册 PDF','atlas-link')}</div>`);
   const dest=['aster','ticketflow'].includes(key)?'engineering':'research';
   const first=$('h2[id$="--h2"]',article);
-  first.insertAdjacentHTML('afterend',`<p class="practice-note"><a href="#resume-${dest}">查看${dest==='engineering'?'工程':'科研'}方向的匿名样例</a>　只写亲自完成且能说明的工作。</p>`);
+  first.insertAdjacentHTML('afterend',`<p class="practice-note"><a href="#resume-${dest}">查看${dest==='engineering'?'工程':'科研'}方向的匿名样例</a>　</p>`);
 }
 function prepareChapter(article,key) {
   let nav='';
@@ -170,26 +170,40 @@ function prepareChapter(article,key) {
     } else if(key.startsWith('project-')) {
       const p=key.slice(8);
       nav+=p==='common'?'<a href="#projects">选项目</a>':`<a href="#${p}">业务流程</a><a href="#${$('h2[id*="--tech-"]',articles.get(p)).id}">技术图解</a><a href="#${p}--chain">连续追问</a>`;
-    } else nav+='<a href="#oral-index">口述索引</a>';
+    } else nav+='<a href="#oral-index">更多问法</a>';
     for (const n of Q('.question', article)) addQuestionTools(n);
   }
   if(key==='selected') {
+    for (const a of Q('li a',article)) {
+      const [id,...title]=txt(a).split('　');
+      const marker=document.createElement('span');
+      marker.textContent=id;
+      a.replaceChildren(marker,title.join('　'));
+    }
     nav='<a class="btn primary" href="#sprint">七天冲刺</a>'+action('chosen-cards','精选自测','btn')+download('selected','精选 PDF');
     for(const h of Q('h2[id*="--day-"]',article)){
       const day=Number(h.id.slice(-1));
-      h.insertAdjacentHTML('afterend',action('start-day','练习第 '+day+' 天','sub-btn',`data-day="${day}"`));
+      const focus=state.prefs.focus;
+      const scope=focus==='all'?'全部案例':focus?labels[focus]:'只练通用题';
+      const label='练习第 '+day+' 天'+(day>=6?' · '+scope:'');
+      h.insertAdjacentHTML('afterend',action('start-day',label,'sub-btn',`data-day="${day}"`)+
+        (day>=6?'<a class="sub-btn" href="#sprint">改选项目</a>':''));
     }
   }
   if(key==='projects') nav='<a href="#projects--diagrams">技术图解</a><a href="#project-common">项目通用问题</a><a href="#materials">简历与材料</a>'+download('defense','项目答辩 PDF');
   if(key==='checklist') prepareChecks(article);
-  if(key==='coding') nav=download(key,'机试 PDF')+'<a href="#coding--route">八个专题</a>';
+  if(key==='english') nav+='<a href="#spoken">自我介绍与口语练习</a>';
+  if(key==='open-questions') nav+='<a href="#situations">临场应对</a>';
+  if(key==='deep-learning') nav+='<a href="#ai">AI 常见考点</a>';
+  if(key==='project-common') nav+='<a href="#research-practice">科研项目怎么讲</a>';
+  if(key==='coding') article.insertAdjacentHTML('beforeend', '<div class="actions">'+download(key,'保存三个网站的链接 · PDF')+'</div>');
   if(key.startsWith('resume-')) {
     const k=key.slice(7);
     nav=download(k,'匿名 PDF','btn primary')+download(k+'-doc','空白 Word')+`<a href="#${key}--review">替换与追问</a>`;
   }
   if(key==='presentation') nav=download('slides','可编辑 PPTX','btn primary')+download('preview','PDF 预览');
   if(key==='materials') nav='<a class="btn primary" href="#resume-engineering">工程简历</a><a class="btn" href="#resume-research">科研简历</a><a class="btn" href="#presentation">汇报模板</a><a href="#checklist">准备清单</a>';
-  if(key==='contribute') nav=correction('home')+correction('coding',true);
+  if(key==='contribute') nav=correction('home')+correction('home',true);
   if(nav)$('h1',article).insertAdjacentHTML('afterend',`<div class="actions lead-actions">${nav}</div>`);
   if(key==='projects')prepareFigureIndex(article);
   if(projects.includes(key))prepareProjects(article,key);
@@ -214,11 +228,9 @@ function prepareChapter(article,key) {
       +action('save-figure',art('download')+'下载 SVG','sub-btn')+'</div>');
     $('svg',fig).addEventListener('click',()=>zoom(fig));
   }
-  for(const h of Q('h2[id*="--ex-"]',article)) {
-    h.insertAdjacentHTML('beforebegin','<div class="special-tools">'+correction(h.id,true)+'</div>');
-  }
+  if(Q('h2[id*="--ex-"]',article).length) article.insertAdjacentHTML('beforeend','<div class="special-tools">'+correction(key,true)+'</div>');
   if(packed) {
-    for(const a of Q('a[data-file]',article)) a.href=a.dataset.file;
+    for(const a of Q('a[data-file]',article)) a.href=localFile(a.dataset.file);
     for(const a of Q('a[href^="'+data.repo+'/tree/main/research/battery-soh"]',article)) a.href='research/battery-soh/';
     for(const a of Q('a[href^="'+data.repo+'/blob/main/"]',article)) {
       const path=a.href.slice((data.repo+'/blob/main/').length);
@@ -229,6 +241,19 @@ function prepareChapter(article,key) {
 function readChapter(key) {
   const article=articles.get(key).cloneNode(true);
   prepareChapter(article,key);
+  if(key==='coding') {
+    main.innerHTML='<div class="column"></div>';
+    for(const h of Q('h2',article)) {
+      const group=document.createElement('section');
+      group.className='site-link';
+      h.before(group);
+      group.append(h,h.nextElementSibling);
+    }
+    $('.column',main).append(article);
+    bookFlow=[article,...Q('h2',article)];
+    readerAnchor=activeQuestion='';
+    return;
+  }
   main.innerHTML=`<div class="reader-layout"><div class="reader-body">${readerTools(article,key)}</div>${toc(article,key)}</div>`;
   $('.reader-body',main).append(article);
   el('jump').onchange=e=>navigate(e.target.value);

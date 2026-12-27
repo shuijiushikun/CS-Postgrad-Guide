@@ -138,12 +138,9 @@ def serialize(article):
     return value
 
 
-def checklist(qid):
-    if qid.startswith('01-'):
-        return '先直接回应，再补一个真实细节。能接着用英语说明原因或限制吗？'
-    if qid.startswith(('11-', '12-', '13-', '14-', '15-', '16-', '08-')):
-        return '能区分亲手完成、团队完成和计划验证的部分吗？举一项有权展示的证据。'
-    return '能用一个真实选择或具体行动支撑判断吗？尚未做过的部分应当说成计划。'
+def topic_title(heading):
+    """Remove a numbered prefix, keeping the full text of unnumbered titles."""
+    return re.sub(r'^\d{2}\s+', '', plain(heading))
 
 
 def enrich_question(article, h, row, key):
@@ -160,11 +157,11 @@ def enrich_question(article, h, row, key):
     cue = row['cue']
     day = int(row['day'])
     assert row['level'] in LEVELS and 0 <= day <= 7 and cue and row['original']
-    kind = '口述要点' if has else '组织思路'
+    kind = '回答要点' if has else '回答思路'
     entry = soup(f'<section class="question" id="{question_url(qid)}" data-id="{qid}">'
                  f'<div class="q-meta"><span>{qid}</span><span>{row["level"]}</span>'
                  + (f'<a href="#selected--day-{day}">精选 · 第 {day} 天</a>' if day else '')
-                 + ('<span>结合自身经历</span>' if not has else '') + '</div>'
+                 + ('<span>结合个人经历</span>' if not has else '') + '</div>'
                  + f'<div class="solution"><p class="cue"><strong>{kind}</strong>　{ESC(cue)}</p></div></section>').section
     h.insert_before(entry)
     h.extract()
@@ -175,15 +172,13 @@ def enrich_question(article, h, row, key):
     for el in body:
         solution.append(el.extract())
     if row['original'] != '-':
-        solution.append(soup('<p><strong>原创追问</strong>　' + ESC(row['original']) + '</p>').p)
-    if not has:
-        solution.append(soup('<p class="verify"><strong>自查</strong>　' + checklist(qid) + '</p>').p)
+        solution.append(soup('<p><strong>补充追问</strong>　' + ESC(row['original']) + '</p>').p)
     for details in solution.select('details'):
         details.summary.string = '展开参考回答'
     follow = []
     for p in solution.select('p'):
         strong = p.find('strong')
-        if strong and plain(strong) in ['追问', '原创追问'] and plain(p).startswith(plain(strong)):
+        if strong and plain(strong) in ['追问', '补充追问'] and plain(p).startswith(plain(strong)):
             label = plain(strong)
             more = plain(p)[len(label):].strip()
             p['class'] = 'follow'
@@ -192,7 +187,7 @@ def enrich_question(article, h, row, key):
     assert follow and all(f[1] for f in follow), qid
     record = dict(id=qid, page=key, heading=topic['id'], topic=plain(topic), title=prompt[1],
                   type='通用' if has else '个人', level=row['level'], day=day, cue=cue,
-                  follow=follow, aliases=[], projects=[], related=[], links={}, source='主问题')
+                  follow=follow, aliases=[], projects=[], related=[], links={}, source='面试题')
     if qid == '10-09':
         record['aliases'].append('10-13')
     return record
@@ -200,19 +195,23 @@ def enrich_question(article, h, row, key):
 
 def selection(rows):
     lines = ['[返回指南](../README.md) · [在线自测](' + SITE + '#cards) · [七天冲刺](' + SITE + '#sprint)',
-             '# 精选 100 题', '从主问题中各选一次。先看题干尝试口述，再点题号核对详细回答或组织思路。'
-             '涉及个人经历的题目，请自己补充事实。', '## 怎样理解优先级',
-             '- **必会**　解释后续概念时反复用到的基础，或能串起多段项目介绍的问题。\n'
-             '- **进阶**　比较多个方案、解释适用条件或独立举出反例。\n'
-             '- **拓展**　依赖特定实现、较深入推导或个人方向的细节。',
-             '分级按知识依赖、迁移范围和解释难度编排，只表示复习建议。精选也包含适合深入追问的进阶题。']
+             '# 精选 100 题', '可以按天练，也可以直接找要复习的科目。点题号查看回答和追问。'
+             '最后两天各有 4 道项目通用题、5 道可选案例题。', '## 复习顺序',
+             '先看「必会」题，再看「进阶」题。「拓展」题可以挑跟自己方向相关的。只练简历上的项目，共 90 题。选一个案例是 92 题，全部选上是 100 题。']
     for i, (title, task) in enumerate(DAYS, 1):
         batch = [q for q in rows if q['day'] == i]
         lines.extend([f'<a id="day-{i}"></a>', f'## 第 {i} 天　{title}', f'{len(batch)} 题。{task}'])
         bullets = []
+        in_cases = False
         for q in batch:
-            title = q['title'].replace('[', r'\[').replace(']', r'\]')
-            bullets.append(f'- [{q["id"]}]({q["page"]}.md#q-{q["id"]})　{title}')
+            case = q['page'].removeprefix('project-')
+            if case in PROJECTS and not in_cases:
+                lines.extend(['\n'.join(bullets), '**选读案例**　可以只选和自己项目相关的题。'])
+                bullets.clear()
+                in_cases = True
+            prefix = LABELS[case] + ' · ' if in_cases else ''
+            title = prefix + q['title'].replace('[', r'\[').replace(']', r'\]')
+            bullets.append(f'- [{q["id"]}　{title}]({q["page"]}.md#q-{q["id"]})')
         lines.append('\n'.join(bullets))
     return '\n\n'.join(lines) + '\n'
 
@@ -245,7 +244,7 @@ class Book:
         self.chains = {}
         self.index_sections(pages)
         self.connect(pages)
-        self.stats = self.validate(pages, metadata)
+        self.stats = self.validate(pages)
         self.pages = {k: serialize(a) for k, a in pages.items()}
         self.titles = {k: plain(a.h1) for k, a in pages.items()}
         self.anchors = {a['id'] for page in pages.values() for a in [page] + page.select('[id]')}
@@ -272,10 +271,10 @@ class Book:
                 elements = list(in_section(h))
                 ids = [qid for el in elements for a in el.select('a[href]') for qid in qlinks(a)]
                 if '--ex-' in ref:
-                    self.special.append({'id': ref, 'title': plain(h), 'source': '原创专项练习', 'related': ids})
-                    link(ids, ref, '专项 · ' + plain(h)[3:].strip())
+                    self.special.append({'id': ref, 'title': plain(h), 'source': '拓展练习', 'related': ids})
+                    link(ids, ref, LABELS[key] + ' · ' + topic_title(h))
                 if key == 'atlas':
-                    link(ids, ref, '图解 · ' + plain(h)[3:].strip())
+                    link(ids, ref, '图解 · ' + topic_title(h))
                 if key in PROJECTS and ref.startswith(key + '--tech-'):
                     figure = h.find_next_sibling('figure')
                     slug = ref.split('--tech-')[1]
@@ -286,7 +285,7 @@ class Book:
                     for tr in h.find_next('table').select('tbody tr'):
                         pair = [i for a in tr.select('a') for i in qlinks(a)]
                         assert len(pair) >= 2, (key, pair)
-                        link(pair, ref, LABELS[key] + ' · 知识地图', key)
+                        link(pair, ref, LABELS[key] + ' · 相关面试题', key)
                 if key in PROJECTS and ref == key + '--chain':
                     chain = []
                     for li in h.find_next('ol').select('li'):
@@ -314,19 +313,25 @@ class Book:
                 idx = topic.index(qid)
             adjacent = topic[idx + 1:idx + 2] + topic[max(0, idx - 1):idx]
             q['related'] = list(dict.fromkeys(q['related'] + adjacent))
-            links = [f'<a href="#{k}">{ESC(v)}</a>' for k, v in q['links'].items()]
+            links = [f'<a href="#{k}">{ESC(v)}</a>' for k, v in q['links'].items()
+                     if q['page'] != 'project-common' or not k.endswith('--chain')]
+            if q['page'] == 'project-common' and any(k.endswith('--chain') for k in q['links']):
+                links.append('<a href="#projects--routes">按项目练追问</a>')
             links += [f'<a href="#{question_url(i)}" title="{ESC(self.q[i]["title"])}">关联 {i}</a>'
                       for i in q['related'][:2]]
             if links:
                 el = pages[q['page']].find(id=question_url(qid))
                 el.select_one('.solution').append(soup('<p class="connections">' + ' · '.join(links) + '</p>').p)
 
-    def validate(self, pages, metadata):
+    def validate(self, pages):
         q = list(self.q.values())
         assert sum(i['type'] == '通用' for i in q) == 404
         assert sum(i['page'] in COURSES for i in q) == 368
         assert len(set(i['id'] for i in q if i['day'])) == 100
-        assert [sum(i['day'] == n for i in q) for n in range(1, 8)] == [18, 20, 13, 19, 12, 13, 5]
+        assert [sum(i['day'] == n for i in q) for n in range(1, 8)] == [18, 20, 13, 19, 12, 9, 9]
+        for day in [6, 7]:
+            expected_pages = ['project-common'] * 4 + ['project-' + p for p in PROJECTS]
+            assert [i['page'] for i in q if i['day'] == day] == expected_pages
         assert '10-13' not in self.q
         assert len(pages['source-index'].select('tbody tr')) == 525
         assert len(pages['oral-index'].select('li')) == 239
@@ -342,18 +347,16 @@ class Book:
             charts = [h['id'] for h in pages[key].select('h2[id*="--tech-"]')]
             assert all(index_links.count(anchor) == 1 for anchor in charts), key
             assert charts == [f'{key}--tech-{part}' for part in DIAGRAMS[key]], key
-        assert len(pages['selected'].select('li a')) == 100
+        selected_links = pages['selected'].select('li a')
+        assert len(selected_links) == 100
+        for a in selected_links:
+            qid, = qlinks(a)
+            assert self.q[qid]['day'] and plain(a).endswith(self.q[qid]['title']), qid
         assert len(pages['checklist'].select('li')) == 14
-        assert len(self.special) == len({i['id'] for i in self.special}) == 36
+        assert len(self.special) == len({i['id'] for i in self.special}) == 28
         assert all(i['related'] for i in q)
-        extra = Counter({'主问题补充': sum(r['original'] != '-' for r in metadata),
-                         '项目主线': sum(len(ch) for ch in self.chains.values()),
-                         '项目分支': len(self.chains),
-                         '简历': sum(plain(x) == '原创追问' for k in ['resume-engineering','resume-research']
-                                   for x in pages[k].select('strong'))})
         return {'total': len(q), 'general': sum(i['type'] == '通用' for i in q), 'courses': 368,
-                'counts': dict(Counter(i['page'] for i in q)), 'original': sum(extra.values()),
-                'parts': dict(extra), 'exercises': len(self.special), 'levels': dict(Counter(i['level'] for i in q))}
+                'counts': dict(Counter(i['page'] for i in q)), 'exercises': len(self.special), 'levels': dict(Counter(i['level'] for i in q))}
 
 
 if __name__ == '__main__':

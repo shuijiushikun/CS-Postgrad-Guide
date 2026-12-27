@@ -15,7 +15,7 @@ LAYOUT = [
     ('英语与综合', ['english', 'open-questions', 'spoken', 'situations']),
     ('项目学习', ['projects'] + PROJECTS),
     ('项目答辩', DEFENSE),
-    ('机试与专项', ['coding', 'research-practice', 'ai']),
+    ('机试与面试准备', ['coding', 'research-practice', 'ai']),
     ('简历与汇报', ['materials', 'resume-engineering', 'resume-research', 'presentation', 'checklist']),
     ('索引与资料', ['source-index', 'oral-index', 'references', 'contribute'])
 ]
@@ -59,10 +59,6 @@ def clean_chapter(book, key, mini=False):
         h.insert(0, soup(f'<a class="number" href="{SITE}#{question_url(qid)}">{qid}</a>').a)
         h.append(soup(f'<span class="badge">{mark}</span>').span)
         node.decompose()
-    personal = a.select('.verify')
-    if personal:
-        for n in personal[1:]:
-            n.decompose()
     # Keep the index concise. Topic entries live in both the book and the online reader.
     if key == 'atlas':
         for h in a.select('h2'):
@@ -73,15 +69,15 @@ def clean_chapter(book, key, mini=False):
                 wrapper.append(part.extract())
     if key == 'projects' and mini:
         a.h1.string = '项目速览 · 按基础选方向'
-        a.find('p').replace_with(soup(f'<p class="brief"><a href="{SITE}">{TITLE}</a>　·　点项目名翻到相应页，点题号在线练习。</p>').p)
+        a.find('p').replace_with(soup(f'<p class="brief"><a href="{SITE}">{TITLE}</a>　·　点项目名翻到对应页，点题号在线练习。</p>').p)
         a.h1.find_next_sibling('p').insert_after(soup('<p class="quicklinks">' +
             ''.join(f'<a href="#{p}">0{i+2}　{n}</a>' for i,(p,n) in enumerate(zip(PROJECTS,['水下检测','鸟类检测','电池 SOH','Aster','TicketFlow']))) + '</p>').p)
     if key in PROJECTS:
         for p in a.select('p'):
-            if plain(p).startswith('完成后的简历示例'):
+            if plain(p).startswith('简历示例'):
                 p['class']='resume'
         if mini:
-            a.append(soup(f'<p class="brief"><a href="#projects">返回选项目</a>　·　<a href="#{key}--map">知识地图</a>　·　<a href="#{key}--chain">连续追问与计时练习</a></p>').p)
+            a.append(soup(f'<p class="brief"><a href="#projects">返回选项目</a>　·　<a href="#{key}--map">相关面试题</a>　·　<a href="#{key}--chain">连续追问与计时练习</a></p>').p)
     if key == 'checklist':
         for li in a.select('li'):
             li.insert(0,soup(CHECK).span)
@@ -89,6 +85,11 @@ def clean_chapter(book, key, mini=False):
     for i, svg in enumerate(svgs):
         body = body.replace(f'INLINEART{i}',svg)
     return body
+
+
+def case_label(q):
+    key = q['page'].removeprefix('project-')
+    return '选读 · ' + LABELS[key] + '　' if key in PROJECTS else ''
 
 
 def schedule(book):
@@ -100,11 +101,11 @@ def schedule(book):
         <div class="eyebrow">CS POSTGRAD GUIDE　 /　 七天冲刺　 /　 {n} OF 7</div>
         <h1>第 {n} 天　{topic}</h1>
         <p>{task}</p></div><p class="quicklinks">{links}　<a href="{SITE}#sprint">在线练习 ↗</a></p>
-        <table><thead><tr><th>完成</th><th>题号</th><th>本日口述　·　{len(rows)} 题</th><th>重练</th></tr></thead><tbody>'''
+        <table><thead><tr><th>完成</th><th>题号</th><th>今日题目　·　{len(rows)} 题</th><th>重练</th></tr></thead><tbody>'''
         for q in rows:
             num=q['id']
-            body+=f'<tr><td>{CHECK}</td><td><a class="number" href="{SITE}#{question_url(num)}">{num}</a></td><td>{escape(q["title"])}</td><td>{CHECK}</td></tr>'
-        body+='</tbody></table><h2>回顾与追加</h2><p class="note">记录需要补的条件、证据或例子。重练只作标记，不重复计入精选总数。</p><div class="writing"></div></section>'
+            body+=f'<tr><td>{CHECK}</td><td><a class="number" href="{SITE}#{question_url(num)}">{num}</a></td><td>{case_label(q)}{escape(q["title"])}</td><td>{CHECK}</td></tr>'
+        body+='</tbody></table><h2>再练一遍</h2><p class="note">哪道题没讲清楚？记下题号和想再复习的地方。</p><div class="writing"></div></section>'
         parts.append(body)
     return ''.join(parts)
 
@@ -116,9 +117,9 @@ def short_list(book):
         s=f'<article id="set-{n}"><h1>第 {n} 天　{topic}</h1><p class="note">共 {len(rows)} 题。{task}　<a href="#home">回题单</a></p>'
         for q in rows:
             qid = q['id']
-            label = '口述要点' if q['type']=='通用' else '组织思路'
+            label = '回答要点' if q['type']=='通用' else '回答思路'
             follow, question = q['follow'][0]
-            s+=f'''<section class="one"><span class="topic">{LABELS[q["page"]]}　/　{q["level"]}　·　{escape(q["topic"])}</span>
+            s+=f'''<section class="one"><span class="topic">{case_label(q) or LABELS[q["page"]]}　/　{q["level"]}　·　{escape(q["topic"])}</span>
              <h3><a href="{SITE}#{question_url(qid)}"><span class="number">{qid}</span>{escape(q["title"])}</a></h3>
              <p><strong>{label}</strong>　{escape(q["cue"])}</p>
              <p><strong>{follow}</strong>　{escape(question)}</p></section>'''
@@ -140,7 +141,7 @@ def contents(book):
     return f'''<section class="contents" id="toc"><h1>目录</h1>
         <p>点章名在本书内跳转。题干前蓝色题号可回到在线条目。课程与外部链接需要联网。</p>
         <div class="cols fixed"><div>{left}</div><div>{right}</div></div>
-        <p>精选、题目索引和口述自测不计入新增题量。全部主问题共 504 道，另有 {book.stats["exercises"]} 项原创专项练习与 {book.stats["original"]} 条原创追问。</p>
+        <p>通用题有参考回答。涉及个人经历的题目只提供思路和追问，回答时可以用自己的课程、项目或毕业设计举例。</p>
         </section>'''
 
 
@@ -151,12 +152,11 @@ def cover(book,kind):
     total=sum(counts.get(k,0) for k in keys)
     titles={**NAMES,'full':'计算机保研与<br>考研复试指南','defense':'项目答辩','coding':'机试备考','interview':'英语与综合面试'}
     brief={
-        'full':f'{total} 道主问题　 /　 5 个项目　 /　 {s["exercises"]} 项原创专项练习',
-        'selected':'7 天跨科题单，每题附口述要点或组织思路，并保留一条追问。',
+        'full':f'{total} 道面试题　 /　 8 门专业课　 /　 5 个项目',
+        'selected':'按七天分组，每题附回答提示和一道追问。',
         'interview':'29 道英语题与 31 道综合题。附简短表达练习与现场应对。',
-        'defense':'5 个项目，22 道通用问题与 54 道项目专项题。附科研表达和 AI 练习。',
-        'coding':'8 个专题与边界用例。附 C++17 短模板、Python 3 输入输出。',
-    }.get(kind,f'{total} 道主问题，含口述要点、详细解释与追问。')
+        'defense':'项目介绍、个人分工、遇到的困难和技术细节。可直接从 22 道项目通用问题开始。',
+    }.get(kind,f'{total} 道面试题，附回答要点和追问。')
     credit=f'''<div class="credit">
         <a href="{SITE}">{TITLE}</a>　·　{VERSION}　·　<a href="{SITE}#downloads">下载中心</a><br>
         shuijiushikun / CS-Postgrad-Guide　·　CC BY-NC-SA 4.0　·　电池示例代码 MIT</div>'''
@@ -167,19 +167,19 @@ def cover(book,kind):
     else:
         if kind=='selected':
             groups=[(f'set-{i}',f'第 {i} 天　{topic}',sum(q['day']==i for q in book.q.values())) for i,(topic,_) in enumerate(DAYS,1)]
-            intro='点题号可查看完整条目。必会关注基础依赖，进阶练比较与条件，拓展供方向性深入。分级代表编辑建议。涉及个人经历的问题请用自己的事实作答。'
+            intro='时间有限就先看「必会」题。最后两天用简历上的项目回答通用问题，五个案例按需选读。点题号可以查看详细回答。'
         elif len(keys)==1:
             doc=soup(book.pages[keys[0]])
             groups=[(h['id'],plain(h),None) for h in doc.select('h2[id]')]
-            intro='先用自己的话回答，再对照要点和易错条件。条目的蓝色题号和跨分册链接通往在线知识库。'
+            intro='点击下方的章节名跳转。想练习回答或收藏题目，可以点蓝色题号打开网页版。'
         else:
             groups=[(k,LABELS[k],counts.get(k)) for k in keys]
-            intro='点章名在本册内跳转，蓝色题号可回到在线条目。个人贡献、选择和完成程度请按本人经历作答。'
+            intro='点击章节名跳转到对应位置，点蓝色题号打开网页版。与个人经历有关的问题可以用自己的例子来回答。'
         entries=''.join(index_link(*g) for g in groups)
         cls='cols' if len(groups)>8 else ''
         rest=f'''<div class="directory"><h2>本册目录</h2><p>{intro}</p><div class="{cls}">{entries}</div></div>
           <div class="cover-links"><a href="{SITE}#{kind if kind in LABELS else keys[0]}">在线阅读 ↗</a>
-          <a href="{SITE}#mock">模拟面试 ↗</a> <a href="{SITE}#references">技术依据 ↗</a></div>'''
+          <a href="{SITE}#mock">模拟面试 ↗</a> <a href="{SITE}#references">参考资料 ↗</a></div>'''
     return f'<section id="home" class="cover"><div class="eyebrow">{FOOT}　 /　 {VERSION}</div><h1>{titles[kind]}</h1><p>{brief}</p>{rest}{credit}</section>'
 
 
@@ -205,7 +205,7 @@ def html_book(book,kind):
         body=''.join(clean_chapter(book,k,kind=='projects') for k in SETS[kind])
         if kind=='checklist':
             body=body.replace('</article>','<h2>还需确认</h2><div class="blank"></div><div class="blank"></div></article>')
-        elif kind!='projects':
+        elif kind not in ('projects', 'coding'):
             body=cover(book,kind)+(contents(book) if kind=='full' else '')+body
     klass={'projects':'mini','checklist':'checks'}.get(kind,kind)
     src=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>{title}</title>
@@ -268,7 +268,7 @@ def generate(page,book,out,kind):
         if doc.xref_xml_metadata():
             doc.del_xml_metadata()
         assert doc.get_toc() and all(1<=n<=len(doc) for lv,t,n in doc.get_toc())
-        check={'checklist':1,'sprint':7,'projects':6}.get(kind)
+        check={'checklist':1,'sprint':7,'projects':6,'coding':1}.get(kind)
         print(kind,len(doc),'pages',len(doc.get_toc()),'bookmarks',flush=True)
         assert not check or len(doc)==check, (kind,len(doc),[(t,n) for lv,t,n in doc.get_toc() if lv==1])
         doc.save(str(out/ASSETS[kind]),garbage=4,deflate=True)

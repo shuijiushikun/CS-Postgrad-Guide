@@ -2,33 +2,32 @@
 
 # 简历与材料
 
-匿名示例，按本人实际经历填写。下载 Word 后在自己的设备上改写。这里不需要提交简历或证明材料。
+有课程设计、实习或开发经历，可以先看工程简历。做过实验、读过论文并尝试复现的同学，可以参考科研简历。两份样例都已匿名，下载 Word 就能在本地填写。
 
-## 选一份结构
+## 简历样例与模板
 
 | 方向 | 网页阅读与追问 | 单页示例 | 可编辑空白模板 |
 | --- | --- | --- | --- |
-| 工程 | [业务流程、模块职责与故障验证](engineering.md) | [工程 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Resume-Engineering.pdf) | [工程 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx) |
-| 科研 | [研究问题、对照与证据边界](research.md) | [科研 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.1.0/CS-Postgrad-Guide-Resume-Research.pdf) | [科研 Word](templates/CS-Postgrad-Guide-Resume-Research.docx) |
+| 工程 | [查看工程简历](engineering.md) | [工程 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Resume-Engineering.pdf) | [工程 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx) |
+| 科研 | [查看科研简历](research.md) | [科研 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Resume-Research.pdf) | [科研 Word](templates/CS-Postgrad-Guide-Resume-Research.docx) |
 
-同一个项目，工程方向可以按一次用户操作来写，科研方向可以按一次可比较的实验来写。先选能拿出材料说明的部分，再决定篇幅。
+一个项目也能有两种写法。以图像识别为例，偏工程可以写自己怎样实现图片上传、模型推理和结果展示。偏科研可以写比较了哪些模型，怎样分析误检和漏检。选自己确实做过、也最能讲清楚的部分。
 
-## 哪些话可以写
+## 项目经历写到哪一步
 
-| 亲自做到哪一步 | 准确的动词 | 可以带去说明的材料 |
-| --- | --- | --- |
-| 看懂案例并整理流程 | 阅读、梳理、比较 | 自己画的流程图，注明参考来源 |
-| 做了方案，尚未运行 | 设计、推演、拟定 | 边界用例与预期变化，标明待验证 |
-| 跑通方法并记录实验条件 | 复现、测量、分析 | 运行记录、数据范围、复现差异 |
-| 实际接入系统并完成验证 | 接入、部署、监测 | 经许可可展示的环境与观测证据 |
+| 你做过什么 | 简历里怎么写 |
+| --- | --- |
+| 看过项目，整理了资料 | 留作复习笔记。想写进简历，可以先动手做其中一小部分。 |
+| 自己设计了方案，还没有运行 | 写清楚设计了哪些流程或测试用例，别把预期效果写成实验结果。 |
+| 跑通了实验 | 写用过的数据、比较的方法和自己观察到的结果。 |
+| 实现了一项功能 | 写清功能解决了什么问题，重点介绍你负责的部分和测试方法。 |
 
-同伴写了主要模块，自己补充实验时，可以把两句拆开。团队实现了「系统能力」。本人设计「对照条件」，完成「验证动作」，记录「有证据的结果」。删掉与自身经历不符的部分。
+比如主要功能由同学实现，你负责测试，就可以写“设计并执行重复提交和请求超时测试，检查同一笔申请是否被重复处理”。如果只设计了用例，就把“执行”和测试结论去掉。
 
 ## 带着简历练一遍
 
-1. 圈出每个动作的主语。讲清[我负责的部分](../interview/project-common.md#q-16-04)和协作接口。
-2. 在每一个结论旁边写下[能核对的证据](../interview/project-common.md#q-16-19)，缺一项就缩小结论。
-3. 合上材料讲一次[项目概述](../interview/project-common.md#q-16-01)。只有设计或复盘时，第一句就说明完成程度。
-4. 按[汇报材料](presentation.md)选择短讲或展开讲，最后核对[准备清单](checklist.md)。
+- 先试着[用半分钟介绍项目](../interview/project-common.md#q-16-01)，然后讲讲[自己具体做了什么](../interview/project-common.md#q-16-04)。
+- 看看简历上的数字。数据从哪里来？和哪种方法比？可以参考[如何解释项目结果](../interview/project-common.md#q-16-19)。
+- 如果需要汇报，下载[可编辑 PPT](presentation.md)。提交前再对照[面试准备清单](checklist.md)检查一遍。
 
 公开交流请使用空白模板或自行构造的示意数据。文档与模板采用 [CC BY-NC-SA 4.0](../LICENSE)。

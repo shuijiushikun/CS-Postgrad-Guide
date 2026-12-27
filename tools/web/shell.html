@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="按科目阅读计算机面试题和追问，按基础选择科研或工程项目。免费提供机试练习、简历模板、模拟面试与离线下载。">
+<meta name="description" content="按科目阅读计算机面试题和追问，按基础选择科研或工程项目。查找机试网站、下载简历模板，免费练习模拟面试。">
 <meta name="referrer" content="no-referrer">
 <title>@TITLE@</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23136b5b'/%3E%3Cpath d='M7 10L19 14L33 10V27L19 31L7 27Z' fill='white'/%3E%3Cpath d='M20 14V31' stroke='%23365ad8' stroke-width='2'/%3E%3C/svg%3E">
@@ -34,7 +34,7 @@
   <main id="active" tabindex="-1">
    <noscript>互动阅读需要启用 JavaScript。也可直接阅读 <a href="@REPO@">Markdown 文档</a>，或<a href="@FULL@">下载 PDF</a>。</noscript>
   </main>
-  <footer><a href="@REPO@" target="_blank" rel="noopener noreferrer">GitHub · shuijiushikun</a>　<a href="#contribute">纠错与贡献</a>　<a href="#references">技术依据</a>　<a href="#downloads">下载中心</a><br>文档与模板 CC BY-NC-SA 4.0　·　电池示例代码 MIT　·　@VERSION@</footer>
+  <footer><a href="@REPO@" target="_blank" rel="noopener noreferrer">GitHub · shuijiushikun</a>　<a href="#contribute">纠错与贡献</a>　<a href="#references">参考资料</a>　<a href="#downloads">下载中心</a><br>文档与模板 CC BY-NC-SA 4.0　·　电池示例代码 MIT　·　@VERSION@</footer>
  </div>
 </div>
 <dialog id="dialog" aria-labelledby="dlg-title"><header><h2 id="dlg-title"></h2><button data-act="close" class="icon" aria-label="关闭">@i-cross@</button></header><div id="panel"></div></dialog>
@@ -79,16 +79,24 @@
   <div class="hero-copy">
    <div class="kicker">CS POSTGRAD GUIDE</div>
    <h1>计算机保研与考研复试指南</h1>
-   <p><span><b>@TOTAL@</b> 道面试题</span><span><b>5</b> 个项目</span><span><b>@EX@</b> 项专项练习</span></p>
+   <p><span><b>@TOTAL@</b> 道面试题</span><span><b>5</b> 个项目</span><span><b>8</b> 门专业课</span></p>
   </div>
   <div class="start-grid">
-   <a class="btn primary" href="#selected">开始复习 @i-arrow@</a>
+   <a class="btn primary" href="#selected">精选 100 题 @i-arrow@</a>
    <a class="btn" href="#mock">@i-mic@模拟面试</a>
-   <a class="btn" href="#materials">@i-paper@简历与材料</a>
+   <a class="btn" href="#sprint">@i-day@七天冲刺</a>
    <a class="btn" href="#downloads">@i-download@<span>下载<em>中心</em></span></a>
   </div>
  </section>
  <div id="welcome-back"></div>
+ <nav class="launch" aria-label="按需要找资料">
+  <a href="#subjects">@i-book@<span>专业课面试</span></a>
+  <a href="#projects">@i-compass@<span>项目准备</span></a>
+  <a href="#english">@i-mic@<span>英语面试</span></a>
+  <a href="#open-questions">@i-list@<span>综合面试</span></a>
+  <a href="#coding">@i-code@<span>机试备考</span></a>
+  <a href="#materials">@i-paper@<span>简历与材料</span></a>
+ </nav>
  <section id="learn">
   <div class="section-title"><h2><a href="#projects">项目学习入口</a></h2><span class="project-tools"><a href="#projects--diagrams">@i-stack@ 技术图解<span> · @DIAGRAMS@ 张</span></a><a href="#projects">按基础选项目 @i-right@</a></span></div>
   <div class="routes">
@@ -122,7 +130,7 @@
 <path d="M64 49H70M64 53H70M13 60V63H22V60M60 60V63H69V60M79 28v16"/>
 </g></svg>
     <h3>时间序列</h3>
-    <a class="source" href="#deep-learning--q-08-20">RNN 与 LSTM @i-right@</a>
+    <a class="source" href="#deep-learning--part-17">RNN 与 LSTM @i-right@</a>
     <div class="project-links"><a href="#soh">电池健康状态估计 @i-arrow@</a></div>
    </div>
    <div class="route">
@@ -159,17 +167,16 @@
   </div>
  </section>
  <section id="subjects">
-  <div class="section-title"><h2>专业课</h2><a href="#search">按科目和优先级筛选 @i-right@</a></div>
+  <div class="section-title"><h2>专业课面试</h2><a href="#search">按科目和优先级筛选 @i-right@</a></div>
   <div class="directory">@COURSES@</div>
  </section>
  <section>
-  <div class="section-title"><h2>复习与表达</h2><a href="#sprint">七天冲刺 @i-right@</a></div>
+  <div class="section-title"><h2>面试练习</h2><a href="#cards">自测卡片 @i-right@</a></div>
   <div class="directory">@GUIDES@</div>
  </section>
  <section>
-  <div class="section-title"><h2>题库索引</h2><a href="#selected--h0">分级规则 @i-right@</a></div>
+  <div class="section-title"><h2>索引与参考资料</h2><a href="#search">搜索题库 @i-right@</a></div>
   <div class="directory">@INDEX@</div>
-  <p class="muted">精选 100 题来自主库。@GENERAL@ 道通用题有参考回答，另 @PERSONAL@ 道结合个人经历作答。专项练习和 @EXTRA@ 条原创追问单独编排，索引中的不同问法不重复计数。</p>
  </section>
  </div>
 </template>

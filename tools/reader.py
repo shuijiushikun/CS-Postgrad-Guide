@@ -74,15 +74,14 @@ SUBJECT_ICONS = dict(zip(COURSES, ['tree', 'chip', 'terminal', 'network', 'math'
 
 
 def navigation(book):
-    nav = link('home', '首页', 'home') + link('projects', '项目学习入口', 'compass', 'pin')
+    nav = link('home', '首页', 'home')
     nav += link('downloads', '下载中心', 'download')
     icons = {'selected': 'book', 'sprint': 'day', 'cards': 'layers', 'mock': 'mic', 'record': 'history',
-             'atlas': 'image', **SUBJECT_ICONS}
+             'atlas': 'image', 'projects': 'compass', 'coding':'code', 'english':'network', 'ai':'neural',
+             'open-questions':'list', 'materials':'paper', 'project-common':'folder', **SUBJECT_ICONS}
     for title, keys in GROUPS:
         nav += f'<h2>{title}</h2>'
         for key in keys:
-            if key in ('projects', 'downloads'):
-                continue
             n = book.stats['counts'].get(key)
             count = f'<small>{n}</small>' if n else ''
             art = icon(icons[key]) if key in icons else ''
@@ -112,10 +111,9 @@ def render(book, sizes, offline=False):
         TITLE=TITLE, VERSION=VERSION, REPO=REPO, FULL=DOWNLOAD + ASSETS['full'],
         NAV=navigation(book), COURSES=grid(book, COURSES),
         DIAGRAMS=sum(map(len, DIAGRAMS.values())),
-        GUIDES=grid(book, ['english','open-questions','project-common','coding','research-practice','spoken','ai','situations']),
+        GUIDES=grid(book, ['project-common','research-practice','spoken','situations','ai','checklist']),
         INDEX=grid(book, ['source-index','oral-index','atlas','references']),
-        TOTAL=book.stats['total'], EX=book.stats['exercises'], EXTRA=book.stats['original'],
-        GENERAL=book.stats['general'], PERSONAL=book.stats['total'] - book.stats['general'],
+        TOTAL=book.stats['total'],
         DATA=json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('<', r'\u003c'),
         PAGES='\n'.join(book.pages.values()))
     assert '</script' not in pieces['SCRIPT'].lower()
