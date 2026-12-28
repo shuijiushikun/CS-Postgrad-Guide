@@ -121,6 +121,9 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--solid);flex:none}
 .tools{gap:3px;margin-left:auto}
 .tools a{padding:7px 11px;font-weight:500}
 .tools a .i{font-size:16px}
+.tools .gh{gap:5px;white-space:nowrap;background:var(--sand);color:var(--amber);font-weight:650}
+.tools .gh .i{fill:var(--gold);stroke:var(--gold);stroke-width:1.3}
+.tools .gh:hover{background:var(--sand);color:var(--amber);border-color:var(--gold)}
 .tools .icon{margin-left:5px}
 .menu,#shade{display:none}
 .frame{max-width:1560px;display:grid;grid-template-columns:var(--side) minmax(0,1fr);margin:auto}
@@ -613,18 +616,22 @@ progress::-moz-progress-bar{background:var(--solid)}
  .btn,.rate,.switches button,.sub-btn{min-height:41px}
  .tools-inline .sub-btn{min-height:37px}
 }
+@media(max-width:720px){
+ .find kbd{display:none}
+}
 @media(max-width:650px){
  :root{--head:57px;--base:calc(16.5px + var(--step)*1.8px)}
  .workspace{padding-inline:17px}
  .top{gap:4px;padding:0 13px}
- .brand{font-size:17px;gap:7px}
+ .brand{font-size:17px;gap:7px;min-height:40px}
  .logo{width:29px;height:29px;border-radius:8px}
  .logo .i{width:19px;height:19px}
  .find{flex:none;background:transparent;border:0;border-radius:9px;color:var(--ink);padding:8px;min-width:39px;font-size:18px}
  .find:hover{background:var(--wash)}
  .tools{gap:0;margin:0}
- .tools .gh,.find span,.find kbd{display:none}
+ .find span{display:none}
  .tools a{padding:7px}
+ .tools .gh{gap:3px;padding:6px;font-size:13px}
  .tools a .i{font-size:17px}
  #home,.column{padding-top:17px}
  .section-title{margin:25px 0 12px}
@@ -697,10 +704,16 @@ progress::-moz-progress-bar{background:var(--solid)}
  #panel{padding:12px 16px 19px}
  dialog header{padding:9px 16px}
 }
-@media(max-width:370px){
+@media(max-width:385px){
  .top{gap:1px;padding-inline:9px}
  .brand{font-size:15px;gap:5px}
  .logo{width:25px;height:25px}
+ .tools .icon{margin-left:0}
+}
+@media(max-width:350px){
+ .brand .logo{display:none}
+}
+@media(max-width:370px){
  .workspace{padding-inline:12px}
  .section-title h2{font-size:18px}
  .reader-tools .sub-btn{font-size:12.5px;padding:4px}
