@@ -1,42 +1,87 @@
-"""Build the two public, single-page examples only from the public Markdown."""
-from pathlib import Path
-import re
-from markdown_it import MarkdownIt
-import pymupdf as pdf
+"""Keep approved Word files, print samples and previews together.
 
-ROOT = Path(__file__).resolve().parents[1]
-CSS = """
-@page{size:A4;margin:0} *{box-sizing:border-box}
-body{margin:0;color:#172d40;font:11.4pt/1.8 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-main{width:210mm;height:296.5mm;padding:15mm 18mm 12mm;position:relative}
-header{display:flex;align-items:center;justify-content:space-between;color:var(--a);font:600 10pt Arial,sans-serif;letter-spacing:2px}
-header i{display:inline-block;margin-right:9px;height:11px;width:11px;background:var(--a);border-radius:2px}
-h1{margin:13px 0 0;font-size:24pt;letter-spacing:1.6px;line-height:1.45}
-p{margin:7px 0;orphans:2;widows:2}
-h1+p{color:#516675;font-size:10pt;margin:3px 0 17px}
-h2{counter-increment:c;line-height:1.5;margin:17px 0 7px;padding-bottom:4px;border-bottom:1px solid #cad8df;font-size:12.8pt;color:var(--a)}
-h2:before{content:counter(c,decimal-leading-zero);font:600 10pt Arial;color:var(--a);margin-right:10px}
-strong{font-weight:700;color:#10283b}
-footer{position:absolute;bottom:12mm;right:18mm;left:18mm;display:flex;justify-content:space-between;font:9pt Arial,sans-serif;color:#526575}
-main[data-long="1"]{font-size:10.7pt;line-height:1.62}
-main[data-long="1"] h2{margin-top:12px}
+No original resume is read by this build. Only the six reviewed public files are
+copied. Updating any of them requires reviewing its matching exports as well.
 """
-def samples(page,out):
-    for name,title,accent in [('Engineering','工程方向简历','#155c9e'),('Research','科研方向简历','#086959')]:
-        src=(ROOT/'materials'/(name.lower()+'.md')).read_text(encoding='utf8')
-        md=src[src.index('# '+title):src.index('<!-- end-sample -->')]
-        body=MarkdownIt('commonmark',{'html':True}).render(md)
-        assert not re.search('<(?:img|a href|script|iframe|object)',body)
-        page.set_content(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>{CSS}</style>
-        <main style="--a:{accent}"><header><span><i></i>{name.upper()}</span> RÉSUMÉ &nbsp; / &nbsp; SAMPLE</header>
-        <article>{body}</article><footer><span>CS POSTGRAD GUIDE</span><span>CC BY-NC-SA 4.0</span></footer></main></html>''')
-        page.emulate_media(media='print')
-        gap='document.querySelector("footer").getBoundingClientRect().top-document.querySelector("article").getBoundingClientRect().bottom'
-        if page.evaluate(gap)<28:page.evaluate('document.querySelector("main").dataset.long="1"')
-        assert page.evaluate(gap)>=17, name
-        f=out/f'CS-Postgrad-Guide-Resume-{name}.pdf'
-        with pdf.open(stream=page.pdf(print_background=True,prefer_css_page_size=True,tagged=True),filetype='pdf') as d:
-            assert len(d)==1 and not d[0].get_images() and not d[0].get_links()
-            d.set_metadata({'title':title+' · 匿名示例','subject':'CC BY-NC-SA 4.0','author':'CS Postgrad Guide'})
-            d.set_toc([[1,title,1]])
-            d.save(str(f),garbage=4,deflate=True)
+import base64
+import hashlib
+import json
+import re
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+from catalog import ASSETS, ROOT, read
+
+KINDS = ('engineering', 'research')
+RESUMES = [k + suffix for k in KINDS for suffix in ('-doc', '-sample', '')]
+TEMPLATES = ROOT / 'materials/templates'
+CHECKS = 'materials/templates/resume-checksums.json'
+W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def previews(offline):
+    """Load on demand online. Keep both views available in standalone HTML."""
+    refs = {}
+    for kind in KINDS:
+        refs[kind] = {}
+        for state in ('blank', 'sample'):
+            relative = 'previews/' + kind + '-' + state + '.webp'
+            path = ROOT / 'docs' / relative
+            if offline:
+                url = 'data:image/webp;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+            else:
+                url = relative + '?v=' + digest(path)[:12]
+            refs[kind][state] = url
+    return refs
+
+
+def word_text(path, kind):
+    with ZipFile(path) as archive:
+        assert archive.testzip() is None
+        media = [f for f in archive.namelist() if f.startswith('word/media/')]
+        assert len(media) == (8 if kind == 'engineering' else 11)
+        pieces = []
+        for f in archive.namelist():
+            assert not re.search('comment|people|customXml|embedding|vba|thumbnail|externalLink', f, re.I)
+            if not f.endswith(('.xml', '.rels')):
+                continue
+            node = ElementTree.fromstring(archive.read(f))
+            assert not any(t.get('TargetMode') == 'External' for t in node)
+            assert not any(t.tag in {W + 'del', W + 'ins', W + 'instrText'} for t in node.iter())
+            if f == 'word/document.xml':
+                assert len(list(node.iter(W + 'picture'))) == int(kind == 'research')
+            pieces.extend(t.text or '' for t in node.iter(W + 't'))
+    text = ''.join(pieces)
+    assert not re.search(r'1[3-9]\d{9}|[\w.+-]+@[\w.-]+\.\w+|[A-Za-z]:[\\/]', text)
+    return text
+
+
+def verify_resumes():
+    verified = json.loads(read(CHECKS))
+    assert set(verified) == {ASSETS[k] for k in RESUMES if k not in KINDS}
+    for kind in KINDS:
+        labels = (['教育背景', '专业技能', '项目经历', '获奖荣誉'] if kind == 'engineering'
+                  else ['个人信息', '教育背景', '科研经历', '竞赛获奖', '荣誉奖项'])
+        for mode, suffix in [('blank', '-doc'), ('sample', '-sample')]:
+            name = ASSETS[kind + suffix]
+            evidence = verified[name]
+            f = TEMPLATES / name
+            assert evidence['sha256'] == digest(f), name
+            preview = ROOT / 'docs/previews' / (kind + '-' + mode + '.webp')
+            assert evidence['preview'] == digest(preview), preview
+            content = word_text(f, kind)
+            assert '河北工业大学' in content and '「手机号码」' in content
+            positions = [content.index(label) for label in labels]
+            assert positions == sorted(positions)
+            if mode == 'sample':
+                assert evidence['pdf'] == digest(TEMPLATES / ASSETS[kind])
+                sample = read('materials/' + kind + '.md').split('<!-- end-sample -->')[0]
+                titles = re.findall(r'^### (.+)$', sample, re.M)
+                assert len(titles) == 2 and all(t in content for t in titles)
+                for line in sample.splitlines():
+                    if line.startswith(('**项目介绍**', '**技术栈**', '**项目简介**', '**个人贡献**', '- **')):
+                        assert line.split('　', 1)[1].replace('**', '') in content, line[:15]

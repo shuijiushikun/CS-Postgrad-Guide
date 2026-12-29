@@ -2,14 +2,16 @@
 
 # 简历与材料
 
-有课程设计、实习或开发经历，可以先看工程简历。做过实验、读过论文并尝试复现的同学，可以参考科研简历。两份样例都已匿名，下载 Word 就能在本地填写。
+工程版适合写开发经历，科研版适合写课题和实验。两份都按 A4 单页排版，保留了河北工业大学的校名。科研版还带有校徽、学院页眉和照片位。
 
 ## 简历样例与模板
 
-| 方向 | 网页阅读与追问 | 单页示例 | 可编辑空白模板 |
+| 方向 | 空白模板 | 可编辑样例 | 查看排版 |
 | --- | --- | --- | --- |
-| 工程 | [查看工程简历](engineering.md) | [工程 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Resume-Engineering.pdf) | [工程 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx) |
-| 科研 | [查看科研简历](research.md) | [科研 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Resume-Research.pdf) | [科研 Word](templates/CS-Postgrad-Guide-Resume-Research.docx) |
+| [工程简历](engineering.md) | [空白 Word](templates/CS-Postgrad-Guide-Resume-Engineering.docx) | [样例 Word](templates/CS-Postgrad-Guide-Resume-Engineering-Sample.docx) | [样例 PDF](templates/CS-Postgrad-Guide-Resume-Engineering.pdf) |
+| [科研简历](research.md) | [空白 Word](templates/CS-Postgrad-Guide-Resume-Research.docx) | [样例 Word](templates/CS-Postgrad-Guide-Resume-Research-Sample.docx) | [样例 PDF](templates/CS-Postgrad-Guide-Resume-Research.pdf) |
+
+想从头填，下载空白 Word。想参考每段的长度，打开样例 Word，在原位置改成自己的经历。科研版换照片时，右键点照片框，选择“更改图片”。双击页眉或页脚可以改院名和联系方式。
 
 一个项目也能有两种写法。以图像识别为例，偏工程可以写自己怎样实现图片上传、模型推理和结果展示。偏科研可以写比较了哪些模型，怎样分析误检和漏检。选自己确实做过、也最能讲清楚的部分。
 

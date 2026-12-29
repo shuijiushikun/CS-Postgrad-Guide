@@ -13,7 +13,7 @@
 | 项目技术图 | `projects/flows/` 与 `tools/catalog.py` 中的 `DIAGRAMS` | 每节保留 `tech-名称` 锚点、读图说明、内嵌本地 SVG 和关联题。实现细节指向对应提交，推演与实测分开。图册和题目反向链接由这些小节生成。 |
 | 各主题练习 | `practice/` | 保留各节锚点，说明练习方法、可能的追问与技术依据。 |
 | 机试备考 | `coding/README.md` | 保留力扣 Hot 100、AtCoder 和 PGCode 三个入口及简短用途。 |
-| 简历与汇报 | `materials/` | 只使用匿名示意和空白模板。更新演示文稿时同步导出 PDF 预览，检查文档属性、外链、批注、备注和媒体。 |
+| 简历与汇报 | `materials/` | 只用已脱敏的空白模板和样例，保留获准展示的校名和校徽。更新 Word 后同步导出 PDF、网页预览和文字版，检查文档属性、外链、批注、备注和媒体。 |
 | 阅读器 | `tools/web/` 与 `tools/reader.py` | 编辑 CSS、脚本或模板，避免手改生成的 HTML。脚本和字体不依赖网络。 |
 | 文件名与出场顺序 | `tools/catalog.py` | 题目和资料页保持稳定的链接，分册、网站、下载中心与整包共用一份清单。 |
 
@@ -42,7 +42,9 @@ python tools/build.py all --out ../guide-downloads
 python tools/check.py --out ../guide-downloads
 ```
 
-已安装 Chrome 时可跳过安装浏览器，在 `build.py all` 命令末尾加 `--channel chrome`。单独运行 `books` 生成 PDF 和单页匿名样例。`package` 使用同一批刚生成的 PDF，复制公开模板、生成离线页面与 ZIP，并更新网站、下载表和 README 的下载段。不要混用不同批次文件。
+已安装 Chrome 时可跳过安装浏览器，在 `build.py all` 命令末尾加 `--channel chrome`。单独运行 `books` 生成各分册。`package` 使用同一批刚生成的 PDF，复制公开模板、生成离线页面与 ZIP，并更新网站、下载表和 README 的下载段。不要混用不同批次文件。
+
+两套简历分别提供空白 Word、样例 Word 和样例 PDF，统一从 `materials/templates/` 复制。网页预览是这四份 Word 的 A4 实排图，放在 `docs/previews/`。替换资料时用 Word 检查排版和换图，清理元数据，逐一检查所有内嵌图片和联系方式，再更新 `resume-checksums.json` 里的 SHA-256。校徽、题字等学校标识仅用于展示本校简历版式。
 
 项目速览保持每个项目一页。完整指南及项目答辩分册收录技术图，横向图册由 `tools/atlas.py` 单独排版。打印材料需核对目录页码、页边、书签、图表、中文字体与站内外链接。解压 ZIP 后，在断网环境打开「从这里开始.html」，试一次选题、追问、复盘和备份。脚本不会上传文件或发布版本。
 

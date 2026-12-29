@@ -1,0 +1,41 @@
+/* A4 previews are exported from Word, including on the offline reader. */
+.resume-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:1.2em 0 1.6em}
+.resume-options>section{display:flex;flex-direction:column;background:var(--wash);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.resume-link{display:flex;flex:1;flex-direction:column;align-items:stretch;text-decoration:none;font-size:14px;color:var(--muted);line-height:1.65}
+.resume-link strong{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:19px;line-height:1.5}
+.resume-link span{margin:4px 0 13px}
+.resume-link:hover strong{text-decoration:underline;text-underline-offset:4px}
+.resume-link img,.resume-page img{display:block;width:100%;height:auto;background:white;box-shadow:0 0 0 1px #102e351a,0 4px 15px #162f3c10}
+.resume-link img{margin-top:auto}
+.resume-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;gap:8px}
+.resume-files .btn{font-size:14px;min-width:0;gap:5px;justify-content:center;padding:8px 4px;line-height:1.4;min-height:39px}
+.resume-files .primary{grid-column:1/-1}
+.resume-files .i{width:15px;height:15px}
+.resume-preview{padding:12px clamp(10px,2vw,22px) 22px;border-radius:var(--r);background:var(--wash);border:1px solid var(--line);margin:1.3em 0 1.8em}
+.resume-bar,.resume-bar>div{display:flex;align-items:center;gap:4px}
+.resume-bar{justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.resume-bar>div{border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:3px}
+.resume-bar [data-view]{background:transparent;padding:7px 12px;line-height:1.45;border-radius:7px;font-size:14px;color:var(--muted);border:0}
+.resume-bar [aria-pressed=true]{background:var(--solid);color:white;font-weight:650}
+.resume-bar [aria-pressed=false]:hover{background:var(--wash);color:var(--ink)}
+.resume-bar .resume-zoom{background:transparent;border-color:transparent;color:var(--blue);padding:7px 5px}
+.resume-page{display:block;cursor:zoom-in;padding:0;background:none;border:0;width:100%;border-radius:0}
+dialog.resume-dialog{width:min(97vw,1280px);max-height:95dvh}
+.resume-dialog #panel{padding:0;overflow:hidden;max-height:none}
+.resume-viewport{background:var(--wash);height:calc(94dvh - 74px);overflow:auto;overscroll-behavior:contain}
+.resume-viewport img{display:block;width:max(960px,100%);max-width:1251px;height:auto;margin:auto}
+.resume-pan{display:none}
+@media(max-width:960px){
+ .resume-pan{display:block;font-size:13px;color:var(--muted);margin:0;padding:6px 16px;background:var(--wash)}
+ .resume-viewport{height:calc(94dvh - 110px)}
+}
+@media(max-width:700px){
+ .resume-options{grid-template-columns:minmax(0,1fr);gap:20px}
+ .resume-options>section{padding:14px}
+ .resume-link img{width:min(100%,300px);margin:0 auto}
+ .resume-bar{gap:4px}
+ .resume-bar [data-view]{font-size:13px;padding:7px}
+ .resume-bar .resume-zoom{font-size:13px;padding:6px 0}
+ .resume-preview{padding:8px 8px 12px}
+ .resume-dialog h2{font-size:16px}
+}

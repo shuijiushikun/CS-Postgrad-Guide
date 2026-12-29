@@ -2,7 +2,7 @@
 
 # 项目案例
 
-刚开始准备，可以先看[三条学习路线](../learning/README.md)。简历上已经有项目，可以直接练[项目通用 22 题](../interview/project-common.md)。也可以[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Projects.pdf)。
+刚开始准备，可以先看[三条学习路线](../learning/README.md)。简历上已经有项目，可以直接练[项目通用 22 题](../interview/project-common.md)。也可以[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide-Projects.pdf)。
 
 <a id="h4"></a>
 
@@ -59,7 +59,7 @@
 
 ## 项目技术图解
 
-[下载项目技术图册 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Project-Atlas.pdf) · 每张图都附有对应面试题。工程图依据公开仓库，电池图依据精简实现，检测图用公开模型配置与示意样本。
+[下载项目技术图册 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide-Project-Atlas.pdf) · 每张图都附有对应面试题。工程图依据公开仓库，电池图依据精简实现，检测图用公开模型配置与示意样本。
 
 | 项目 | 从业务到技术 |
 | --- | --- |

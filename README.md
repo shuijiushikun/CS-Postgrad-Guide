@@ -6,7 +6,7 @@
 
 共 **504 道面试题**，其中 404 道附参考回答。涉及个人经历的问题提供回答思路和追问。时间紧，可以先看精选 100 题。
 
-[完整 PDF · 6.56 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide.pdf) · [精选 100 PDF · 901.5 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-100.pdf) · [6 页项目速览 · 595.0 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Projects.pdf) · [项目技术图册 · 1.72 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Project-Atlas.pdf) · [离线 HTML · 1.86 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide.html) · [完整资料 ZIP · 14.96 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide.zip)
+[完整 PDF · 7.17 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide.pdf) · [精选 100 PDF · 901.5 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide-100.pdf) · [6 页项目速览 · 590.7 KiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide-Projects.pdf) · [项目技术图册 · 1.72 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide-Project-Atlas.pdf) · [离线 HTML · 2.86 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide.html) · [完整资料 ZIP · 17.38 MiB](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.1/CS-Postgrad-Guide.zip)
 
 <!-- /downloads -->
 

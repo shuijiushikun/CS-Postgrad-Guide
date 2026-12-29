@@ -132,10 +132,8 @@ article[id^=project-] > p:last-child{break-after:auto}
 .mini .quicklinks a{margin-right:2.8mm}
 
 /* Keep short sections with their context and leave room for notes. */
-article[id^=resume-] h2{font-size:12.7pt;margin:3mm 0 1.1mm}
-article[id^=resume-] p{line-height:1.48;margin:1.4mm 0}
-article[id^=resume-] td,article[id^=resume-] th{font-size:9.3pt;padding:1.25mm 1.6mm}
-article[id^=resume-] .scroll{margin:1.8mm 0;break-inside:avoid}
+.cv-sheet h1{font-size:18pt;padding-bottom:2mm;margin-bottom:2mm}
+.cv-sheet p{margin:0;font-size:10pt}
 article[id^=project-]:where(:not(#project-common)) .question{margin-bottom:2.6mm}
 article[id^=project-]:where(:not(#project-common)) h2{margin:4.2mm 0 1.8mm}
 article[id^=project-]:where(:not(#project-common)) p{margin:1.4mm 0;line-height:1.54}

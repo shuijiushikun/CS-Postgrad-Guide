@@ -11,8 +11,9 @@ from catalog import (ASSETS, DOWNLOAD, FIGURES, NAME, PATHS, PROJECT_ART, REPO, 
                      SITE, TITLE, VERSION, downloads, put, read, size_label)
 from content import Book
 from reader import render, website
+from samples import RESUMES, verify_resumes
 
-TEMPLATES = ['engineering-doc', 'research-doc', 'slides', 'preview']
+TEMPLATES = [*RESUMES, 'slides', 'preview']
 BATTERY = ['LICENSE', 'requirements.txt', 'data_loader.py', 'losses.py', 'lstm_forecast.py',
            'lstm_gates.py', 'mlp_regression.py', 'models.py', 'nasa_capacity.py', 'preprocessing.py',
            'sliding_window.py', 'soh_experiment.py']
@@ -143,6 +144,7 @@ def archive(book,out,sizes,md,downloads_md):
 
 
 def package(book,out):
+    verify_resumes()
     for key in TEMPLATES:
         filename=ASSETS[key]
         origin=ROOT/'materials/templates'/filename
@@ -197,7 +199,6 @@ def main():
     if args.task in ['all','books']:
         from playwright.sync_api import sync_playwright
         from printing import generate,SETS
-        from samples import samples
         with sync_playwright() as pw:
             browser=pw.chromium.launch(channel=args.channel,headless=True)
             page=browser.new_page()
@@ -207,7 +208,6 @@ def main():
                 generate(page,book,out,kind)
             from atlas import project_atlas
             project_atlas(page,book,out)
-            samples(page,out)
             browser.close()
     if args.task in ['all','package']:
         package(book,out)

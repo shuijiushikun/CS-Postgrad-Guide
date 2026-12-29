@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 import pymupdf as pdf
-from catalog import (ASSETS, COURSES, DAYS, DEFENSE, FILES, ITEMS, LABELS, PATHS,
+from catalog import (ASSETS, COURSES, DAYS, DEFENSE, DOWNLOAD, FILES, ITEMS, LABELS, PATHS,
                      PROJECTS, ROOT, ROUTES, SITE, TITLE, VERSION, question_url, read)
 from content import Book, plain, soup
 
@@ -78,6 +78,14 @@ def clean_chapter(book, key, mini=False):
                 p['class']='resume'
         if mini:
             a.append(soup(f'<p class="brief"><a href="#projects">返回选项目</a>　·　<a href="#{key}--map">相关面试题</a>　·　<a href="#{key}--chain">连续追问与计时练习</a></p>').p)
+    if key in ('resume-engineering', 'resume-research'):
+        # Reserve a dedicated page. Its original single-page Word export is
+        # placed as a vector PDF after Chromium has resolved the book's links.
+        name = key.removeprefix('resume-')
+        downloads = '　 ·　 '.join(f'<a href="{DOWNLOAD}{ASSETS[name+suffix]}">{label}</a>'
+                                  for suffix, label in [('-doc','空白 Word'), ('-sample','样例 Word'), ('','样例 PDF')])
+        return (f'<article id="{key}" class="cv-sheet"><h1>{plain(a.h1)}</h1>'
+                f'<p>{downloads}　 ·　 <a href="{SITE}#{key}--review">填写建议和追问 ↗</a></p></article>')
     if key == 'checklist':
         for li in a.select('li'):
             li.insert(0,soup(CHECK).span)
@@ -268,6 +276,16 @@ def generate(page,book,out,kind):
         if doc.xref_xml_metadata():
             doc.del_xml_metadata()
         assert doc.get_toc() and all(1<=n<=len(doc) for lv,t,n in doc.get_toc())
+        if kind == 'full':
+            pages = {name:n-1 for level,name,n in doc.get_toc() if level == 1}
+            for resume in ('engineering','research'):
+                sheet = doc[pages[book.titles['resume-' + resume]]]
+                with pdf.open(ROOT / 'materials/templates' / ASSETS[resume]) as master:
+                    assert len(master) == 1
+                    # Keep the title, links and manual footer outside the page image.
+                    rect = pdf.Rect(0, 119, sheet.rect.width, sheet.rect.height - 56)
+                    assert not any(pdf.Rect(b[:4]).intersects(rect) for b in sheet.get_text('blocks'))
+                    sheet.show_pdf_page(rect, master, 0, keep_proportion=True)
         check={'checklist':1,'sprint':7,'projects':6,'coding':1}.get(kind)
         print(kind,len(doc),'pages',len(doc.get_toc()),'bookmarks',flush=True)
         assert not check or len(doc)==check, (kind,len(doc),[(t,n) for lv,t,n in doc.get_toc() if lv==1])

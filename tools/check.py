@@ -13,6 +13,7 @@ from build import MATERIALS, START, TEMPLATES, guide, local_md, menu, readme
 from catalog import ASSETS, DIAGRAMS, DOWNLOAD, NAME, ROOT, ROUTES, SITE, read
 from content import Book, MD
 from reader import render
+from samples import verify_resumes
 
 
 def check_reader(book):
@@ -63,12 +64,19 @@ def check_learning(site, book):
 
 def check_navigation(book, sizes):
     check_reader(book)
+    verify_resumes()
     assert set(sizes) == set(ASSETS) and all(type(n) == int and n > 0 for n in sizes.values())
     assert read('interview/selected.md') == book.selected_md
     assert read('README.md') == readme(book, sizes)
     assert read('DOWNLOADS.md') == menu(book, sizes)
     site = render(book, sizes)
     check_learning(site, book)
+    data = json.loads(site.split('<script type="application/json" id="data">', 1)[1].split('</script>', 1)[0])
+    assert set(data['resumes']) == {'engineering', 'research'}
+    for kind, views in data['resumes'].items():
+        assert set(views) == {'blank', 'sample'}
+        for state, url in views.items():
+            assert re.fullmatch(r'previews/' + kind + '-' + state + r'\.webp\?v=[a-f0-9]{12}', url)
     assert read('docs/index.html') == site
     ids = re.findall(r' id="([^"]+)"', site.split('<script')[0])
     assert len(ids) == len(set(ids)), Counter(ids).most_common(3)
@@ -141,11 +149,21 @@ def check_pdf(name, file, anchors, book):
                     assert link['kind'] in (pdf.LINK_NAMED,pdf.LINK_GOTO) and 0<=link.get('page',-1)<len(doc), (name,p.number,link)
         if name=='full':
             assert set(book.q)<=qids
+            pages = {name:n-1 for level,name,n in doc.get_toc() if level == 1}
+            for kind in ('engineering', 'research'):
+                sheet = doc[pages[book.titles['resume-' + kind]]]
+                with pdf.open(ROOT / 'materials/templates' / ASSETS[kind]) as master:
+                    assert ''.join(master[0].get_text().split()) in ''.join(sheet.get_text().split())
+                urls = {link.get('uri') for link in sheet.get_links()}
+                assert {DOWNLOAD + ASSETS[kind+s] for s in ('', '-doc', '-sample')} <= urls
         if name in ['selected','sprint']:
             assert {k for k,q in book.q.items() if q['day']}==qids
         if name in ('engineering','research'):
-            assert not doc[0].get_images() and not doc[0].get_links()
-            assert '匿名示例' in doc[0].get_text()
+            page = doc[0]
+            assert not page.get_links() and not list(page.annots()) and not list(page.widgets())
+            assert '匿名示例' in doc.metadata['title'] and '河北工业大学' in page.get_text()
+            assert len(page.get_images()) == (8 if name == 'engineering' else 11)
+            assert abs(page.rect.width - 595.3) < 1 and abs(page.rect.height - 841.9) < 1
         print(name,len(doc),'pages')
 
 

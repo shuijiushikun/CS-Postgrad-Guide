@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / 'tools'
-VERSION = 'v2.2.0'
+VERSION = 'v2.2.1'
 TITLE = '计算机保研与考研复试指南'
 NAME = 'CS-Postgrad-Guide'
 SITE = 'https://shuijiushikun.github.io/' + NAME + '/'
@@ -87,10 +87,12 @@ ITEMS.extend([
     ('专题分册', 'interview', '-Interview.pdf', '英语与综合', '英语问答、个人经历、报考规划与临场应对'),
     ('专题分册', 'defense', '-Defense.pdf', '项目答辩', '五个项目的原理、图解和面试问题，附科研与 AI 练习'),
     ('专题分册', 'coding', '-Coding.pdf', '机试备考', '力扣 Hot 100、AtCoder 和 PGCode 的使用建议与直达链接'),
-    ('简历与汇报', 'engineering', '-Resume-Engineering.pdf', '工程简历样例', '一页简历，展示如何写清项目功能和个人分工'),
-    ('简历与汇报', 'engineering-doc', '-Resume-Engineering.docx', '工程简历模板', '可编辑空白 Word，按本人实际经历填写'),
-    ('简历与汇报', 'research', '-Resume-Research.pdf', '科研简历样例', '一页简历，展示如何介绍研究方法和实验结果'),
-    ('简历与汇报', 'research-doc', '-Resume-Research.docx', '科研简历模板', '可编辑空白 Word，按本人实际经历填写'),
+    ('简历与汇报', 'engineering-doc', '-Resume-Engineering.docx', '工程简历空白模板', '居中姓名、横排联系方式，预留两段开发项目'),
+    ('简历与汇报', 'engineering-sample', '-Resume-Engineering-Sample.docx', '工程简历可编辑样例', '参考项目介绍和分工的写法，直接替换成自己的经历'),
+    ('简历与汇报', 'engineering', '-Resume-Engineering.pdf', '工程简历样例', '单页排版，含专业技能、两段项目经历和获奖荣誉'),
+    ('简历与汇报', 'research-doc', '-Resume-Research.docx', '科研简历空白模板', '河北工业大学校徽、学院页眉、照片位和双栏竞赛获奖'),
+    ('简历与汇报', 'research-sample', '-Resume-Research-Sample.docx', '科研简历可编辑样例', '两段科研经历，分开写项目简介和个人贡献'),
+    ('简历与汇报', 'research', '-Resume-Research.pdf', '科研简历样例', '单页排版，含时序预测和图像检测两段实验'),
     ('简历与汇报', 'slides', '-Presentation.pptx', '面试汇报模板', '可编辑演示文稿，含科研、工程两种项目页'),
     ('简历与汇报', 'preview', '-Presentation.pdf', '汇报模板预览', '逐页查看 10 页版式与填写提示'),
     ('冲刺与准备', 'sprint', '-Sprint.pdf', '七天冲刺表', '按天勾选复习进度，项目案例可选'),

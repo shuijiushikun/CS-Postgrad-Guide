@@ -168,6 +168,52 @@ function prepareProjects(article,key) {
   const first=$('h2[id$="--h2"]',article);
   first.insertAdjacentHTML('afterend',`<p class="practice-note"><a href="#resume-${dest}">查看${dest==='engineering'?'工程':'科研'}方向的匿名样例</a>　</p>`);
 }
+// These previews come from the same Word documents as the downloads.
+function resumeFiles(kind) {
+  return download(kind+'-doc','空白 Word','btn primary') + download(kind+'-sample','样例 Word') + download(kind,'样例 PDF');
+}
+function resumeChoice(article) {
+  const cards=document.createElement('div');
+  cards.className='resume-options';
+  for (const [kind,detail] of [['engineering','横排联系方式 · 两段开发项目'],['research','校徽和照片位 · 两段科研经历']]) {
+    const title=labels['resume-'+kind];
+    const item=document.createElement('section');
+    item.innerHTML=`<a class="resume-link" href="#resume-${kind}">
+      <strong>${title}${art('right')}</strong><span>${detail}</span>
+      <img loading="lazy" width="1251" height="1769" alt="${title}单页样例，查看样例和空白版式">
+      </a><div class="resume-files">${resumeFiles(kind)}</div>`;
+    $('img',item).src=data.resumes[kind].sample;
+    cards.append(item);
+  }
+  $('.scroll',article).replaceWith(cards);
+}
+function resumePreview(article,kind) {
+  const box=document.createElement('div');
+  box.className='resume-preview';
+  const title=labels['resume-'+kind];
+  box.innerHTML=`<div class="resume-bar">
+    <div role="group" aria-label="选择简历预览"><button type="button" data-view="sample">填写样例</button>
+    <button type="button" data-view="blank">空白模板</button></div>
+    <button type="button" class="sub-btn resume-zoom">${art('zoom')}放大查看</button></div>
+    <button type="button" class="resume-page"><img width="1251" height="1769" alt=""></button>`;
+  const page=$('.resume-page',box), img=$('img',page);
+  const options=Q('button[data-view]',box);
+  const choose=b=>{
+    for(const button of options)button.setAttribute('aria-pressed',String(b===button));
+    img.src=data.resumes[kind][b.dataset.view];
+    img.alt=title+' · '+txt(b);
+    page.setAttribute('aria-label','放大查看'+img.alt);
+  };
+  for(const b of options)b.onclick=()=>choose(b);
+  choose(options[0]);
+  page.onclick=$('.resume-zoom',box).onclick=()=>{
+    modal(img.alt,`<p class="resume-pan">可上下左右滑动查看整页</p><div class="resume-viewport" role="region" aria-label="滚动查看简历" tabindex="0"></div>`,'resume-dialog');
+    const viewport=$('.resume-viewport',panel);
+    viewport.append(img.cloneNode());
+    viewport.focus({preventScroll:true});
+  };
+  $('h1',article).nextElementSibling.after(box);
+}
 function prepareChapter(article,key) {
   let nav='';
   if(key==='learning' || key.startsWith('route-'))prepareLearning(article,key);
@@ -208,10 +254,14 @@ function prepareChapter(article,key) {
   if(key==='coding') article.insertAdjacentHTML('beforeend', '<div class="actions">'+download(key,'保存三个网站的链接 · PDF')+'</div>');
   if(key.startsWith('resume-')) {
     const k=key.slice(7);
-    nav=download(k,'匿名 PDF','btn primary')+download(k+'-doc','空白 Word')+`<a href="#${key}--review">替换与追问</a>`;
+    resumePreview(article,k);
+    nav=resumeFiles(k)+`<a href="#${key}--review">填写建议和追问</a>`;
   }
   if(key==='presentation') nav=download('slides','可编辑 PPTX','btn primary')+download('preview','PDF 预览');
-  if(key==='materials') nav='<a class="btn primary" href="#resume-engineering">工程简历</a><a class="btn" href="#resume-research">科研简历</a><a class="btn" href="#presentation">汇报模板</a><a href="#checklist">准备清单</a>';
+  if(key==='materials') {
+    resumeChoice(article);
+    nav='<a class="btn primary" href="#resume-engineering">工程简历</a><a class="btn" href="#resume-research">科研简历</a><a href="#presentation">汇报模板</a><a href="#checklist">准备清单</a>';
+  }
   if(key==='contribute') nav=correction('home')+correction('home',true);
   if(nav)$('h1',article).insertAdjacentHTML('afterend',`<div class="actions lead-actions">${nav}</div>`);
   if(key==='projects')prepareFigureIndex(article);

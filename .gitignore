@@ -6,6 +6,8 @@
 *.pptx
 !materials/templates/CS-Postgrad-Guide-Resume-Engineering.docx
 !materials/templates/CS-Postgrad-Guide-Resume-Research.docx
+!materials/templates/CS-Postgrad-Guide-Resume-Engineering-Sample.docx
+!materials/templates/CS-Postgrad-Guide-Resume-Research-Sample.docx
 !materials/templates/CS-Postgrad-Guide-Presentation.pptx
 *.zip
 *.7z
@@ -22,6 +24,8 @@
 *.log
 *.pdf
 !materials/templates/CS-Postgrad-Guide-Presentation.pdf
+!materials/templates/CS-Postgrad-Guide-Resume-Engineering.pdf
+!materials/templates/CS-Postgrad-Guide-Resume-Research.pdf
 *.mp4
 *.jpg
 *.png

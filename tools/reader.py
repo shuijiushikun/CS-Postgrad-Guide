@@ -7,6 +7,7 @@ from pathlib import Path
 from catalog import (ASSETS, COURSES, DAYS, DIAGRAMS, DOWNLOAD, GROUPS, LABELS, PATHS, PROJECTS,
                      REPO, ROOT, SITE, TITLE, VERSION, downloads, put, read)
 from content import Book, soup
+from samples import previews
 
 ART = {
     'tree': 'M9 3H15V9H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 9V12M5 16V12H19V16',
@@ -119,10 +120,11 @@ def render(book, sizes, offline=False):
     data = dict(version=VERSION, title=TITLE, site=SITE, repo=REPO, labels=LABELS,
                 titles=book.titles, courses=COURSES, projects=PROJECTS, days=DAYS, offline=offline,
                 questions=list(book.q.values()), chains=book.chains, special=book.special,
-                stats=book.stats, assets=downloads(sizes))
+                stats=book.stats, assets=downloads(sizes), resumes=previews(offline))
     pieces = dict(
+        IMAGES="data:" if offline else "'self' data:",
         SCRIPT='\n\n'.join(read(WEB / (f + '.js')) for f in SCRIPTS),
-        STYLE='\n'.join(read(WEB / f) for f in ['campus.css', 'style.css', 'learning.css']),
+        STYLE='\n'.join(read(WEB / f) for f in ['campus.css', 'style.css', 'learning.css', 'resumes.css']),
         ICONS=SYMBOLS, CAMPUS=read(WEB / 'campus.svg'), LAB=lab_links(book),
         TITLE=TITLE, VERSION=VERSION, REPO=REPO, FULL=DOWNLOAD + ASSETS['full'],
         NAV=navigation(book), COURSES=grid(book, COURSES),
