@@ -114,6 +114,7 @@ function timeText(ms) {
 function setView(title=labels[current]) {
   document.title = current === 'home' ? data.title : title + ' · ' + data.title;
   const parent = projects.includes(current) || current.startsWith('project-') && current!=='project-common' ? 'projects'
+    : current.startsWith('route-') ? 'learning'
     : ['resume-engineering','resume-research','presentation'].includes(current) ? 'materials'
     : ({spoken:'english',situations:'open-questions','research-practice':'project-common'})[current];
   for (const a of Q('a',side)) {

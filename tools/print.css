@@ -88,6 +88,8 @@ article[id^=project-] > p:last-child{break-after:auto}
 .index-link{display:block;font-size:10.4pt;line-height:1.45;padding:1.36mm 0;border-bottom:1px solid #dee6f4;break-inside:avoid;color:#1c3258}
 .index-link .pg{float:right;margin-left:1.8mm;color:#224bc1;font-size:10pt}
 .index-link .count{color:#536488;font-size:9.1pt;margin-left:2mm}
+.contents .toc-group{margin-bottom:3.2mm}
+.contents .index-link{padding-block:.84mm}
 #toc p{color:#44577b;font-size:10pt}
 .note{color:#425777;font-size:9.7pt}
 #selected ol, #selected ul{padding-left:6mm}

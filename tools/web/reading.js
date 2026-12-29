@@ -24,7 +24,14 @@ function updateSpot(store=false) {
     if(bookFlow[mid].getBoundingClientRect().top<=pad+12) low=mid+1;
     else high=mid;
   }
-  const active=bookFlow[Math.max(0,low-1)];
+  let active=bookFlow[Math.max(0,low-1)];
+  // Near the end, a chosen heading may have too little text below it to reach the top.
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+  if(atEnd && routeId!==current) {
+    const chosen=el(routeId);
+    if(chosen?.matches('h2') && main.contains(chosen) && chosen.getBoundingClientRect().top>pad)
+      active=chosen;
+  }
   const heading=active.classList.contains('question') ? pick(active.dataset.id).heading : active.id;
   if (heading !== readerAnchor) {
     readerAnchor=heading;
@@ -35,7 +42,8 @@ function updateSpot(store=false) {
   if (active.dataset.id) activeQuestion=active.dataset.id;
   else activeQuestion='';
   if(store && main.contains(active)) {
-    state.spot={id:active.id,offset:Math.round(pad-active.getBoundingClientRect().top)};
+    const offset=Math.round(pad-active.getBoundingClientRect().top);
+    state.spot={id:active.id,offset:atEnd && active.id===routeId ? Math.max(0,offset) : offset};
     save();
   }
 }
@@ -153,7 +161,7 @@ function prepareProjects(article,key) {
     <a href="#${key}--branch">可能的追问</a></div>`);
   const artStart=$('h2[id*="--tech-"]',article);
   $('h1',article).insertAdjacentHTML('afterend', `<div class="inline-nav">
-    <a href="#${key}--h0">项目流程</a><a href="#${artStart.id}">技术图解</a><a href="#${key}--practice">动手试试</a>
+    <a href="#${projectRoutes[key]}">学习路线</a><a href="#${key}--h0">项目流程</a><a href="#${artStart.id}">技术图解</a><a href="#${key}--practice">动手试试</a>
     <a href="#${key}--h2">简历写法</a><a href="#${key}--map">相关知识点</a>
     <a href="#project-${key}">面试题</a><a href="#${key}--chain">模拟答辩</a>${download('diagrams','图册 PDF','atlas-link')}</div>`);
   const dest=['aster','ticketflow'].includes(key)?'engineering':'research';
@@ -162,6 +170,7 @@ function prepareProjects(article,key) {
 }
 function prepareChapter(article,key) {
   let nav='';
+  if(key==='learning' || key.startsWith('route-'))prepareLearning(article,key);
   if(data.stats.counts[key]) {
     nav=action('practice-topic',art('layers')+'卡片自测','btn',`data-subject="${key}"`)+action('filter-topic','筛选本章','btn',`data-subject="${key}"`);
     if(courses.includes(key)) {
@@ -190,11 +199,11 @@ function prepareChapter(article,key) {
         (day>=6?'<a class="sub-btn" href="#sprint">改选项目</a>':''));
     }
   }
-  if(key==='projects') nav='<a href="#projects--diagrams">技术图解</a><a href="#project-common">项目通用问题</a><a href="#materials">简历与材料</a>'+download('defense','项目答辩 PDF');
+  if(key==='projects') nav='<a href="#learning">学习路线</a><a href="#projects--diagrams">技术图解</a><a href="#project-common">项目通用问题</a><a href="#materials">简历与材料</a>'+download('defense','项目答辩 PDF');
   if(key==='checklist') prepareChecks(article);
   if(key==='english') nav+='<a href="#spoken">自我介绍与口语练习</a>';
   if(key==='open-questions') nav+='<a href="#situations">临场应对</a>';
-  if(key==='deep-learning') nav+='<a href="#ai">AI 常见考点</a>';
+  if(key==='deep-learning') nav+='<a href="#route-dl">深度学习路线</a><a href="#ai">AI 常见考点</a>';
   if(key==='project-common') nav+='<a href="#research-practice">科研项目怎么讲</a>';
   if(key==='coding') article.insertAdjacentHTML('beforeend', '<div class="actions">'+download(key,'保存三个网站的链接 · PDF')+'</div>');
   if(key.startsWith('resume-')) {

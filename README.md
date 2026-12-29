@@ -1,6 +1,6 @@
 [![计算机保研与考研复试指南](docs/cover.svg)](https://shuijiushikun.github.io/CS-Postgrad-Guide/)
 
-[**在线阅读**](https://shuijiushikun.github.io/CS-Postgrad-Guide/)　·　[精选 100 题](https://shuijiushikun.github.io/CS-Postgrad-Guide/#selected)　·　[模拟面试](https://shuijiushikun.github.io/CS-Postgrad-Guide/#mock)　·　[简历与材料](https://shuijiushikun.github.io/CS-Postgrad-Guide/#materials)　·　[下载中心](https://shuijiushikun.github.io/CS-Postgrad-Guide/#downloads)
+[**在线阅读**](https://shuijiushikun.github.io/CS-Postgrad-Guide/)　·　[学习路线](https://shuijiushikun.github.io/CS-Postgrad-Guide/#learning)　·　[精选 100 题](https://shuijiushikun.github.io/CS-Postgrad-Guide/#selected)　·　[模拟面试](https://shuijiushikun.github.io/CS-Postgrad-Guide/#mock)　·　[简历与材料](https://shuijiushikun.github.io/CS-Postgrad-Guide/#materials)　·　[下载中心](https://shuijiushikun.github.io/CS-Postgrad-Guide/#downloads)
 
 <!-- downloads -->
 
@@ -23,16 +23,17 @@
 
 查找考点可以看[基础图解](interview/atlas.md)、[AI 常见考点](practice/ai.md)和[参考资料](practice/references.md)。想练同一个考点的不同问法，可以翻[基础课 525 种问法](interview/source-index.md)和[英语、综合与项目 239 种问法](interview/oral-index.md)。
 
-## 按基础选项目
+## 学习路线与项目
 
-简历上已经有项目，可以直接练[项目介绍、分工、难点和结果](interview/project-common.md)。想找一个适合自己的练习，可以按下面的课程选。每个项目都配有业务流程图、技术图和常见追问。
+还没做过项目，可以挑一条路线，或[按离复试还有多久安排学习](learning/README.md#time)。简历上已经有项目，可以直接练[项目介绍、分工、难点和结果](interview/project-common.md)。
 
-| 学过的内容 | 项目 | 可以动手做的事 |
+| 方向 | 建议顺序 | 动手实践 |
 | --- | --- | --- |
-| [黑马程序员 · 深度学习](https://www.bilibili.com/video/BV1c5yrBcEEX/) 中的 CNN | [水下垃圾检测](projects/underwater.md)、[机场鸟类检测](projects/birds.md) | 比较误检和漏检，设计小目标检测实验 |
-| [RNN 与 LSTM](interview/deep-learning.md#part-17) | [电池健康状态估计](projects/soh.md) | 画出历史放电片段和预测目标的时间线 |
-| [Datawhale · Hello-Agents](https://hello-agents.datawhale.cc/#/) | [Aster 售后助手](projects/aster.md) | 为查询、退款和撤销申请设计测试用例 |
-| [HTTP](interview/networks.md#q-03-28)、[事务与并发](interview/databases.md#q-07-13) | [TicketFlow 票务后端](projects/ticketflow.md) | 画出排队、占票、支付和超时释放的过程 |
+| [深度学习](learning/deep-learning.md) | 黑马程序员 → 按方向选读 CS231n、CS224n 或 CS336 | [水下垃圾检测](projects/underwater.md)、[机场鸟类检测方案](projects/birds.md)、[电池健康估计](projects/soh.md)、[小型 GPT 练习](learning/deep-learning.md#language) |
+| [AI Agent](learning/agent.md) | Hello-Agents → Learn Claude Code → 售后业务 | [Aster 售后助手](projects/aster.md) |
+| [后端开发](learning/backend.md) | FastAPI → PostgreSQL 事务 → Redis 与异步队列 | [TicketFlow 票务后端](projects/ticketflow.md) |
+
+[开发与实验工具](learning/README.md#tools)　·　[阿里云 300 元学生券领取条件与入口](learning/README.md#student)
 
 只读过案例，可以用来练习面试。写简历时，请写明自己实际做过的工作，区分方案设计、实验结果和团队成果。
 

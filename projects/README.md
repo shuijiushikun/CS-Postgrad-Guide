@@ -1,18 +1,18 @@
 [返回指南](../README.md)
 
-# 项目学习入口
+# 项目案例
 
-简历上已经有项目，可以直接练[项目通用 22 题](../interview/project-common.md)。想找个案例动手做，先按学过的内容挑一个。也可以[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Projects.pdf)。
+刚开始准备，可以先看[三条学习路线](../learning/README.md)。简历上已经有项目，可以直接练[项目通用 22 题](../interview/project-common.md)。也可以[下载 6 页项目速览 PDF](https://github.com/shuijiushikun/CS-Postgrad-Guide/releases/download/v2.2.0/CS-Postgrad-Guide-Projects.pdf)。
 
 <a id="h4"></a>
 
 ## 按学过的内容选项目
 
-**深度学习**　[黑马程序员 · 神经网络与深度学习](https://www.bilibili.com/video/BV1c5yrBcEEX/)。学过 CNN，先看[水下垃圾检测](underwater.md)，再看[机场鸟类检测](birds.md)。对时间序列感兴趣，学完 [RNN 和 LSTM](../interview/deep-learning.md#part-17) 后可以看[电池健康估计](soh.md)。
+**[深度学习路线](../learning/deep-learning.md)**　学过 CNN 可以从[水下垃圾检测](underwater.md)开始，做过目标检测可以看[机场鸟类检测方案](birds.md)。熟悉 RNN 和 LSTM 可以试试[电池健康估计](soh.md)。
 
-**智能体**　[Datawhale · Hello-Agents](https://hello-agents.datawhale.cc/#/)。了解工具调用和检索后可以看 [Aster 售后助手](aster.md)。想再了解工作流、知识检索和工具调用，可以翻到[第 6、8、10 章](https://github.com/datawhalechina/hello-agents#readme)。
+**[AI Agent 路线](../learning/agent.md)**　学过工具调用和知识检索，可以跟着 [Aster 售后助手](aster.md)看一次退款从咨询到确认的过程。
 
-**后端开发**　熟悉 [HTTP 请求](../interview/networks.md#q-03-28)、[数据库事务](../interview/databases.md#q-07-11)与[并发控制](../interview/databases.md#q-07-13)，可以直接看 [TicketFlow 票务后端](ticketflow.md)。
+**[后端开发路线](../learning/backend.md)**　熟悉 HTTP、数据库事务与并发控制，可以直接看 [TicketFlow 票务后端](ticketflow.md)怎样防止超卖。
 
 <a id="h0"></a>
 

@@ -12,6 +12,8 @@ const synonyms=[
  ['lstm','长短期记忆'],['llm','大语言模型','大模型'],['mcp','模型上下文协议'],['rl','强化学习'],
  ['rag','检索增强生成'],['agent','智能体'],['sft','监督微调'],['bn','batchnorm','批量归一化'],
  ['nms','非极大值抑制'],['iou','交并比'],['attention','注意力'],['soh','健康状态'],['简历','resume'],
+ ['hello-agents','hello agents'],['learn-claude-code','learn-claudecode','learn claude code'],
+ ['租卡','租用 GPU'],['学生券','学生优惠','额度券','抵扣金'],
  ['c++','cpp'],['mock','模拟面试'],['自我介绍','introduce yourself']
 ];
 const clean = s => String(s || '').normalize('NFKC').trim().toLowerCase().replace(/[‐‑‒–—－]/g,'-');
@@ -170,7 +172,7 @@ function searchPage() {
   const f=searchState;
   const select = (id,name,options) => `<label>${name}<select id="filter-${id}">${choices(options,f[id])}</select></label>`;
   main.innerHTML=`<div class="column">${heading('题库 · 索引 · 资料','搜索与筛选')}
-   <label class="big-find">${art('search')}<input type="search" autocomplete="off" maxlength="100" aria-label="搜索内容" id="query" placeholder="输入题号、术语、问法或追问" value="${esc(f.term)}"></label>
+   <label class="big-find">${art('search')}<input type="search" autocomplete="off" maxlength="100" aria-label="搜索内容" id="query" placeholder="搜索题号、考点、项目或课程" value="${esc(f.term)}"></label>
    <div class="filters">
    ${select('subject','科目',subjects)}
    ${select('type','题型',[['','全部题型'],['通用','通用题'],['个人','个人题']])}
@@ -180,7 +182,7 @@ function searchPage() {
    ${select('status','掌握情况',[['','全部状态'],'未自评',...statuses])}
    </div>
    <div class="actions search-actions"><strong id="hits-total" aria-live="polite"></strong>${action('clear-search','重置','sub-btn')}<button id="study-matches" class="btn" data-act="study-matches">卡片练习</button></div>
-   <p class="small muted">可以搜题号、知识点或项目名，也可以按科目找题。${state.prefs.quiz?'自测模式已开启。':''}</p>
+   <p class="small muted">可以按科目和优先级筛题。找课程或工具时，在「内容」中选「资料」。${state.prefs.quiz?'自测模式已开启。':''}</p>
    <div id="hits"></div><button class="btn" id="more" data-act="more">继续加载</button></div>`;
   for(const k of fields)el('filter-'+k).onchange=e=>{f[k]=e.target.value;listResults(true);};
   let composing=false;
@@ -203,6 +205,7 @@ function restoreList() {
     returnTo=null;
     navigate(origin.key,{...origin,returning:true});
   } else if(searchState.back)navigate('search',{restore:true});
+  else if(current.startsWith('route-'))navigate('learning');
   else if(articles.has(current) && data.stats.counts[current]) searchFor({subject:current});
   else navigate('home');
 }

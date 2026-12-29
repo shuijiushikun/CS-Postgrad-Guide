@@ -14,6 +14,7 @@ FILES = ['', 'english', 'math', 'networks', 'os', 'data-structures', 'architectu
          'project-underwater', 'project-birds', 'project-aster', 'project-ticketflow', 'project-common']
 COURSES = [FILES[i] for i in [5, 6, 4, 3, 2, 9, 7, 8]]
 PROJECTS = ['underwater', 'birds', 'soh', 'aster', 'ticketflow']
+ROUTES = {'route-dl': 'deep-learning', 'route-agent': 'agent', 'route-backend': 'backend'}
 # Only these exact files are eligible for reading, printing and packaging.
 DIAGRAMS = {
     'underwater': ['labels', 'network', 'matching'],
@@ -36,21 +37,24 @@ LABELS.update({
     'sprint': '七天冲刺', 'record': '复习记录', 'mock': '模拟面试', 'cards': '自测卡片',
     'downloads': '下载中心', 'materials': '简历与材料', 'resume-engineering': '工程简历',
     'resume-research': '科研简历', 'presentation': '面试汇报', 'checklist': '面试准备清单',
-    'projects': '项目学习入口', 'underwater': '水下垃圾检测', 'birds': '机场鸟类检测',
+    'learning': '学习路线', 'route-dl': '深度学习路线', 'route-agent': 'AI Agent 路线',
+    'route-backend': '后端开发路线', 'projects': '项目案例', 'underwater': '水下垃圾检测', 'birds': '机场鸟类检测',
     'soh': '电池健康状态估计', 'aster': 'Aster 售后 Agent', 'ticketflow': 'TicketFlow 票务后端',
     'coding': '机试备考', 'spoken': '英语口语练习', 'situations': '面试时如何应对', 'research-practice': '科研项目怎么讲',
     'ai': 'AI 常见考点', 'references': '参考资料', 'source-index': '基础课题目索引',
     'oral-index': '更多面试问法', 'contribute': '贡献与纠错',
 })
 GROUPS = [
-    ('复试准备', ['projects', 'project-common', 'english', 'open-questions', 'coding', 'materials']),
+    ('复试准备', ['learning', 'projects', 'project-common', 'english', 'open-questions', 'coding', 'materials']),
     ('复习与自测', ['selected', 'sprint', 'cards', 'mock', 'record']),
     ('专业课', COURSES + ['atlas', 'ai']),
     ('常用资料', ['checklist', 'source-index', 'oral-index', 'references', 'contribute'])
 ]
 PATHS = {i: f'interview/{i}.md' for i in FILES[1:] + ['source-index', 'oral-index', 'atlas', 'selected']}
 PATHS.update({i: f'projects/{i}.md' for i in PROJECTS})
+PATHS.update({key: f'learning/{name}.md' for key, name in ROUTES.items()})
 PATHS.update({
+    'learning': 'learning/README.md',
     'projects': 'projects/README.md', 'coding': 'coding/README.md', 'contribute': 'CONTRIBUTING.md',
     'materials': 'materials/README.md', 'resume-engineering': 'materials/engineering.md',
     'resume-research': 'materials/research.md', 'presentation': 'materials/presentation.md',

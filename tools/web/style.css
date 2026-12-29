@@ -206,27 +206,6 @@ footer a{color:var(--muted)}
 .section-title h2:before{content:"";width:4px;height:19px;display:block;border-radius:4px;background:var(--blue)}
 .section-title>a{font-size:14px;font-weight:510}
 .section-title>a svg{width:15px}
-.routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.route{--dye:#187965;--paper-ink:#eff8f3;--dark:#123c37;--art:#156457;
- position:relative;isolation:isolate;min-width:0;border:1px solid var(--line);border-radius:var(--r);
- padding:23px 19px 14px;background:linear-gradient(to bottom,var(--paper-ink),var(--bg) 82%);overflow:hidden;
- transition:border-color .2s,box-shadow .2s}
-.route:nth-child(2){--dye:#32699c;--paper-ink:#edf5fc;--dark:#254561;--art:#2c628f}
-.route:nth-child(3){--dye:#9a5317;--paper-ink:#fff6e4;--dark:#663512;--art:#90501a}
-.route:nth-child(4){--dye:#7063a4;--paper-ink:#f4f2ff;--dark:#3f3962;--art:#64559d}
-[data-theme=dark] .route{--paper-ink:color-mix(in srgb,var(--dye) 23%,var(--bg));--art:color-mix(in srgb,var(--dye) 47%,white)}
-.route:hover,.route:focus-within{border-color:color-mix(in srgb,var(--art) 40%,var(--line));box-shadow:var(--shadow)}
-.spot{--deep:var(--dark);--base-paint:color-mix(in srgb,var(--dye) 6%,white);--tint:color-mix(in srgb,var(--dye) 25%,white);--fill-ink:color-mix(in srgb,var(--dye) 74%,white);
- position:absolute;right:11px;top:10px;width:29%;height:auto;color:var(--dark);z-index:-1;transition:transform .28s ease}
-.route:hover .spot{transform:translateY(-3px) rotate(3deg)}
-.route h3{font-size:19px;line-height:1.4;margin-bottom:5px;letter-spacing:.02em}
-.source{font-size:14px;font-weight:510;color:var(--art);white-space:nowrap;display:inline-flex;align-items:center;min-height:29px;gap:3px}
-.source svg{width:14px}
-.project-links{position:relative;margin-top:13px;border-top:1px solid color-mix(in srgb,var(--art) 16%,transparent);padding-top:8px}
-.project-links a{color:var(--ink);display:flex;justify-content:space-between;align-items:center;min-height:34px;font-size:15px;font-weight:540;line-height:1.45;gap:5px}
-.project-links .i{color:var(--art);width:16px;transition:transform .13s ease}
-.project-links a:hover{color:var(--art);text-decoration:none}
-.project-links a:hover .i{transform:translateX(3px)}
 .directory,.resources{border:1px solid var(--line);border-radius:var(--r);overflow:clip}
 .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--line);gap:1px}
 .directory a{background:var(--bg);padding:15px 21px;display:flex;align-items:center;gap:12px;color:var(--type);font-size:16px;font-weight:530}
@@ -576,7 +555,6 @@ progress::-moz-progress-bar{background:var(--solid)}
  .spot{animation:arrive .43s ease-out backwards}
  .route:nth-child(2) .spot{animation-delay:.04s}
  .route:nth-child(3) .spot{animation-delay:.08s}
- .route:nth-child(4) .spot{animation-delay:.12s}
  @keyframes arrive{from{opacity:0;translate:0 4px}to{opacity:1;translate:0}}
 }
 @media(min-width:921px) and (max-width:1249px){
@@ -736,12 +714,6 @@ progress::-moz-progress-bar{background:var(--solid)}
  .hero h1{font-size:3.94cqw}
  .start-grid{gap:8px}
  .start-grid .btn{font-size:14px;padding-inline:13px}
- .routes{gap:12px}
- .route{padding:20px 14px 13px}
- .spot{width:25%;right:9px}
- .route h3{font-size:18px}
- .source{font-size:13px}
- .project-links a{font-size:14px}
 }
 @container home (max-width:859px){
  .hero{padding:26px}
@@ -751,13 +723,6 @@ progress::-moz-progress-bar{background:var(--solid)}
  .start-grid{margin-top:23px;gap:7px}
  .start-grid .btn{padding-inline:11px;font-size:14px;min-height:41px}
  .start-grid .btn em{display:none}
- .routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
- .route{padding:17px 19px 11px}
- .route h3{font-size:18px;margin-bottom:1px}
- .route .spot{top:5px;right:12px;width:71px}
- .source{font-size:14px}
- .project-links{margin-top:8px;padding-top:6px}
- .project-links a{min-height:32px;font-size:15px}
 }
 @container home (max-width:710px){
  .hero{padding:23px}
@@ -797,23 +762,7 @@ progress::-moz-progress-bar{background:var(--solid)}
  .section-title h2{font-size:19px;gap:8px}
  .section-title h2:before{height:16px;width:3px}
  .section-title>a{font-size:13px}
- .route{padding:16px 13px 10px}
- .routes{gap:11px}
- .route h3{font-size:16.5px;line-height:1.5}
- .route .spot{width:26%;right:8px;top:5px}
- .route .source{font-size:13px;min-height:31px}
- .route .source svg{width:12px}
- .project-links{margin-top:5px;padding-top:5px}
- .project-links a{font-size:14px;font-weight:510;min-height:36px}
- .project-links .i{width:14px}
  #subjects .directory a>.i:first-child{height:18px;width:18px}
-}
-@container home (max-width:370px){
- .route{padding:13px 12px 8px}
- .route .spot{width:40px;top:5px;right:8px}
- .project-links a{font-size:13.5px;gap:3px}
- .project-links .i{width:12px}
-
 }
 @container home (max-width:339px){
  .hero-copy{padding:20px 14px 0}
@@ -824,14 +773,6 @@ progress::-moz-progress-bar{background:var(--solid)}
  .landscape{right:-25%;height:100%}
  .start-grid{padding:7px;grid-template-columns:1.2fr repeat(3,minmax(0,1fr))}
  .start-grid .btn{font-size:12px;padding:6px 0}
- .routes{gap:9px}
- .route{padding:13px 9px 8px}
- .route .spot{width:31px;top:10px;right:7px}
- .route .source{font-size:11.8px;letter-spacing:-.025em}
- .route .source svg{width:10px}
- .route h3{font-size:15px}
- .project-links a{font-size:13px}
- .project-links .i{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 

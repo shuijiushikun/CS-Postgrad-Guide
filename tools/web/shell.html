@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="按科目阅读计算机面试题和追问，按基础选择科研或工程项目。查找机试网站、下载简历模板，免费练习模拟面试。">
+<meta name="description" content="按科目阅读计算机面试题和追问，沿着深度学习、AI Agent 和后端开发三条路线选课、做项目、练答辩。查找机试网站、下载简历模板，免费练习模拟面试。">
 <meta name="referrer" content="no-referrer">
 <title>@TITLE@</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23136b5b'/%3E%3Cpath d='M7 10L19 14L33 10V27L19 31L7 27Z' fill='white'/%3E%3Cpath d='M20 14V31' stroke='%23365ad8' stroke-width='2'/%3E%3C/svg%3E">
@@ -91,16 +91,16 @@
  <div id="welcome-back"></div>
  <nav class="launch" aria-label="按需要找资料">
   <a href="#subjects">@i-book@<span>专业课面试</span></a>
-  <a href="#projects">@i-compass@<span>项目准备</span></a>
+  <a href="#learning">@i-compass@<span>学习路线</span></a>
   <a href="#english">@i-mic@<span>英语面试</span></a>
   <a href="#open-questions">@i-list@<span>综合面试</span></a>
   <a href="#coding">@i-code@<span>机试备考</span></a>
   <a href="#materials">@i-paper@<span>简历与材料</span></a>
  </nav>
  <section id="learn">
-  <div class="section-title"><h2><a href="#projects">项目学习入口</a></h2><span class="project-tools"><a href="#projects--diagrams">@i-stack@ 技术图解<span> · @DIAGRAMS@ 张</span></a><a href="#projects">按基础选项目 @i-right@</a></span></div>
+  <div class="section-title"><h2><a href="#learning">学习路线</a></h2><a href="#learning--time">@i-day@ 按复试时间安排 @i-right@</a></div>
   <div class="routes">
-   <div class="route">
+   <a class="route" href="#route-dl">
     <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="translate(1 0) rotate(-10 45 37)">
 <path d="M8 20 22 16H77L88 23V56L75 62H13Z" fill="var(--tint)"/>
 <path d="M8 21H76V62H12Q8 62 8 58Z" fill="var(--base-paint)"/>
@@ -114,26 +114,11 @@
 <path d="M38 42a8 8 0 0 1 9-6M50 48l2-3" stroke="var(--base-paint)" stroke-width="2.8"/>
 <circle cx="17" cy="47" r="1.4" fill="currentColor"/>
 </g></svg>
-    <h3>计算机视觉</h3>
-    <a class="source" href="https://www.bilibili.com/video/BV1c5yrBcEEX/" rel="noopener noreferrer" target="_blank">黑马深度学习 · CNN @i-out@</a>
-    <div class="project-links"><a href="#underwater">水下垃圾检测 @i-arrow@</a><a href="#birds">机场鸟类检测 @i-arrow@</a></div>
-   </div>
-   <div class="route">
-    <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="rotate(4 46 40)">
-<path d="M9 18 20 11H79Q84 11 84 17V50L75 59H12Z" fill="var(--tint)"/>
-<path d="M73 19 84 14V50L73 59Z" fill="var(--fill-ink)"/>
-<rect x="7" y="18" width="68" height="42" rx="5" fill="var(--base-paint)"/>
-<rect x="12" y="23" width="47" height="32" rx="5" fill="var(--deep)"/>
-<path d="M16 30H55M16 39H55M16 48H55M24 25V53M35 25V53M47 25V53" stroke="var(--tint)" opacity=".31" stroke-width="1"/>
-<path d="M15 43H20L24 35L30 48L36 28L40 43L45 37L49 43H56" stroke="var(--base-paint)" stroke-width="2.7"/>
-<circle cx="67" cy="29" r="3" fill="var(--fill-ink)"/><circle cx="67" cy="40" r="3" fill="var(--tint)"/>
-<path d="M64 49H70M64 53H70M13 60V63H22V60M60 60V63H69V60M79 28v16"/>
-</g></svg>
-    <h3>时间序列</h3>
-    <a class="source" href="#deep-learning--part-17">RNN 与 LSTM @i-right@</a>
-    <div class="project-links"><a href="#soh">电池健康状态估计 @i-arrow@</a></div>
-   </div>
-   <div class="route">
+    <h3>深度学习</h3>
+    <span class="source">黑马程序员 · 斯坦福公开课</span>
+    <span class="route-next">图像检测、时序预测或小型 GPT @i-arrow@</span>
+   </a>
+   <a class="route" href="#route-agent">
     <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="rotate(-7 45 38)">
 <path d="M45 23V11"/><circle cx="45" cy="9" r="4" fill="var(--fill-ink)"/>
 <rect x="10" y="33" width="72" height="16" rx="5" fill="var(--tint)"/>
@@ -144,11 +129,11 @@
 <path d="M40 55Q43 57 46 55M23 63H64"/>
 <path d="M76 11V21M71 16H81M15 15V21M12 18H18"/>
 </g></svg>
-    <h3>智能体</h3>
-    <a class="source" href="https://hello-agents.datawhale.cc/#/" rel="noopener noreferrer" target="_blank">Hello-Agents @i-out@</a>
-    <div class="project-links"><a href="#aster">Aster 售后 Agent @i-arrow@</a></div>
-   </div>
-   <div class="route">
+    <h3>AI Agent</h3>
+    <span class="source">Hello-Agents · Learn Claude Code</span>
+    <span class="route-next">从调用工具到 Aster 售后助手 @i-arrow@</span>
+   </a>
+   <a class="route" href="#route-backend">
     <svg class="spot" width="92" height="76" viewBox="0 0 92 76" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="45" cy="66" rx="32" ry="5" fill="currentColor" stroke="none" opacity=".12"/><g transform="translate(4 3)">
 <path d="M10 42 45 27 77 38 77 53 42 68 10 57Z" fill="var(--tint)"/>
 <path d="M10 42 42 53 77 38M42 53v15M16 50l4 1.5M25 53l4 1.5"/>
@@ -161,10 +146,25 @@
 <path d="M16 30l3 1M24 33l4 1M36 30v15m3-29 -9 4m15-2 -9 4m15-2 -9 4"/>
 </g></svg>
     <h3>后端开发</h3>
-    <a class="source" href="#projects--h4">HTTP、事务与并发 @i-right@</a>
-    <div class="project-links"><a href="#ticketflow">TicketFlow 票务后端 @i-arrow@</a></div>
-   </div>
+    <span class="source">FastAPI · PostgreSQL · Redis</span>
+    <span class="route-next">跟着 TicketFlow 做票务系统 @i-arrow@</span>
+   </a>
   </div>
+  <nav class="lab-links" aria-label="开发与实验工具">
+   <a href="#learning--tools">@i-terminal@ 实验工具 @i-right@</a>
+   @LAB@
+  </nav>
+ </section>
+ <section>
+  <div class="section-title"><h2><a href="#projects">项目案例</a></h2><span class="project-tools"><a href="#projects--diagrams">@i-stack@ 技术图解<span> · @DIAGRAMS@ 张</span></a><a href="#project-common">项目通用题 @i-right@</a></span></div>
+  <nav class="case-links" aria-label="项目案例与面试题">
+   <a href="#underwater">@i-image@<span>水下垃圾检测<small>图像检测</small></span></a>
+   <a href="#birds">@i-zoom@<span>机场鸟类检测<small>小目标实验方案</small></span></a>
+   <a href="#soh">@i-chart@<span>电池健康估计<small>时序预测</small></span></a>
+   <a href="#aster">@i-box@<span>Aster<small>电商售后智能体</small></span></a>
+   <a href="#ticketflow">@i-server@<span>TicketFlow<small>票务后端</small></span></a>
+   <a href="#project-common">@i-mic@<span>项目通用题<small>介绍与答辩</small></span></a>
+  </nav>
  </section>
  <section id="subjects">
   <div class="section-title"><h2>专业课面试</h2><a href="#search">按科目和优先级筛选 @i-right@</a></div>

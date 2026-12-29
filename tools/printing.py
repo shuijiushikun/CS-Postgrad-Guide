@@ -6,14 +6,14 @@ import re
 
 import pymupdf as pdf
 from catalog import (ASSETS, COURSES, DAYS, DEFENSE, FILES, ITEMS, LABELS, PATHS,
-                     PROJECTS, ROOT, SITE, TITLE, VERSION, question_url, read)
+                     PROJECTS, ROOT, ROUTES, SITE, TITLE, VERSION, question_url, read)
 from content import Book, plain, soup
 
 LAYOUT = [
     ('复习路线', ['selected', 'atlas']),
     ('专业课', COURSES),
     ('英语与综合', ['english', 'open-questions', 'spoken', 'situations']),
-    ('项目学习', ['projects'] + PROJECTS),
+    ('项目学习', ['learning', *ROUTES, 'projects', *PROJECTS]),
     ('项目答辩', DEFENSE),
     ('机试与面试准备', ['coding', 'research-practice', 'ai']),
     ('简历与汇报', ['materials', 'resume-engineering', 'resume-research', 'presentation', 'checklist']),
@@ -24,7 +24,7 @@ assert set(FULL) == set(PATHS) and len(FULL) == len(PATHS)
 SETS = {
     'full':FULL, 'projects':['projects'] + PROJECTS, 'selected':['selected'],
     **{key:[key] for key in COURSES},
-    'interview':LAYOUT[2][1], 'defense':LAYOUT[3][1] + DEFENSE + ['research-practice','ai'],
+    'interview':LAYOUT[2][1], 'defense':['projects'] + PROJECTS + DEFENSE + ['research-practice','ai'],
     'coding':['coding'], 'sprint':[], 'checklist':['checklist']
 }
 NAMES = {k:title for _,k,_,title,_ in ITEMS}

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from catalog import (ASSETS, COURSES, DAYS, DIAGRAMS, DOWNLOAD, GROUPS, LABELS, PATHS, PROJECTS,
                      REPO, ROOT, SITE, TITLE, VERSION, downloads, put, read)
-from content import Book
+from content import Book, soup
 
 ART = {
     'tree': 'M9 3H15V9H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 9V12M5 16V12H19V16',
@@ -59,7 +59,7 @@ ART = {
 SYMBOLS = '<svg aria-hidden="true" class="sprite" width="0" height="0">' + ''.join(
     f'<symbol viewBox="0 0 24 24" id="i-{k}"><path d="{d}"/></symbol>' for k, d in ART.items()) + '</svg>'
 WEB = ROOT / 'tools' / 'web'
-SCRIPTS = ['core', 'state', 'scenarios', 'reading', 'search', 'practice', 'records', 'navigation']
+SCRIPTS = ['core', 'state', 'scenarios', 'learning', 'reading', 'search', 'practice', 'records', 'navigation']
 
 
 def icon(key):
@@ -78,7 +78,7 @@ def navigation(book):
     nav = link('home', '首页', 'home')
     nav += link('downloads', '下载中心', 'download')
     icons = {'selected': 'book', 'sprint': 'day', 'cards': 'layers', 'mock': 'mic', 'record': 'history',
-             'atlas': 'image', 'projects': 'compass', 'coding':'code', 'english':'network', 'ai':'neural',
+             'atlas': 'image', 'learning': 'compass', 'projects': 'stack', 'coding':'code', 'english':'network', 'ai':'neural',
              'open-questions':'list', 'materials':'paper', 'project-common':'folder', **SUBJECT_ICONS}
     for title, keys in GROUPS:
         nav += f'<h2>{title}</h2>'
@@ -101,6 +101,20 @@ def grid(book, keys):
     return result
 
 
+def lab_links(book):
+    """Keep all external destinations in the learning directory."""
+    overview = soup(book.pages['learning'])
+    entries = overview.find(id='learning--tools').find_next_sibling('ul')
+    tools = [row.find('a') for row in entries.find_all('li', recursive=False)]
+    assert len(tools) == 6 and all(link and link.get('href') for link in tools)
+    student = overview.select_one('#learning--student + p a')
+    student['class'] = 'student-link'
+    student['aria-label'] = student.get_text()
+    student.string = '阿里云 300 元学生券'
+    student.append(soup(icon('out')).svg)
+    return '\n   '.join(str(link) for link in tools + [student])
+
+
 def render(book, sizes, offline=False):
     data = dict(version=VERSION, title=TITLE, site=SITE, repo=REPO, labels=LABELS,
                 titles=book.titles, courses=COURSES, projects=PROJECTS, days=DAYS, offline=offline,
@@ -108,7 +122,8 @@ def render(book, sizes, offline=False):
                 stats=book.stats, assets=downloads(sizes))
     pieces = dict(
         SCRIPT='\n\n'.join(read(WEB / (f + '.js')) for f in SCRIPTS),
-        STYLE=read(WEB / 'campus.css') + read(WEB / 'style.css'), ICONS=SYMBOLS, CAMPUS=read(WEB / 'campus.svg'),
+        STYLE='\n'.join(read(WEB / f) for f in ['campus.css', 'style.css', 'learning.css']),
+        ICONS=SYMBOLS, CAMPUS=read(WEB / 'campus.svg'), LAB=lab_links(book),
         TITLE=TITLE, VERSION=VERSION, REPO=REPO, FULL=DOWNLOAD + ASSETS['full'],
         NAV=navigation(book), COURSES=grid(book, COURSES),
         DIAGRAMS=sum(map(len, DIAGRAMS.values())),

@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from bs4 import BeautifulSoup
 from build import MATERIALS, START, TEMPLATES, guide, local_md, menu, readme
-from catalog import ASSETS, DIAGRAMS, DOWNLOAD, NAME, ROOT, SITE, read
+from catalog import ASSETS, DIAGRAMS, DOWNLOAD, NAME, ROOT, ROUTES, SITE, read
 from content import Book, MD
 from reader import render
 
@@ -38,6 +38,29 @@ def check_reader(book):
     assert len(topics)==28 and sum(bool(q['day']) for q in book.q.values())==100
 
 
+def check_learning(site, book):
+    front = site.split('<template id="front">', 1)[1].split('</template>', 1)[0]
+    chapters = ''.join(book.pages[key] for key in ['learning', *ROUTES])
+    doc = BeautifulSoup(front + chapters, 'html.parser')
+    paths = ['#' + key for key in ROUTES]
+    assert [a['href'] for a in doc.select('#learn .routes a')] == paths
+    assert [a['href'] for a in doc.select('#learning--paths + ul > li > a')] == paths
+    assert len(doc.select('#learning--time + ul > li')) == 4
+    for key in ROUTES:
+        page = doc.find(id=key)
+        stages = [h['id'] for h in page.select('h2')]
+        assert [a['href'][1:] for a in page.select('h1 + p + p a')] == stages
+        assert stages[-1] == key + '--interview'
+    tools = doc.select('#learning--tools ~ ul > li > a:first-child')
+    student = doc.select_one('#learning--student + p a')
+    assert urlsplit(student['href']).hostname == 'university.aliyun.com'
+    links = doc.select('#learn .lab-links a[href^="https://"]')
+    assert len(links) == 7
+    assert [a['href'] for a in links] == [a['href'] for a in tools + [student]]
+    for a in links:
+        assert a['target'] == '_blank' and 'noopener' in a['rel']
+
+
 def check_navigation(book, sizes):
     check_reader(book)
     assert set(sizes) == set(ASSETS) and all(type(n) == int and n > 0 for n in sizes.values())
@@ -45,6 +68,7 @@ def check_navigation(book, sizes):
     assert read('README.md') == readme(book, sizes)
     assert read('DOWNLOADS.md') == menu(book, sizes)
     site = render(book, sizes)
+    check_learning(site, book)
     assert read('docs/index.html') == site
     ids = re.findall(r' id="([^"]+)"', site.split('<script')[0])
     assert len(ids) == len(set(ids)), Counter(ids).most_common(3)
